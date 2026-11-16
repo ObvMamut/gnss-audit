@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "study": "s49_e3_pilot",
+    "generated": "2026-11-13T19:22:01+0100",
+    "python": "3.14.8",
+    "platform": "Linux-6.18.63_1-x86_64-with-glibc2.41",
+    "numpy": "2.5.3",
+    "packages": [
+      "numpy==2.5.3",
+      "scipy==1.18.1"
+    ],
+    "provenance": {
+      "run_dir": "/home/mamut/all/private/GNSS-results-e3/E3-dev/b978f4c7bde5",
+      "run_id": "b978f4c7bde5",
+      "git_describe": "94c141767962",
+      "started_utc": "2026-11-13T17:04:27+00:00",
+      "rule": {
+        "commit": "027695697d2b9f24d3dc6ded858723ec317f7c9b",
+        "committed_utc": "2026-11-13T17:35:11+01:00"
+      },
+      "code": {
+        "head": "8a52c5883de7c727bf681bf92450ed7028c4ae81",
+        "paths": [
+          "review/s49_e3_pilot.py"
+        ],
+        "dirty": []
+      }
+    }
+  },
+  "label": "conditional, exploratory; front-end premise unresolved",
+  "status": "development data: mechanics, lock and truth only; decides E3's level by R-P4-4 and nothing else",
+  "units": 18,
+  "configurations": [
+    "bn15-t1-a0.002",
+    "bn15-t1-a0.05",
+    "bn15-t20-a0.002",
+    "bn15-t20-a0.05",
+    "bn5-t20-a0.002",
+    "bn5-t20-a0.05"
+  ],
+  "lock": {
+    "bn15-t1-a0.002": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn15-t1-a0.05": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn15-t20-a0.002": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn15-t20-a0.05": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn5-t20-a0.002": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn5-t20-a0.05": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    }
+  },
+  "truth_kept": {
+    "bn15-t1-a0.002": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn15-t1-a0.05": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn15-t20-a0.002": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn15-t20-a0.05": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn5-t20-a0.002": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "bn5-t20-a0.05": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    }
+  },
+  "truth_lost_max_s": 1.0,
+  "level_rule": {
+    "level_db_hz": 70.0,
+    "configurations": [
+      "bn15-t1-a0.002",
+      "bn15-t1-a0.05",
+      "bn15-t20-a0.002",
+      "bn15-t20-a0.05",
+      "bn5-t20-a0.002",
+      "bn5-t20-a0.05"
+    ],
+    "dropped": {},
+    "h2": "assessed"
+  },
+  "anchor": {
+    "config": "default-a0.002",
+    "lock": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "truth_kept": {
+      "70": {
+        "ok": true,
+        "failed_units": []
+      },
+      "65": {
+        "ok": true,
+        "failed_units": []
+      },
+      "60": {
+        "ok": true,
+        "failed_units": []
+      }
+    },
+    "decides": "nothing"
+  },
+  "timing": {
+    "wall_s_per_unit": {
+      "median": 673.8112981674985,
+      "max": 1380.9715258889992
+    },
+    "receive_s": {
+      "bn15-t1-a0.002": {
+        "median": 28.520238244500433,
+        "max": 104.43995879999784
+      },
+      "bn15-t1-a0.05": {
+        "median": 23.875401241499276,
+        "max": 99.02974308400007
+      },
+      "bn15-t20-a0.002": {
+        "median": 15.984524587498527,
+        "max": 206.7726645770017
+      },
+      "bn15-t20-a0.05": {
+        "median": 22.35565140449944,
+        "max": 77.44411491199935
+      },
+      "bn5-t20-a0.002": {
+        "median": 30.462895527,
+        "max": 192.12701148999986
+      },
+      "bn5-t20-a0.05": {
+        "median": 20.516863802500666,
+        "max": 81.41094569100096
+      },
+      "default-a0.002": {
+        "median": 25.5619645650022,
+        "max": 73.47141013500004
+      }
+    }
+  },
+  "storage": {
+    "kept_bytes_per_receive": {
+      "bn15-t1-a0.002": {
+        "median": 34622958.0,
+        "max": 35256810.0
+      },
+      "bn15-t1-a0.05": {
+        "median": 34987902.5,
+        "max": 35540910.0
+      },
+      "bn15-t20-a0.002": {
+        "median": 3364559.5,
+        "max": 3382936.0
+      },
+      "bn15-t20-a0.05": {
+        "median": 3384302.0,
+        "max": 3396430.0
+      },
+      "bn5-t20-a0.002": {
+        "median": 3358418.0,
+        "max": 5289708.0
+      },
+      "bn5-t20-a0.05": {
+        "median": 3781017.5,
+        "max": 4125877.0
+      },
+      "default-a0.002": {
+        "median": 34918056.0,
+        "max": 35359602.0
+      }
+    }
+  },
+  "alpha_tracks_identical": {
+    "bn15-t1": {
+      "compared": 18,
+      "identical": 0
+    },
+    "bn15-t20": {
+      "compared": 18,
+      "identical": 0
+    },
+    "bn5-t20": {
+      "compared": 18,
+      "identical": 0
+    }
+  }
+}

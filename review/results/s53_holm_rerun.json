@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "study": "s53_holm_rerun",
+    "generated": "2026-11-14T08:12:58+0100",
+    "python": "3.14.8",
+    "platform": "Linux-6.18.63_1-x86_64-with-glibc2.41",
+    "numpy": "2.5.3",
+    "packages": [
+      "numpy==2.5.3",
+      "scipy==1.18.1"
+    ],
+    "provenance": {
+      "code": {
+        "head": "0d800f3c4b5b62f493e0a1914b4a2a5c901bb8f0",
+        "paths": [
+          "review/s53_holm_rerun.py"
+        ],
+        "dirty": []
+      },
+      "s45_json_sha256": "6f10cbacc9ab518d653e2812062ce6fa28a048547047539444b34ce2d868647c",
+      "external_sha256": "4ea2feec28719a51302a76967bb495a1645dca1cf5eae803c1aea6b56ab09b93"
+    }
+  },
+  "label": "conditional, exploratory; front-end premise unresolved",
+  "labels": [
+    "conditional, exploratory; front-end premise unresolved",
+    "conditional, exploratory; front-end premise unresolved; design committed locally; no third-party timestamp",
+    "a dated re-run of Holm beside set B's record, never replacing it (docs/15 section 4.5 item 19)"
+  ],
+  "date": "2026-11-14",
+  "external": {
+    "path": "registry/setb-external.yaml",
+    "sha256": "4ea2feec28719a51302a76967bb495a1645dca1cf5eae803c1aea6b56ab09b93",
+    "date": "2026-11-14",
+    "label": "conditional, exploratory; front-end premise unresolved; design committed locally; no third-party timestamp",
+    "tests": {
+      "H2": [
+        true,
+        false,
+        3.3677059455146823e-09
+      ]
+    }
+  },
+  "record": {
+    "source": "review/results/s45_setb_score.json",
+    "decisions": {
+      "H1a": {
+        "name": "H1a",
+        "rule_holds": false,
+        "falsified": false,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "outcome": "not tested",
+        "rerun": false,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H1a\u2032": {
+        "name": "H1a\u2032",
+        "rule_holds": false,
+        "falsified": false,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "outcome": "not tested",
+        "rerun": false,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H1b": {
+        "name": "H1b",
+        "rule_holds": false,
+        "falsified": false,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "outcome": "inconclusive",
+        "rerun": false,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H2": {
+        "name": "H2",
+        "rule_holds": false,
+        "falsified": false,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "outcome": "not tested",
+        "rerun": false,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H3": {
+        "name": "H3",
+        "rule_holds": false,
+        "falsified": true,
+        "p": 0.9999814258453995,
+        "p_holm": 1.0,
+        "outcome": "falsified",
+        "rerun": false,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H4": {
+        "name": "H4",
+        "rule_holds": false,
+        "falsified": false,
+        "p": 0.9999999964566219,
+        "p_holm": 1.0,
+        "outcome": "inconclusive",
+        "rerun": false,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H5a": {
+        "name": "H5a",
+        "rule_holds": false,
+        "falsified": true,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "outcome": "falsified",
+        "rerun": false,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      }
+    },
+    "holm": {
+      "label": "conditional, exploratory; front-end premise unresolved",
+      "m": 7,
+      "alpha": 0.05,
+      "family": [
+        "H1a",
+        "H1a\u2032",
+        "H1b",
+        "H2",
+        "H3",
+        "H4",
+        "H5a"
+      ],
+      "p": {
+        "H1a": 1.0,
+        "H1a\u2032": 1.0,
+        "H1b": 1.0,
+        "H2": 1.0,
+        "H3": 0.9999814258453995,
+        "H4": 0.9999999964566219,
+        "H5a": 1.0
+      },
+      "p_holm": {
+        "H1a": 1.0,
+        "H1a\u2032": 1.0,
+        "H1b": 1.0,
+        "H2": 1.0,
+        "H3": 1.0,
+        "H4": 1.0,
+        "H5a": 1.0
+      },
+      "docs15": "docs/15 section 7.1 (Holm over the seven at familywise alpha 0.05) and section 4.5 item 19 (H1a, H1a\u2032 and H2 at p = 1; that Holm is the record)"
+    },
+    "sha256": "6f10cbacc9ab518d653e2812062ce6fa28a048547047539444b34ce2d868647c"
+  },
+  "rerun": {
+    "decisions": {
+      "H1a": {
+        "name": "H1a",
+        "rule_holds": false,
+        "falsified": false,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "outcome": "not tested",
+        "rerun": true,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H1a\u2032": {
+        "name": "H1a\u2032",
+        "rule_holds": false,
+        "falsified": false,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "outcome": "not tested",
+        "rerun": true,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H1b": {
+        "name": "H1b",
+        "rule_holds": false,
+        "falsified": false,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "outcome": "inconclusive",
+        "rerun": true,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H2": {
+        "name": "H2",
+        "rule_holds": true,
+        "falsified": false,
+        "p": 3.3677059455146823e-09,
+        "p_holm": 2.3573941618602777e-08,
+        "outcome": "supported",
+        "rerun": true,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H3": {
+        "name": "H3",
+        "rule_holds": false,
+        "falsified": true,
+        "p": 0.9999814258453995,
+        "p_holm": 1.0,
+        "outcome": "falsified",
+        "rerun": true,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H4": {
+        "name": "H4",
+        "rule_holds": false,
+        "falsified": false,
+        "p": 0.9999999964566219,
+        "p_holm": 1.0,
+        "outcome": "inconclusive",
+        "rerun": true,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      },
+      "H5a": {
+        "name": "H5a",
+        "rule_holds": false,
+        "falsified": true,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "outcome": "falsified",
+        "rerun": true,
+        "label": "conditional, exploratory; front-end premise unresolved"
+      }
+    },
+    "holm": {
+      "label": "conditional, exploratory; front-end premise unresolved",
+      "m": 7,
+      "alpha": 0.05,
+      "family": [
+        "H1a",
+        "H1a\u2032",
+        "H1b",
+        "H2",
+        "H3",
+        "H4",
+        "H5a"
+      ],
+      "p": {
+        "H1a": 1.0,
+        "H1a\u2032": 1.0,
+        "H1b": 1.0,
+        "H2": 3.3677059455146823e-09,
+        "H3": 0.9999814258453995,
+        "H4": 0.9999999964566219,
+        "H5a": 1.0
+      },
+      "p_holm": {
+        "H1a": 1.0,
+        "H1a\u2032": 1.0,
+        "H1b": 1.0,
+        "H2": 2.3573941618602777e-08,
+        "H3": 1.0,
+        "H4": 1.0,
+        "H5a": 1.0
+      },
+      "docs15": "docs/15 section 7.1 (Holm over the seven at familywise alpha 0.05) and section 4.5 item 19 (H1a, H1a\u2032 and H2 at p = 1; that Holm is the record)"
+    }
+  },
+  "changed": {
+    "H2": {
+      "record": "not tested",
+      "rerun": "supported"
+    }
+  }
+}

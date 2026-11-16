@@ -1,0 +1,4303 @@
+{
+  "meta": {
+    "study": "s47_e6_cal",
+    "generated": "2026-11-11T16:13:36+0100",
+    "python": "3.14.8",
+    "platform": "Linux-6.18.58_1-x86_64-with-glibc2.41",
+    "numpy": "2.5.3",
+    "packages": [
+      "numpy==2.5.3",
+      "scipy==1.18.1"
+    ],
+    "provenance": {
+      "run_id": "632fbcf2cf02",
+      "run_dir": "/home/mamut/all/private/GNSS-results/E4/632fbcf2cf02",
+      "experiment": "E4",
+      "dev": false,
+      "confirmatory": true,
+      "git_verified": true,
+      "s39_checked": false,
+      "started_json_sha256": "ce8326e0a12b2ad2129667285ad0b12aab7890ed332a4469cd7c47006ab7b03b",
+      "summary_json_sha256": "975fd51c51f416f5cbeace8307eb54159937de4861e4cfd72806ce1191f8fa14",
+      "spec_sha256": "632fbcf2cf025968a952772c22f614f63f289da9e83b329563af73b42fc519a1",
+      "s39_sha256": "740462f1e727f99bd68d9ba76e5936858d1486526cabd3a024efd2047ed02697",
+      "s39_path": "review/results/s39_e4_k_check_null.json",
+      "rules_sha256": "490ad58acd77d106e57da85d123ff6982a6bb35a7f75523b2e62d66f4ae5272b",
+      "rules_path": "docs/12 Roadmap, Budget and Risks.md",
+      "code": {
+        "head": "d7357216eb35742852e701a7a4ecd45a815110f8",
+        "paths": [
+          "review/s47_e6_cal.py",
+          "review/__init__.py",
+          "review/_setb_*.py",
+          "review/s45_setb_score.py",
+          "review/s46_setb_k_check_null.py",
+          "review/s02_window_and_p5.py",
+          "review/s08_gate_bias.py",
+          "review/s10_statistics.py",
+          "review/s28_twin_pair_quantisation.py",
+          "review/s30_k_rule_null.py",
+          "review/s32_g3_rerun_forecast.py",
+          "review/s33_front_end_prediction.py",
+          "review/s34_front_end_acceptance.py",
+          "review/s37_iw_default_loop.py",
+          "review/s38_e4_design_inputs.py",
+          "review/s39_e4_k_check_null.py",
+          "review/s40_e4_cal.py",
+          "review/s41_e5_cal.py",
+          "review/s42_segment_a_clean_structure.py",
+          "review/s43_e4_beside.py",
+          "review/s44_e4_attribution.py",
+          "review/_common.py",
+          "review/_e4_models.py",
+          "review/_e4_run.py",
+          "src/gnssaudit",
+          "pyproject.toml",
+          "uv.lock",
+          "registry/intervals.yaml",
+          "experiments/admit-fgi-jt2023-JT23_16.1.1-B.yaml"
+        ],
+        "dirty": []
+      },
+      "freeze": {
+        "d20_date": "2026-11-10",
+        "freeze_commit": "b6c687649b25d16216c190701a7674015d0d7141",
+        "d20_commit": "2ebe4a0106b02be8c9adc952e2a004d1cfcb040c",
+        "note_sha256": "b5410b6e16a1c05d55af39a401516dd76a35277b48df0957f017c3cbb8d973cf",
+        "manifest_sha256": "35f2d5168b42f6b0df1c8733dd29eb037a08f390beb939973bb5f0dbcbaa7044",
+        "e4_cal_run_id": "E4/632fbcf2cf02",
+        "e4_cal_analysis_commit": {
+          "s40": "74f9eea7151f51533c9c645c2e76e0fa5e6604c6",
+          "s41": "13dd26e803c468698f0c2ee03e5d6fb5fcb644f4",
+          "s43": "6a53b43d961d41a721cd4a90e4ec2bed34fdfe6d"
+        }
+      },
+      "iw": {
+        "key": "W2-gate5-fG4-off-off",
+        "window_s": 2.0,
+        "dyn": "gate",
+        "gate_z": 5.0,
+        "fg_mult": 4.0,
+        "amp": "off",
+        "common_mode": "off",
+        "causal": false
+      },
+      "iw_source": "s40 selection.chosen (R-P3-3's design study)"
+    }
+  },
+  "label": "conditional, exploratory; front-end premise unresolved",
+  "split": "calibration",
+  "decides": "nothing (docs/15 section 7.3: everything on the calibration split is exploratory)",
+  "rules": "docs/12 section 1.4: R-P4-0, R-P4-10, R-P4-11 and R-P4-12",
+  "deviation": {
+    "decision": "D-57",
+    "label": "post-data exclusion of one realization whose scored ghost never locked at the warm-up, decided by the owner on 10 Nov 2026 before any score was read (D-57)",
+    "decided": "10 Nov 2026, the owner, after E4-cal's first analysis output (s40, ca1457c, 01:29:21 UTC) and the brainstorm D-56 requires; docs/6 D-57",
+    "gate": "G-warmup-lock[A]",
+    "gate_record": {
+      "excluded_channels": {
+        "A-chirp-chirp-70-A-r1": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r10": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r11": [
+          2,
+          3
+        ],
+        "A-chirp-chirp-70-A-r12": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r13": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r14": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r15": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r16": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r17": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r18": [
+          1,
+          3
+        ],
+        "A-chirp-chirp-70-A-r19": [
+          2,
+          3
+        ],
+        "A-chirp-chirp-70-A-r2": [
+          1,
+          3
+        ],
+        "A-chirp-chirp-70-A-r20": [
+          1,
+          3
+        ],
+        "A-chirp-chirp-70-A-r21": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r3": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r4": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r5": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r6": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r7": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r8": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r9": [
+          3
+        ],
+        "A-clean-data-r1": [
+          1,
+          2,
+          3
+        ],
+        "A-clean-data-r2": [
+          3
+        ],
+        "A-clean-data-r3": [
+          3
+        ],
+        "A-clean-data-r4": [
+          3
+        ],
+        "A-clean-data-r5": [
+          3
+        ],
+        "A-clean-slow-r1": [
+          3
+        ],
+        "A-clean-slow-r2": [
+          3
+        ],
+        "A-clean-slow-r3": [
+          3
+        ],
+        "A-clean-slow-r4": [
+          3,
+          5
+        ],
+        "A-clean-slow-r5": [
+          2,
+          3
+        ],
+        "A-e5-noise-50-A-r1": [
+          3
+        ],
+        "A-e5-noise-50-A-r10": [
+          3
+        ],
+        "A-e5-noise-50-A-r2": [
+          3
+        ],
+        "A-e5-noise-50-A-r3": [
+          3
+        ],
+        "A-e5-noise-50-A-r4": [
+          3
+        ],
+        "A-e5-noise-50-A-r5": [
+          3
+        ],
+        "A-e5-noise-50-A-r6": [
+          3
+        ],
+        "A-e5-noise-50-A-r7": [
+          3
+        ],
+        "A-e5-noise-50-A-r8": [
+          1,
+          3
+        ],
+        "A-e5-noise-50-A-r9": [
+          3
+        ],
+        "A-e5-p1_screen-A-r1": [
+          3
+        ],
+        "A-e5-p1_screen-A-r10": [
+          3
+        ],
+        "A-e5-p1_screen-A-r2": [
+          3
+        ],
+        "A-e5-p1_screen-A-r3": [
+          3
+        ],
+        "A-e5-p1_screen-A-r4": [
+          3
+        ],
+        "A-e5-p1_screen-A-r5": [
+          3,
+          5
+        ],
+        "A-e5-p1_screen-A-r6": [
+          3
+        ],
+        "A-e5-p1_screen-A-r7": [
+          3
+        ],
+        "A-e5-p1_screen-A-r8": [
+          3
+        ],
+        "A-e5-p1_screen-A-r9": [
+          3
+        ],
+        "A-e5-p2_screen-A-r1": [
+          3
+        ],
+        "A-e5-p2_screen-A-r10": [
+          3
+        ],
+        "A-e5-p2_screen-A-r2": [
+          3
+        ],
+        "A-e5-p2_screen-A-r3": [
+          3
+        ],
+        "A-e5-p2_screen-A-r4": [
+          3
+        ],
+        "A-e5-p2_screen-A-r5": [
+          3
+        ],
+        "A-e5-p2_screen-A-r6": [
+          3
+        ],
+        "A-e5-p2_screen-A-r7": [
+          3
+        ],
+        "A-e5-p2_screen-A-r8": [
+          3
+        ],
+        "A-e5-p2_screen-A-r9": [
+          3
+        ],
+        "A-e5-p3_clock-A-r1": [
+          3
+        ],
+        "A-e5-p3_clock-A-r10": [
+          3
+        ],
+        "A-e5-p3_clock-A-r2": [
+          3
+        ],
+        "A-e5-p3_clock-A-r3": [
+          3
+        ],
+        "A-e5-p3_clock-A-r4": [
+          3
+        ],
+        "A-e5-p3_clock-A-r5": [
+          3
+        ],
+        "A-e5-p3_clock-A-r6": [
+          3
+        ],
+        "A-e5-p3_clock-A-r7": [
+          3
+        ],
+        "A-e5-p3_clock-A-r8": [
+          3
+        ],
+        "A-e5-p3_clock-A-r9": [
+          3
+        ],
+        "A-e5-p4_clock-A-r1": [
+          3
+        ],
+        "A-e5-p4_clock-A-r10": [
+          3
+        ],
+        "A-e5-p4_clock-A-r2": [
+          3
+        ],
+        "A-e5-p4_clock-A-r3": [
+          3
+        ],
+        "A-e5-p4_clock-A-r4": [
+          3
+        ],
+        "A-e5-p4_clock-A-r5": [
+          3
+        ],
+        "A-e5-p4_clock-A-r6": [
+          3
+        ],
+        "A-e5-p4_clock-A-r7": [
+          3,
+          5
+        ],
+        "A-e5-p4_clock-A-r8": [
+          3
+        ],
+        "A-e5-p4_clock-A-r9": [
+          1,
+          3
+        ],
+        "A-main-cw-50-A-r1": [
+          3
+        ],
+        "A-main-cw-50-A-r10": [
+          3
+        ],
+        "A-main-cw-50-A-r11": [
+          3
+        ],
+        "A-main-cw-50-A-r12": [
+          3
+        ],
+        "A-main-cw-50-A-r13": [
+          3
+        ],
+        "A-main-cw-50-A-r14": [
+          3
+        ],
+        "A-main-cw-50-A-r15": [
+          3
+        ],
+        "A-main-cw-50-A-r16": [
+          3
+        ],
+        "A-main-cw-50-A-r17": [
+          3
+        ],
+        "A-main-cw-50-A-r18": [
+          1,
+          3
+        ],
+        "A-main-cw-50-A-r19": [
+          3
+        ],
+        "A-main-cw-50-A-r2": [
+          3
+        ],
+        "A-main-cw-50-A-r20": [
+          3
+        ],
+        "A-main-cw-50-A-r21": [
+          2,
+          3
+        ],
+        "A-main-cw-50-A-r3": [
+          3
+        ],
+        "A-main-cw-50-A-r4": [
+          3
+        ],
+        "A-main-cw-50-A-r5": [
+          3
+        ],
+        "A-main-cw-50-A-r6": [
+          3
+        ],
+        "A-main-cw-50-A-r7": [
+          3
+        ],
+        "A-main-cw-50-A-r8": [
+          3,
+          5
+        ],
+        "A-main-cw-50-A-r9": [
+          3
+        ],
+        "A-main-cw-55-A-r1": [
+          3
+        ],
+        "A-main-cw-55-A-r10": [
+          3
+        ],
+        "A-main-cw-55-A-r11": [
+          3
+        ],
+        "A-main-cw-55-A-r12": [
+          3
+        ],
+        "A-main-cw-55-A-r13": [
+          2,
+          3
+        ],
+        "A-main-cw-55-A-r14": [
+          1,
+          3
+        ],
+        "A-main-cw-55-A-r15": [
+          2,
+          3
+        ],
+        "A-main-cw-55-A-r16": [
+          3
+        ],
+        "A-main-cw-55-A-r17": [
+          3
+        ],
+        "A-main-cw-55-A-r18": [
+          3
+        ],
+        "A-main-cw-55-A-r19": [
+          1,
+          3
+        ],
+        "A-main-cw-55-A-r2": [
+          3
+        ],
+        "A-main-cw-55-A-r20": [
+          3
+        ],
+        "A-main-cw-55-A-r21": [
+          3
+        ],
+        "A-main-cw-55-A-r3": [
+          3
+        ],
+        "A-main-cw-55-A-r4": [
+          1,
+          3
+        ],
+        "A-main-cw-55-A-r5": [
+          3
+        ],
+        "A-main-cw-55-A-r6": [
+          3
+        ],
+        "A-main-cw-55-A-r7": [
+          3
+        ],
+        "A-main-cw-55-A-r8": [
+          3
+        ],
+        "A-main-cw-55-A-r9": [
+          3
+        ],
+        "A-main-cw-60-A-r1": [
+          3
+        ],
+        "A-main-cw-60-A-r10": [
+          2,
+          3
+        ],
+        "A-main-cw-60-A-r11": [
+          3
+        ],
+        "A-main-cw-60-A-r12": [
+          3
+        ],
+        "A-main-cw-60-A-r13": [
+          3
+        ],
+        "A-main-cw-60-A-r14": [
+          3
+        ],
+        "A-main-cw-60-A-r15": [
+          3
+        ],
+        "A-main-cw-60-A-r16": [
+          3
+        ],
+        "A-main-cw-60-A-r17": [
+          3
+        ],
+        "A-main-cw-60-A-r18": [
+          3
+        ],
+        "A-main-cw-60-A-r19": [
+          3
+        ],
+        "A-main-cw-60-A-r2": [
+          3
+        ],
+        "A-main-cw-60-A-r20": [
+          1,
+          3
+        ],
+        "A-main-cw-60-A-r21": [
+          3
+        ],
+        "A-main-cw-60-A-r3": [
+          3
+        ],
+        "A-main-cw-60-A-r4": [
+          3
+        ],
+        "A-main-cw-60-A-r5": [
+          3
+        ],
+        "A-main-cw-60-A-r6": [
+          3
+        ],
+        "A-main-cw-60-A-r7": [
+          2,
+          3
+        ],
+        "A-main-cw-60-A-r8": [
+          3
+        ],
+        "A-main-cw-60-A-r9": [
+          3
+        ],
+        "A-main-noise-60-A-r1": [
+          3
+        ],
+        "A-main-noise-60-A-r10": [
+          3
+        ],
+        "A-main-noise-60-A-r11": [
+          3
+        ],
+        "A-main-noise-60-A-r12": [
+          1,
+          3
+        ],
+        "A-main-noise-60-A-r13": [
+          3
+        ],
+        "A-main-noise-60-A-r14": [
+          1,
+          3
+        ],
+        "A-main-noise-60-A-r15": [
+          3
+        ],
+        "A-main-noise-60-A-r16": [
+          3
+        ],
+        "A-main-noise-60-A-r17": [
+          3
+        ],
+        "A-main-noise-60-A-r18": [
+          3
+        ],
+        "A-main-noise-60-A-r19": [
+          3
+        ],
+        "A-main-noise-60-A-r2": [
+          3
+        ],
+        "A-main-noise-60-A-r20": [
+          3
+        ],
+        "A-main-noise-60-A-r21": [
+          3
+        ],
+        "A-main-noise-60-A-r3": [
+          3
+        ],
+        "A-main-noise-60-A-r4": [
+          3
+        ],
+        "A-main-noise-60-A-r5": [
+          1,
+          3
+        ],
+        "A-main-noise-60-A-r6": [
+          3
+        ],
+        "A-main-noise-60-A-r7": [
+          3
+        ],
+        "A-main-noise-60-A-r8": [
+          3
+        ],
+        "A-main-noise-60-A-r9": [
+          3
+        ],
+        "A-main-noise-65-A-r1": [
+          3
+        ],
+        "A-main-noise-65-A-r10": [
+          3
+        ],
+        "A-main-noise-65-A-r11": [
+          3
+        ],
+        "A-main-noise-65-A-r12": [
+          3
+        ],
+        "A-main-noise-65-A-r13": [
+          3
+        ],
+        "A-main-noise-65-A-r14": [
+          3
+        ],
+        "A-main-noise-65-A-r15": [
+          3,
+          5
+        ],
+        "A-main-noise-65-A-r16": [
+          3
+        ],
+        "A-main-noise-65-A-r17": [
+          3
+        ],
+        "A-main-noise-65-A-r18": [
+          3
+        ],
+        "A-main-noise-65-A-r19": [
+          3
+        ],
+        "A-main-noise-65-A-r2": [
+          2,
+          3
+        ],
+        "A-main-noise-65-A-r20": [
+          3
+        ],
+        "A-main-noise-65-A-r21": [
+          3
+        ],
+        "A-main-noise-65-A-r3": [
+          3,
+          5
+        ],
+        "A-main-noise-65-A-r4": [
+          3
+        ],
+        "A-main-noise-65-A-r5": [
+          3
+        ],
+        "A-main-noise-65-A-r6": [
+          3
+        ],
+        "A-main-noise-65-A-r7": [
+          3
+        ],
+        "A-main-noise-65-A-r8": [
+          3
+        ],
+        "A-main-noise-65-A-r9": [
+          3
+        ],
+        "A-main-noise-70-A-r1": [
+          3
+        ],
+        "A-main-noise-70-A-r10": [
+          1,
+          3
+        ],
+        "A-main-noise-70-A-r11": [
+          3
+        ],
+        "A-main-noise-70-A-r12": [
+          3
+        ],
+        "A-main-noise-70-A-r13": [
+          3
+        ],
+        "A-main-noise-70-A-r14": [
+          3
+        ],
+        "A-main-noise-70-A-r15": [
+          3
+        ],
+        "A-main-noise-70-A-r16": [
+          3
+        ],
+        "A-main-noise-70-A-r17": [
+          3
+        ],
+        "A-main-noise-70-A-r18": [
+          3
+        ],
+        "A-main-noise-70-A-r19": [
+          3
+        ],
+        "A-main-noise-70-A-r2": [
+          2,
+          3
+        ],
+        "A-main-noise-70-A-r20": [
+          3
+        ],
+        "A-main-noise-70-A-r21": [
+          3
+        ],
+        "A-main-noise-70-A-r3": [
+          3
+        ],
+        "A-main-noise-70-A-r4": [
+          3
+        ],
+        "A-main-noise-70-A-r5": [
+          3
+        ],
+        "A-main-noise-70-A-r6": [
+          3
+        ],
+        "A-main-noise-70-A-r7": [
+          3
+        ],
+        "A-main-noise-70-A-r8": [
+          3
+        ],
+        "A-main-noise-70-A-r9": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r1": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r10": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r11": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r12": [
+          3,
+          5
+        ],
+        "A-main-swept_cw-60-A-r13": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r14": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r15": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r16": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-60-A-r17": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r18": [
+          1,
+          2,
+          3
+        ],
+        "A-main-swept_cw-60-A-r19": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r2": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r20": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r21": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r3": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r4": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r5": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-60-A-r6": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r7": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-60-A-r8": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r9": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r1": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r10": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r11": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r12": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r13": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-65-A-r14": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r15": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r16": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-65-A-r17": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r18": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-65-A-r19": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r2": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r20": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r21": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r3": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r4": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r5": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r6": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r7": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r8": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-65-A-r9": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r1": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r10": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r11": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r12": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r13": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r14": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-70-A-r15": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r16": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-70-A-r17": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-70-A-r18": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r19": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r2": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r20": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r21": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r3": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-70-A-r4": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-70-A-r5": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-70-A-r6": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-70-A-r7": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r8": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r9": [
+          3
+        ],
+        "A-mode_b-cw-60-B10-r1": [
+          3
+        ],
+        "A-mode_b-cw-60-B10-r2": [
+          3
+        ],
+        "A-mode_b-cw-60-B10-r3": [
+          1,
+          3
+        ],
+        "A-mode_b-cw-60-B10-r4": [
+          2,
+          3
+        ],
+        "A-mode_b-cw-60-B10-r5": [
+          1,
+          3
+        ],
+        "A-mode_b-noise-70-B10-r1": [
+          3
+        ],
+        "A-mode_b-noise-70-B10-r2": [
+          3
+        ],
+        "A-mode_b-noise-70-B10-r3": [
+          2,
+          3
+        ],
+        "A-mode_b-noise-70-B10-r4": [
+          3
+        ],
+        "A-mode_b-noise-70-B10-r5": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r1": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r2": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r3": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r4": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r5": [
+          3
+        ],
+        "A-oracle-noise-70-A-r22": [
+          1,
+          3
+        ],
+        "A-oracle-noise-70-A-r23": [
+          3
+        ],
+        "A-oracle-noise-70-A-r24": [
+          3
+        ],
+        "A-oracle-noise-70-A-r25": [
+          2,
+          3
+        ],
+        "A-oracle-noise-70-A-r26": [
+          3
+        ],
+        "A-oracle-noise-70-A-r27": [
+          3
+        ],
+        "A-oracle-noise-70-A-r28": [
+          3
+        ],
+        "A-oracle-noise-70-A-r29": [
+          1,
+          3
+        ],
+        "A-oracle-noise-70-A-r30": [
+          3
+        ],
+        "A-oracle-noise-70-A-r31": [
+          3
+        ],
+        "A-oracle-noise-70-A-r32": [
+          3
+        ],
+        "A-oracle-noise-70-A-r33": [
+          3
+        ],
+        "A-oracle-noise-70-A-r34": [
+          3
+        ],
+        "A-oracle-noise-70-A-r35": [
+          3
+        ],
+        "A-oracle-noise-70-A-r36": [
+          3
+        ],
+        "A-oracle-noise-70-A-r37": [
+          3
+        ],
+        "A-oracle-noise-70-A-r38": [
+          3
+        ],
+        "A-oracle-noise-70-A-r39": [
+          3
+        ],
+        "A-oracle-noise-70-A-r40": [
+          3
+        ],
+        "A-oracle-noise-70-A-r41": [
+          3
+        ],
+        "A-oracle-noise-70-A-r42": [
+          3
+        ],
+        "A-oracle-noise-70-A-r43": [
+          2,
+          3
+        ],
+        "A-oracle-noise-70-A-r44": [
+          3
+        ],
+        "A-oracle-noise-70-A-r45": [
+          1,
+          3
+        ],
+        "A-oracle-noise-70-A-r46": [
+          3
+        ],
+        "A-oracle-noise-70-A-r47": [
+          3
+        ],
+        "A-oracle-noise-70-A-r48": [
+          3
+        ],
+        "A-oracle-noise-70-A-r49": [
+          2,
+          3
+        ],
+        "A-oracle-noise-70-A-r50": [
+          3,
+          5
+        ],
+        "A-oracle-noise-70-A-r51": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r1": [
+          1,
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r10": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r11": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r12": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r13": [
+          3,
+          6,
+          7
+        ],
+        "A-slow-slow_cw_0p1-50-A-r14": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r15": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r16": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r17": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r18": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r19": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r2": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r20": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r21": [
+          3,
+          5
+        ],
+        "A-slow-slow_cw_0p1-50-A-r3": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r4": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r5": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r6": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r7": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r8": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r9": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r1": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r10": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r11": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r12": [
+          3,
+          5
+        ],
+        "A-slow-slow_cw_2-50-A-r13": [
+          3,
+          7
+        ],
+        "A-slow-slow_cw_2-50-A-r14": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r15": [
+          3,
+          5
+        ],
+        "A-slow-slow_cw_2-50-A-r16": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r17": [
+          1,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r18": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r19": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r2": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r20": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r21": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r3": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r4": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r5": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r6": [
+          1,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r7": [
+          1,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r8": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r9": [
+          2,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r1": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r10": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r11": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r12": [
+          1,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r13": [
+          3,
+          5,
+          7
+        ],
+        "A-slow-slow_envelope-60-A-r14": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r15": [
+          2,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r16": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r17": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r18": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r19": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r2": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r20": [
+          1,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r21": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r3": [
+          1,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r4": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r5": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r6": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r7": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r8": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r9": [
+          3
+        ]
+      },
+      "passed": false,
+      "units_failed": [
+        "A-slow-slow_cw_0p1-50-A-r13",
+        "A-slow-slow_cw_2-50-A-r13",
+        "A-slow-slow_envelope-60-A-r13"
+      ]
+    },
+    "units_excluded": [
+      "A-slow-slow_cw_0p1-50-A-r13",
+      "A-slow-slow_cw_2-50-A-r13",
+      "A-slow-slow_envelope-60-A-r13"
+    ],
+    "preregistered_verdict": "not scored: G-warmup-lock[A]",
+    "cells_recomputed": {
+      "A-slow-slow_cw_0p1-50-A": {
+        "units_dropped": [
+          "A-slow-slow_cw_0p1-50-A-r13"
+        ],
+        "realizations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "recorded": {
+          "truth_kept": false,
+          "lost_ghost_s_max": {
+            "7": null
+          },
+          "realizations": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "recomputed": {
+          "truth_kept": true,
+          "lost_ghost_s_max": {
+            "7": 0.08899999999999864
+          },
+          "c1_rms_max_cyc": {
+            "7": 9.541329582777816e-12
+          },
+          "own_vs_plain_max_cyc": null
+        }
+      },
+      "A-slow-slow_cw_2-50-A": {
+        "units_dropped": [
+          "A-slow-slow_cw_2-50-A-r13"
+        ],
+        "realizations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "recorded": {
+          "truth_kept": false,
+          "lost_ghost_s_max": {
+            "7": null
+          },
+          "realizations": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "recomputed": {
+          "truth_kept": true,
+          "lost_ghost_s_max": {
+            "7": 0.06499999999999773
+          },
+          "c1_rms_max_cyc": {
+            "7": 9.551806779197116e-12
+          },
+          "own_vs_plain_max_cyc": null
+        }
+      },
+      "A-slow-slow_envelope-60-A": {
+        "units_dropped": [
+          "A-slow-slow_envelope-60-A-r13"
+        ],
+        "realizations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "recorded": {
+          "truth_kept": false,
+          "lost_ghost_s_max": {
+            "7": null
+          },
+          "realizations": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "recomputed": {
+          "truth_kept": true,
+          "lost_ghost_s_max": {
+            "7": 0.0730000000000004
+          },
+          "c1_rms_max_cyc": {
+            "7": 9.570312590240422e-12
+          },
+          "own_vs_plain_max_cyc": null
+        }
+      }
+    }
+  },
+  "all": {
+    "decision": {
+      "rule_holds": false,
+      "falsified": true,
+      "p": 1.0,
+      "components": [
+        {
+          "name": "B1",
+          "p": 1.0,
+          "holds": false,
+          "falsifies": false
+        },
+        {
+          "name": "B2",
+          "p": 1.0,
+          "holds": false,
+          "falsifies": true
+        },
+        {
+          "name": "B3c",
+          "p": 1.0,
+          "holds": false,
+          "falsifies": false
+        }
+      ],
+      "set_aside": [],
+      "computed": true,
+      "reading": ""
+    },
+    "comparators": {
+      "B1": {
+        "r_fa": {
+          "n_iw": 19,
+          "n_cn0": 556,
+          "k": 20,
+          "without_data": 0,
+          "strata_without_data": [],
+          "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+          "d1": {
+            "theta": -537.0,
+            "lo": -727.4821633695666,
+            "hi": -381.3067583216783,
+            "se_t": 81.42692243909002,
+            "k": 20,
+            "level": 0.95,
+            "gamma": -0.12758626440679977,
+            "guard": false,
+            "nonfinite": 0,
+            "t_lo": -707.4285073414551,
+            "t_hi": -366.5714926585449,
+            "hall_lo": -727.4821633695666,
+            "hall_hi": -381.3067583216783,
+            "gamma_warning": false,
+            "no_spread": false,
+            "left_out": 0,
+            "item5_p": null
+          },
+          "d2": {
+            "theta": -259.0,
+            "lo": -350.6379773267844,
+            "hi": -181.82285376979388,
+            "se_t": 39.877449565477306,
+            "k": 20,
+            "level": 0.95,
+            "gamma": -0.10914849579638049,
+            "guard": false,
+            "nonfinite": 0,
+            "t_lo": -342.4644611689981,
+            "t_hi": -175.53553883100184,
+            "hall_lo": -350.6379773267844,
+            "hall_hi": -181.82285376979388,
+            "gamma_warning": false,
+            "no_spread": false,
+            "left_out": 0,
+            "item5_p": null
+          },
+          "p": 2.6288150881630255e-08,
+          "holds": true,
+          "falsifies": false,
+          "block_windows": 2,
+          "tau_int_s": 1.0,
+          "ratio": {
+            "decides": "nothing",
+            "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+            "theta": 0.0341726618705036,
+            "lo": 0.009662553227682124,
+            "hi": 0.16209406275605148,
+            "se_t": 0.017637104002483014,
+            "k": 20,
+            "level": 0.95,
+            "gamma": 0.7911076555556125,
+            "guard": false,
+            "nonfinite": 0,
+            "t_lo": -0.0027422210567944055,
+            "t_hi": 0.0710875447978016,
+            "hall_lo": 0.009662553227682124,
+            "hall_hi": 0.16209406275605148,
+            "gamma_warning": false,
+            "no_spread": false,
+            "left_out": 0,
+            "item5_p": null,
+            "defined": true,
+            "supports": true,
+            "falsifies": false
+          },
+          "reading": ""
+        },
+        "md": {
+          "n_fault": 0,
+          "k": 0,
+          "without_data": 62,
+          "strata_without_data": [
+            "chirp",
+            "main",
+            "slow"
+          ],
+          "md_iw": "nan",
+          "md_cn0": "nan",
+          "theta": "nan",
+          "lo": "nan",
+          "hi": "nan",
+          "nonfinite": 0,
+          "no_spread": false,
+          "defined": false,
+          "p": 1.0,
+          "holds": false,
+          "block_windows": null,
+          "tau_int_s": null,
+          "gap": {
+            "theta": "nan",
+            "lo": "nan",
+            "hi": "nan",
+            "nonfinite": 0,
+            "no_spread": false,
+            "shown": false,
+            "docs15": "docs/15 \u00a74.5 item 40 (MD(Bk) - MD(IW): a lower end above 0.02 sets Bk aside)"
+          },
+          "reading": "undefined: no fault pair (\u00a74.5 item 5)"
+        },
+        "equal_md": true,
+        "component": {
+          "p": 1.0,
+          "holds": false,
+          "falsifies": false
+        }
+      },
+      "B2": {
+        "r_fa": {
+          "n_iw": 19,
+          "n_cn0": 0,
+          "k": 20,
+          "without_data": 0,
+          "strata_without_data": [],
+          "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+          "d1": {
+            "theta": 19.0,
+            "lo": 5.345191017006698,
+            "hi": 86.67704355623272,
+            "se_t": 10.318105143491183,
+            "k": 20,
+            "level": 0.95,
+            "gamma": 0.9272309569629192,
+            "guard": false,
+            "nonfinite": 0,
+            "t_lo": -2.596042261241138,
+            "t_hi": 40.59604226124114,
+            "hall_lo": 5.345191017006698,
+            "hall_hi": 86.67704355623272,
+            "gamma_warning": false,
+            "no_spread": false,
+            "left_out": 0,
+            "item5_p": null
+          },
+          "d2": {
+            "theta": 19.0,
+            "lo": 5.345191017006698,
+            "hi": 86.67704355623272,
+            "se_t": 10.318105143491183,
+            "k": 20,
+            "level": 0.95,
+            "gamma": 0.9272309569629192,
+            "guard": false,
+            "nonfinite": 0,
+            "t_lo": -2.596042261241138,
+            "t_hi": 40.59604226124114,
+            "hall_lo": 5.345191017006698,
+            "hall_hi": 86.67704355623272,
+            "gamma_warning": false,
+            "no_spread": false,
+            "left_out": 0,
+            "item5_p": null
+          },
+          "p": 0.9978588652910346,
+          "holds": false,
+          "falsifies": true,
+          "block_windows": 2,
+          "tau_int_s": 1.0,
+          "ratio": {
+            "decides": "nothing",
+            "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+            "theta": "nan",
+            "lo": "nan",
+            "hi": "nan",
+            "nonfinite": 0,
+            "no_spread": false,
+            "defined": false,
+            "k": 20,
+            "supports": false,
+            "falsifies": false,
+            "reading": "undefined: FA(Bk) = 0 at the point (\u00a74.5 item 13), which no longer decides (item 42)"
+          },
+          "reading": ""
+        },
+        "md": {
+          "n_fault": 0,
+          "k": 0,
+          "without_data": 62,
+          "strata_without_data": [
+            "chirp",
+            "main",
+            "slow"
+          ],
+          "md_iw": "nan",
+          "md_cn0": "nan",
+          "theta": "nan",
+          "lo": "nan",
+          "hi": "nan",
+          "nonfinite": 0,
+          "no_spread": false,
+          "defined": false,
+          "p": 1.0,
+          "holds": false,
+          "block_windows": null,
+          "tau_int_s": null,
+          "gap": {
+            "theta": "nan",
+            "lo": "nan",
+            "hi": "nan",
+            "nonfinite": 0,
+            "no_spread": false,
+            "shown": false,
+            "docs15": "docs/15 \u00a74.5 item 40 (MD(Bk) - MD(IW): a lower end above 0.02 sets Bk aside)"
+          },
+          "reading": "undefined: no fault pair (\u00a74.5 item 5)"
+        },
+        "equal_md": true,
+        "component": {
+          "p": 1.0,
+          "holds": false,
+          "falsifies": true
+        }
+      },
+      "B3c": {
+        "r_fa": {
+          "n_iw": 19,
+          "n_cn0": 517,
+          "k": 20,
+          "without_data": 0,
+          "strata_without_data": [],
+          "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+          "d1": {
+            "theta": -498.0,
+            "lo": -683.0376506621104,
+            "hi": -349.60400236420946,
+            "se_t": 78.19128277185794,
+            "k": 20,
+            "level": 0.95,
+            "gamma": -0.13915344575587946,
+            "guard": false,
+            "nonfinite": 0,
+            "t_lo": -661.6562356865406,
+            "t_hi": -334.34376431345936,
+            "hall_lo": -683.0376506621104,
+            "hall_hi": -349.60400236420946,
+            "gamma_warning": false,
+            "no_spread": false,
+            "left_out": 0,
+            "item5_p": null
+          },
+          "d2": {
+            "theta": -239.5,
+            "lo": -327.8898409211778,
+            "hi": -165.64557450102055,
+            "se_t": 38.284761423680145,
+            "k": 20,
+            "level": 0.95,
+            "gamma": -0.11405153319663792,
+            "guard": false,
+            "nonfinite": 0,
+            "t_lo": -319.63092657704584,
+            "t_hi": -159.36907342295416,
+            "hall_lo": -327.8898409211778,
+            "hall_hi": -165.64557450102055,
+            "gamma_warning": false,
+            "no_spread": false,
+            "left_out": 0,
+            "item5_p": null
+          },
+          "p": 3.6233163479313836e-08,
+          "holds": true,
+          "falsifies": false,
+          "block_windows": 2,
+          "tau_int_s": 1.0,
+          "ratio": {
+            "decides": "nothing",
+            "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+            "theta": 0.0367504835589942,
+            "lo": 0.010333923578219162,
+            "hi": 0.17490245258319764,
+            "se_t": 0.018972772963539747,
+            "k": 20,
+            "level": 0.95,
+            "gamma": 0.7860059105730445,
+            "guard": false,
+            "nonfinite": 0,
+            "t_lo": -0.002959986632522109,
+            "t_hi": 0.07646095375051051,
+            "hall_lo": 0.010333923578219162,
+            "hall_hi": 0.17490245258319764,
+            "gamma_warning": false,
+            "no_spread": false,
+            "left_out": 0,
+            "item5_p": null,
+            "defined": true,
+            "supports": true,
+            "falsifies": false
+          },
+          "reading": ""
+        },
+        "md": {
+          "n_fault": 0,
+          "k": 0,
+          "without_data": 62,
+          "strata_without_data": [
+            "chirp",
+            "main",
+            "slow"
+          ],
+          "md_iw": "nan",
+          "md_cn0": "nan",
+          "theta": "nan",
+          "lo": "nan",
+          "hi": "nan",
+          "nonfinite": 0,
+          "no_spread": false,
+          "defined": false,
+          "p": 1.0,
+          "holds": false,
+          "block_windows": null,
+          "tau_int_s": null,
+          "gap": {
+            "theta": "nan",
+            "lo": "nan",
+            "hi": "nan",
+            "nonfinite": 0,
+            "no_spread": false,
+            "shown": false,
+            "docs15": "docs/15 \u00a74.5 item 40 (MD(Bk) - MD(IW): a lower end above 0.02 sets Bk aside)"
+          },
+          "reading": "undefined: no fault pair (\u00a74.5 item 5)"
+        },
+        "equal_md": true,
+        "component": {
+          "p": 1.0,
+          "holds": false,
+          "falsifies": false
+        }
+      }
+    },
+    "clause": {
+      "decides": {
+        "n_fa": 19,
+        "n_pairs": 12834,
+        "lambda0": 33.60505510682654,
+        "phi": 4.291228070175438,
+        "p": 0.8902810040800077,
+        "holds": true,
+        "alpha": 0.001,
+        "rho": {
+          "1": 2.3493481380714383,
+          "2": 2.728272990256835
+        },
+        "blocks": 16,
+        "block_windows": 2
+      },
+      "beside": {
+        "decides": "nothing",
+        "docs15": "docs/15 \u00a74.5 item 41 (the clause's Poisson p, phi and the blocks' counts, beside)",
+        "p_poisson": 0.9975888400608571,
+        "holds_poisson": true,
+        "phi": 4.291228070175438,
+        "block_counts": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          3,
+          2,
+          0,
+          0,
+          1,
+          1,
+          9,
+          0
+        ]
+      },
+      "reading": "item 32: N is the pairs without a fault in item 14's sense, which excludes every slip; item 38: each at d = n_ghost; item 41: p is the quasi-Poisson p, and its B counts the blocks that hold a fault-free pair (a block of L W consecutive pairs without one has no count; the re-review's M-4)",
+      "docs15": "docs/15 \u00a72.7, the false-alarm clause re-ruled; \u00a74.5 item 14 (the faults), item 32 (the pairs it counts), item 38 (its d) and item 41 (its p)"
+    },
+    "beside": {
+      "alpha_1e-2": {
+        "decides": "nothing",
+        "docs15": "docs/15 \u00a72.7 (alpha_FA = 1e-2 reported beside, N-5)",
+        "alpha": 0.01,
+        "comparators": {
+          "B1": {
+            "n_iw": 168,
+            "n_cn0": 885,
+            "k": 20,
+            "without_data": 0,
+            "strata_without_data": [],
+            "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+            "d1": {
+              "theta": -717.0,
+              "lo": -928.3660653944846,
+              "hi": -533.4636899922873,
+              "se_t": 93.62375729069929,
+              "k": 20,
+              "level": 0.95,
+              "gamma": -0.09007551547245554,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -912.9567760735189,
+              "t_hi": -521.0432239264811,
+              "hall_lo": -928.3660653944846,
+              "hall_hi": -533.4636899922873,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "d2": {
+              "theta": -274.5,
+              "lo": -370.1667676272746,
+              "hi": -186.44910203270308,
+              "se_t": 43.77302693856954,
+              "k": 20,
+              "level": 0.95,
+              "gamma": -0.05321111568453535,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -366.11799831668895,
+              "t_hi": -182.88200168331107,
+              "hall_lo": -370.1667676272746,
+              "hall_hi": -186.44910203270308,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "p": 5.322739684807566e-09,
+            "holds": true,
+            "falsifies": false,
+            "block_windows": 2,
+            "tau_int_s": 1.0,
+            "ratio": {
+              "decides": "nothing",
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+              "theta": 0.18983050847457628,
+              "lo": 0.12785744107243213,
+              "hi": 0.2848734938348323,
+              "se_t": 0.03500888694603916,
+              "k": 20,
+              "level": 0.95,
+              "gamma": 0.255452387175846,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": 0.11655606597845528,
+              "t_hi": 0.2631049509706973,
+              "hall_lo": 0.12785744107243213,
+              "hall_hi": 0.2848734938348323,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null,
+              "defined": true,
+              "supports": true,
+              "falsifies": false
+            },
+            "reading": ""
+          },
+          "B2": {
+            "n_iw": 168,
+            "n_cn0": 0,
+            "k": 20,
+            "without_data": 0,
+            "strata_without_data": [],
+            "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+            "d1": {
+              "theta": 168.0,
+              "lo": 104.90475438984615,
+              "hi": 378.0491265730488,
+              "se_t": 39.527070149927866,
+              "k": 20,
+              "level": 0.95,
+              "gamma": 0.45786039516135074,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": 85.26889137591634,
+              "t_hi": 250.73110862408367,
+              "hall_lo": 104.90475438984615,
+              "hall_hi": 378.0491265730488,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "d2": {
+              "theta": 168.0,
+              "lo": 104.90475438984615,
+              "hi": 378.0491265730488,
+              "se_t": 39.527070149927866,
+              "k": 20,
+              "level": 0.95,
+              "gamma": 0.45786039516135074,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": 85.26889137591634,
+              "t_hi": 250.73110862408367,
+              "hall_lo": 104.90475438984615,
+              "hall_hi": 378.0491265730488,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "p": 0.9999998470924029,
+            "holds": false,
+            "falsifies": true,
+            "block_windows": 2,
+            "tau_int_s": 1.0,
+            "ratio": {
+              "decides": "nothing",
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+              "theta": "nan",
+              "lo": "nan",
+              "hi": "nan",
+              "nonfinite": 0,
+              "no_spread": false,
+              "defined": false,
+              "k": 20,
+              "supports": false,
+              "falsifies": false,
+              "reading": "undefined: FA(Bk) = 0 at the point (\u00a74.5 item 13), which no longer decides (item 42)"
+            },
+            "reading": ""
+          },
+          "B3c": {
+            "n_iw": 168,
+            "n_cn0": 799,
+            "k": 20,
+            "without_data": 0,
+            "strata_without_data": [],
+            "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+            "d1": {
+              "theta": -631.0,
+              "lo": -829.4361184075588,
+              "hi": -457.2277890866823,
+              "se_t": 88.32129818430967,
+              "k": 20,
+              "level": 0.95,
+              "gamma": -0.08475990424080589,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -815.858601616329,
+              "t_hi": -446.141398383671,
+              "hall_lo": -829.4361184075588,
+              "hall_hi": -457.2277890866823,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "d2": {
+              "theta": -231.5,
+              "lo": -323.08253824454727,
+              "hi": -145.98927726098307,
+              "se_t": 42.22970820541386,
+              "k": 20,
+              "level": 0.95,
+              "gamma": -0.04404113911887658,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -319.88779508457515,
+              "t_hi": -143.11220491542485,
+              "hall_lo": -323.08253824454727,
+              "hall_hi": -145.98927726098307,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "p": 2.3685459918535463e-08,
+            "holds": true,
+            "falsifies": false,
+            "block_windows": 2,
+            "tau_int_s": 1.0,
+            "ratio": {
+              "decides": "nothing",
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+              "theta": 0.21026282853566958,
+              "lo": 0.14152287430542781,
+              "hi": 0.3196196777436134,
+              "se_t": 0.039229024225179265,
+              "k": 20,
+              "level": 0.95,
+              "gamma": 0.27376048392153185,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": 0.1281555372014031,
+              "t_hi": 0.29237011986993605,
+              "hall_lo": 0.14152287430542781,
+              "hall_hi": 0.3196196777436134,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null,
+              "defined": true,
+              "supports": true,
+              "falsifies": false
+            },
+            "reading": ""
+          }
+        },
+        "clause": {
+          "n_fa": 168,
+          "n_pairs": 12834,
+          "lambda0": 242.11698841177235,
+          "phi": 6.425396825396826,
+          "p": 0.9710294612066483,
+          "holds": true,
+          "p_poisson": 0.99999979976378,
+          "p_exact_null": 0.0004596063671779799,
+          "alpha": 0.01,
+          "rho": {
+            "1": 1.7248869435393697,
+            "2": 1.9525037756430523
+          },
+          "blocks": 16
+        }
+      },
+      "clause_slip_only": {
+        "decides": "nothing",
+        "docs15": "docs/15 \u00a74.5 item 32 (the clause over the pairs without a slip, beside)",
+        "alpha": 0.001,
+        "n_fa": 19,
+        "n_pairs": 12834,
+        "lambda0": 33.60505510682654,
+        "p_poisson": 0.9975888400608571,
+        "p": 0.8902810040800077,
+        "phi": 4.291228070175438,
+        "increment_only_pairs": 0
+      },
+      "clean_ratio": {
+        "decides": "nothing",
+        "docs15": "docs/15 \u00a72.7 (the clean-twin ratio, beside since I-5)",
+        "reading": "the clean-twin clause would hold if the ratio's 95 % interval includes 1 or lies below it",
+        "pairs": 620,
+        "dropped": {},
+        "computed": true,
+        "comparators": {
+          "B1": {
+            "n_iw": 1,
+            "n_cn0": 1,
+            "k": 5,
+            "without_data": 0,
+            "strata_without_data": [],
+            "theta": 1.0,
+            "lo": "nan",
+            "hi": "nan",
+            "se_t": "nan",
+            "level": 0.95,
+            "gamma": "nan",
+            "guard": false,
+            "nonfinite": 1112,
+            "t_lo": "nan",
+            "t_hi": "nan",
+            "hall_lo": "nan",
+            "hall_hi": "nan",
+            "gamma_warning": true,
+            "no_spread": false,
+            "left_out": 0,
+            "item5_p": null,
+            "defined": true,
+            "block_windows": 2,
+            "tau_int_s": 1.0,
+            "includes_1_or_below": null
+          },
+          "B2": {
+            "n_iw": 1,
+            "n_cn0": 0,
+            "k": 5,
+            "without_data": 0,
+            "strata_without_data": [],
+            "theta": "nan",
+            "lo": "nan",
+            "hi": "nan",
+            "nonfinite": 0,
+            "no_spread": false,
+            "defined": false,
+            "block_windows": 2,
+            "tau_int_s": 1.0,
+            "includes_1_or_below": null
+          },
+          "B3c": {
+            "n_iw": 1,
+            "n_cn0": 0,
+            "k": 5,
+            "without_data": 0,
+            "strata_without_data": [],
+            "theta": "nan",
+            "lo": "nan",
+            "hi": "nan",
+            "nonfinite": 0,
+            "no_spread": false,
+            "defined": false,
+            "block_windows": 2,
+            "tau_int_s": 1.0,
+            "includes_1_or_below": null
+          }
+        },
+        "k": 5,
+        "without_data": 0,
+        "strata_without_data": [],
+        "k_design": 5
+      },
+      "exact_null": {
+        "decides": "nothing",
+        "docs15": "docs/15 \u00a72.7 (the clause's null of exact calibration, beside)",
+        "p": 0.06345170420844139,
+        "lambda": 12.834
+      },
+      "md_matched": {
+        "decides": "nothing",
+        "docs15": "docs/15 \u00a74.5 item 40 (each comparator's false alarms at the threshold matching IW's MD, beside)",
+        "computed": false,
+        "reason": "no fault pair: IW's MD is undefined"
+      },
+      "full_raim": {
+        "decides": "nothing",
+        "docs15": "docs/15 \u00a74.5 item 39 (the full TDCP-RAIM over ghost and real rows, referenced to the clean twins, beside)",
+        "reading": "The full reading tests every ghost and real row through gnssaudit.eval.raim at d = n - rank: n rows less the unknowns the real rows identify (3 position and 1 clock at full geometry); a ghost row adds to n and not to the rank, so d = n_ghost + n_real - 4 at full geometry (docs/15 \u00a74.5 items 10 and 39). It decides nothing.",
+        "gross_check": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a74.5 item 39 (the full TDCP-RAIM over ghost and real rows, referenced to the clean twins, beside)",
+          "bar_m": 1.0,
+          "pairs_ref_not_whole": 50,
+          "twins": {
+            "A-clean-data-r1": 0.0017368562158317502,
+            "A-clean-data-r2": 0.002206367757572991,
+            "A-clean-data-r3": 0.0021949255826712033,
+            "A-clean-data-r4": 0.0020937819460193907,
+            "A-clean-data-r5": 0.002163334285684826,
+            "A-clean-slow-r1": 0.0021631914131869934,
+            "A-clean-slow-r2": 0.002199379008425595,
+            "A-clean-slow-r3": 0.002195132685272938,
+            "A-clean-slow-r4": 0.0018734800363517934,
+            "A-clean-slow-r5": 0.0018999689956835653
+          },
+          "clean_rms_by_elevation": {
+            "decides": "nothing",
+            "bins": [
+              {
+                "lo_deg": 0.0,
+                "hi_deg": 10.0,
+                "rows": 0,
+                "rms_m": null
+              },
+              {
+                "lo_deg": 10.0,
+                "hi_deg": 15.0,
+                "rows": 0,
+                "rms_m": null
+              },
+              {
+                "lo_deg": 15.0,
+                "hi_deg": 20.0,
+                "rows": 0,
+                "rms_m": null
+              },
+              {
+                "lo_deg": 20.0,
+                "hi_deg": 30.0,
+                "rows": 1539,
+                "rms_m": 0.004495791681252939
+              },
+              {
+                "lo_deg": 30.0,
+                "hi_deg": 45.0,
+                "rows": 1083,
+                "rms_m": 0.004575996119063281
+              },
+              {
+                "lo_deg": 45.0,
+                "hi_deg": 90.0,
+                "rows": 570,
+                "rms_m": 0.004504673183512344
+              }
+            ]
+          },
+          "passes": true
+        },
+        "clean_rms_by_elevation": {
+          "decides": "nothing",
+          "bins": [
+            {
+              "lo_deg": 0.0,
+              "hi_deg": 10.0,
+              "rows": 0,
+              "rms_m": null
+            },
+            {
+              "lo_deg": 10.0,
+              "hi_deg": 15.0,
+              "rows": 0,
+              "rms_m": null
+            },
+            {
+              "lo_deg": 15.0,
+              "hi_deg": 20.0,
+              "rows": 0,
+              "rms_m": null
+            },
+            {
+              "lo_deg": 20.0,
+              "hi_deg": 30.0,
+              "rows": 1539,
+              "rms_m": 0.004495791681252939
+            },
+            {
+              "lo_deg": 30.0,
+              "hi_deg": 45.0,
+              "rows": 1083,
+              "rms_m": 0.004575996119063281
+            },
+            {
+              "lo_deg": 45.0,
+              "hi_deg": 90.0,
+              "rows": 570,
+              "rms_m": 0.004504673183512344
+            }
+          ]
+        },
+        "ref_not_whole": {
+          "pairs": 1035,
+          "fault_free": 1035,
+          "docs15": "docs/15 \u00a74.5 item 48 (a pair whose +-5 s reference window is not whole inside the record is dropped from the full reading, and counted)",
+          "reading": "scored pairs whose +-5 s reference window is not whole inside the record (from the clean twins' first observables epoch to their last increment's start): out of this reading, in the deciding one"
+        },
+        "computed": true,
+        "pairs": 11799,
+        "fault_free": 11799,
+        "counts": {
+          "IW": 7,
+          "B1": 416,
+          "B2": 2,
+          "B3c": 376
+        },
+        "comparators": {
+          "B1": {
+            "r_fa": {
+              "n_iw": 7,
+              "n_cn0": 416,
+              "k": 20,
+              "without_data": 0,
+              "strata_without_data": [],
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+              "d1": {
+                "theta": -409.0,
+                "lo": -573.1303745455879,
+                "hi": -270.35276741803716,
+                "se_t": 71.54993662603258,
+                "k": 20,
+                "level": 0.95,
+                "gamma": -0.10727782988634893,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -558.7557384496763,
+                "t_hi": -259.24426155032376,
+                "hall_lo": -573.1303745455879,
+                "hall_hi": -270.35276741803716,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "d2": {
+                "theta": -201.0,
+                "lo": -281.6436345599012,
+                "hi": -131.29898367282365,
+                "se_t": 35.625737336803596,
+                "k": 20,
+                "level": 0.95,
+                "gamma": -0.09298906447420488,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -275.56552520196215,
+                "t_hi": -126.43447479803787,
+                "hall_lo": -281.6436345599012,
+                "hall_hi": -131.29898367282365,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "p": 5.942215547193855e-07,
+              "holds": true,
+              "falsifies": false,
+              "block_windows": 2,
+              "tau_int_s": 1.0,
+              "ratio": {
+                "decides": "nothing",
+                "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+                "theta": 0.016826923076923076,
+                "lo": 0.0012604291520121064,
+                "hi": 0.08574237259293895,
+                "se_t": 0.013276010973320295,
+                "k": 20,
+                "level": 0.95,
+                "gamma": 1.309187676050681,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -0.010960087236824966,
+                "t_hi": 0.044613933390671115,
+                "hall_lo": 0.0012604291520121064,
+                "hall_hi": 0.08574237259293895,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null,
+                "defined": true,
+                "supports": true,
+                "falsifies": false
+              },
+              "reading": "",
+              "decides": "nothing"
+            }
+          },
+          "B2": {
+            "r_fa": {
+              "n_iw": 7,
+              "n_cn0": 2,
+              "k": 20,
+              "without_data": 0,
+              "strata_without_data": [],
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+              "d1": {
+                "theta": 5.0,
+                "lo": 0.4415729747257844,
+                "hi": 24.27125774195317,
+                "se_t": 4.128572606411266,
+                "k": 20,
+                "level": 0.95,
+                "gamma": 1.5237691079436049,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -3.6412017755899875,
+                "t_hi": 13.641201775589987,
+                "hall_lo": 0.4415729747257844,
+                "hall_hi": 24.27125774195317,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "d2": {
+                "theta": 6.0,
+                "lo": 0.6246434238561749,
+                "hi": 30.03999704101153,
+                "se_t": 4.52902464002899,
+                "k": 20,
+                "level": 0.95,
+                "gamma": 1.2678367698470014,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -3.4793575145886084,
+                "t_hi": 15.479357514588608,
+                "hall_lo": 0.6246434238561749,
+                "hall_hi": 30.03999704101153,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "p": 0.9855209098467971,
+              "holds": false,
+              "falsifies": true,
+              "block_windows": 2,
+              "tau_int_s": 1.0,
+              "ratio": {
+                "decides": "nothing",
+                "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+                "theta": 3.5,
+                "lo": "nan",
+                "hi": "nan",
+                "se_t": "nan",
+                "k": 20,
+                "level": 0.95,
+                "gamma": "nan",
+                "guard": false,
+                "nonfinite": 1168,
+                "t_lo": "nan",
+                "t_hi": "nan",
+                "hall_lo": "nan",
+                "hall_hi": "nan",
+                "gamma_warning": true,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null,
+                "defined": true,
+                "supports": false,
+                "falsifies": false
+              },
+              "reading": "",
+              "decides": "nothing"
+            }
+          },
+          "B3c": {
+            "r_fa": {
+              "n_iw": 7,
+              "n_cn0": 376,
+              "k": 20,
+              "without_data": 0,
+              "strata_without_data": [],
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+              "d1": {
+                "theta": -369.0,
+                "lo": -529.9098374991288,
+                "hi": -241.37797219860965,
+                "se_t": 67.5329783903342,
+                "k": 20,
+                "level": 0.95,
+                "gamma": -0.14585223432499786,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -510.34814823680597,
+                "t_hi": -227.65185176319403,
+                "hall_lo": -529.9098374991288,
+                "hall_hi": -241.37797219860965,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "d2": {
+                "theta": -181.0,
+                "lo": -260.0115339605036,
+                "hi": -116.81476920266469,
+                "se_t": 33.65036708445018,
+                "k": 20,
+                "level": 0.95,
+                "gamma": -0.13134207990010746,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -251.4310277474238,
+                "t_hi": -110.56897225257619,
+                "hall_lo": -260.0115339605036,
+                "hall_hi": -116.81476920266469,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "p": 5.00793117744536e-07,
+              "holds": true,
+              "falsifies": false,
+              "block_windows": 2,
+              "tau_int_s": 1.0,
+              "ratio": {
+                "decides": "nothing",
+                "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+                "theta": 0.018617021276595744,
+                "lo": 0.0016701567859154325,
+                "hi": 0.09199361996432096,
+                "se_t": 0.014862446110783684,
+                "k": 20,
+                "level": 0.95,
+                "gamma": 1.4067373325860546,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -0.01249043594062172,
+                "t_hi": 0.04972447849381321,
+                "hall_lo": 0.0016701567859154325,
+                "hall_hi": 0.09199361996432096,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null,
+                "defined": true,
+                "supports": true,
+                "falsifies": false
+              },
+              "reading": "",
+              "decides": "nothing"
+            }
+          }
+        },
+        "clause": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a74.5 item 41 (the clause's Poisson p, phi and the blocks' counts, beside)",
+          "block_windows": 2,
+          "n_fa": 7,
+          "n_pairs": 11799,
+          "lambda0": 37.409324058542076,
+          "phi": 1.795918367346939,
+          "p": 0.9999984318327224,
+          "holds": true,
+          "p_poisson": 0.9999999997445245,
+          "p_exact_null": 0.9487913087441318,
+          "alpha": 0.001,
+          "rho": {
+            "2": 2.728272990256835,
+            "3": 3.040463085046568,
+            "4": 3.323614360280372
+          },
+          "blocks": 15
+        },
+        "d_full": {
+          "2": 1026,
+          "3": 4221,
+          "4": 6552
+        },
+        "real_rows": {
+          "kept": 67941,
+          "dropped": {
+            "the real satellite has no valid geometry at both ends": 3
+          }
+        },
+        "jammed_spread_m": {
+          "median": 0.0026810110369375195,
+          "max": 0.6486754891090527
+        },
+        "multi_unit_share": {
+          "IW": {
+            "alarms": 7,
+            "at_multi_unit_epochs": 2,
+            "share": 0.2857142857142857
+          },
+          "B1": {
+            "alarms": 416,
+            "at_multi_unit_epochs": 413,
+            "share": 0.9927884615384616
+          },
+          "B2": {
+            "alarms": 2,
+            "at_multi_unit_epochs": 0,
+            "share": 0.0
+          },
+          "B3c": {
+            "alarms": 376,
+            "at_multi_unit_epochs": 375,
+            "share": 0.9973404255319149
+          }
+        },
+        "multi_unit_share_reading": "an epoch is a pair's recording time t rounded to 1 ms: units whose pair grids (first target + k Delta) are offset by a fraction of Delta share no epoch, even where they overlap in time (the re-review's M-4)",
+        "position_shifts": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a74.5 items 11 and 39 (the position moved by +-5 m, beside)",
+          "alpha": 0.001,
+          "nominal": {
+            "IW": 7,
+            "B1": 416,
+            "B2": 2,
+            "B3c": 376
+          },
+          "counts": {
+            "E+5": {
+              "IW": 7,
+              "B1": 416,
+              "B2": 2,
+              "B3c": 376
+            },
+            "E-5": {
+              "IW": 7,
+              "B1": 416,
+              "B2": 2,
+              "B3c": 376
+            },
+            "N+5": {
+              "IW": 7,
+              "B1": 416,
+              "B2": 2,
+              "B3c": 376
+            },
+            "N-5": {
+              "IW": 7,
+              "B1": 416,
+              "B2": 2,
+              "B3c": 376
+            },
+            "U+5": {
+              "IW": 7,
+              "B1": 416,
+              "B2": 2,
+              "B3c": 376
+            },
+            "U-5": {
+              "IW": 7,
+              "B1": 416,
+              "B2": 2,
+              "B3c": 376
+            }
+          }
+        }
+      },
+      "gate": {
+        "decides": "nothing",
+        "docs15": "docs/15 \u00a74.5 item 12 (P9's gated windows, beside)",
+        "pairs": 48,
+        "iw_alarms_fault_free": 0
+      },
+      "route_b": {
+        "decides": "nothing",
+        "docs15": "docs/15 \u00a72.7 (faults on real satellites: Route B, exploratory) and \u00a74.5 item 14",
+        "computed": false,
+        "reason": "faults on real satellites are Route B, exploratory; not computed by this scorer"
+      }
+    },
+    "pairs": {
+      "scored": 12834,
+      "dropped": {},
+      "faults": 0,
+      "fault_free": 12834,
+      "slip": 0,
+      "increment_only": 0,
+      "real_dropped": 3
+    },
+    "design": {
+      "k": 20,
+      "strata": [
+        "chirp",
+        "main",
+        "slow"
+      ],
+      "n_boot": 2000,
+      "seed": 20261104,
+      "window_s": 2.0,
+      "lag_s": 1.0,
+      "reading": "k is the full design's; each interval's K counts the realizations carrying its data, over the strata that hold any (docs/15 \u00a74.5 items 45 and 46)"
+    },
+    "docs15": "docs/15 \u00a72.7 and \u00a72.9 (H5a); \u00a74.5 items 5, 6, 13, 27, 38, 40, 42, 45, 46, 49, 50 and 51",
+    "label": "conditional, exploratory; front-end premise unresolved",
+    "units": {
+      "read": 207,
+      "left_out": {
+        "units": 0,
+        "cells": []
+      },
+      "families": {
+        "chirp": [
+          "chirp"
+        ],
+        "main": [
+          "cw",
+          "swept_cw"
+        ],
+        "pulsed": [
+          "pulsed_cw",
+          "pulsed_noise"
+        ],
+        "slow": [
+          "slow_cw_0p1",
+          "slow_cw_2",
+          "slow_envelope"
+        ]
+      },
+      "not_read": {
+        "e5": 50,
+        "main": 63,
+        "mode_b": 15,
+        "oracle": 30
+      },
+      "absent": {},
+      "docs15": "docs/15 \u00a74.5 item 9"
+    },
+    "position": {
+      "ecef_m": [
+        2176352.7531105126,
+        622783.8556223953,
+        5942981.098999195
+      ],
+      "nav": "raw/igs-brdc/extracted/BRDC00IGS_R_20232610000_01D_MN.rnx",
+      "day_start_gps_s": 1379030400.0,
+      "skipped": {
+        "R": 1196,
+        "C": 1081,
+        "J": 100,
+        "I": 187,
+        "S": 10577
+      },
+      "source": "experiments/admit-fgi-jt2023-JT23_4.1.5-sky.yaml",
+      "spp_epochs": 630,
+      "clean_twins": [
+        "A-clean-data-r1",
+        "A-clean-data-r2",
+        "A-clean-data-r3",
+        "A-clean-data-r4",
+        "A-clean-data-r5",
+        "A-clean-slow-r1",
+        "A-clean-slow-r2",
+        "A-clean-slow-r3",
+        "A-clean-slow-r4",
+        "A-clean-slow-r5"
+      ],
+      "sd_m": [
+        2.9266410861781047,
+        1.938343690725544,
+        6.995720865036542
+      ],
+      "docs15": "docs/15 \u00a74.5 item 11"
+    },
+    "b1": {
+      "source": "fitted on the run's clean twins 1-5 (docs/15 \u00a74.5 item 18)",
+      "clean_twins": [
+        "A-clean-data-r1",
+        "A-clean-data-r2",
+        "A-clean-data-r3",
+        "A-clean-data-r4",
+        "A-clean-data-r5",
+        "A-clean-slow-r1",
+        "A-clean-slow-r2",
+        "A-clean-slow-r3",
+        "A-clean-slow-r4",
+        "A-clean-slow-r5"
+      ],
+      "epochs": 62944,
+      "realizations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "c_i_m2hz": 0.029933695234672552,
+      "band": "G1",
+      "finite": true,
+      "b1_absent": null,
+      "docs15": "docs/15 section 4.5 items 18 and 51: B1's constant, fitted on set B's clean twins 1-5; where it is not finite, B1 has no valid prediction or variance and leaves the models and H5a's weightings present (s40's rule), and nothing stops"
+    },
+    "configuration": {
+      "iw": {
+        "key": "W2-gate5-fG4-off-off",
+        "window_s": 2.0,
+        "dyn": "gate",
+        "gate_z": 5.0,
+        "fg_mult": 4.0,
+        "amp": "off",
+        "common_mode": "off",
+        "causal": false
+      },
+      "real_channels": {
+        "key": "W2-gate5-fG4-off-off",
+        "window_s": 2.0,
+        "dyn": "gate",
+        "gate_z": 5.0,
+        "fg_mult": 4.0,
+        "amp": "off",
+        "common_mode": "off",
+        "causal": false
+      },
+      "real_label": "the frozen IW configuration with its amplitude step off on real channels (docs/15 \u00a74.5 item 11)",
+      "lag_s": 1.0,
+      "alert_limit_m": 0.05,
+      "alpha_fa": 0.001,
+      "alpha_beside": 0.01,
+      "slip_cyc": 0.5,
+      "tau_loop_s": 0.03,
+      "b2_ghost_elevation_deg": 90.0,
+      "b2_real_elevation": "the satellite's, at the static position",
+      "reference_half_s": 5.0
+    }
+  },
+  "beside": {
+    "realizations": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "why": "outside IW's selection (R-P3-3)",
+    "h5a": {
+      "decision": {
+        "rule_holds": false,
+        "falsified": true,
+        "p": 1.0,
+        "components": [
+          {
+            "name": "B1",
+            "p": 1.0,
+            "holds": false,
+            "falsifies": false
+          },
+          {
+            "name": "B2",
+            "p": 1.0,
+            "holds": false,
+            "falsifies": true
+          },
+          {
+            "name": "B3c",
+            "p": 1.0,
+            "holds": false,
+            "falsifies": false
+          }
+        ],
+        "set_aside": [],
+        "computed": true,
+        "reading": ""
+      },
+      "comparators": {
+        "B1": {
+          "r_fa": {
+            "n_iw": 15,
+            "n_cn0": 290,
+            "k": 10,
+            "without_data": 0,
+            "strata_without_data": [],
+            "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+            "d1": {
+              "theta": -275.0,
+              "lo": -455.9065163237161,
+              "hi": -171.60223760262403,
+              "se_t": 55.82733395675877,
+              "k": 10,
+              "level": 0.95,
+              "gamma": -0.29714147877768776,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -401.2902033902093,
+              "t_hi": -148.70979660979071,
+              "hall_lo": -455.9065163237161,
+              "hall_hi": -171.60223760262403,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "d2": {
+              "theta": -130.0,
+              "lo": -214.0599807384464,
+              "hi": -79.47244928726639,
+              "se_t": 26.961749523049722,
+              "k": 10,
+              "level": 0.95,
+              "gamma": -0.27629473243844443,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -190.991714805138,
+              "t_hi": -69.008285194862,
+              "hall_lo": -214.0599807384464,
+              "hall_hi": -79.47244928726639,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "p": 1.396691005003244e-05,
+            "holds": true,
+            "falsifies": false,
+            "block_windows": 2,
+            "tau_int_s": 1.0,
+            "ratio": {
+              "decides": "nothing",
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+              "theta": 0.05172413793103448,
+              "lo": 0.011566505202348934,
+              "hi": 0.24306664367588374,
+              "se_t": 0.028573063515903514,
+              "k": 10,
+              "level": 0.95,
+              "gamma": 0.9304572289138142,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -0.012912622364554711,
+              "t_hi": 0.11636089822662368,
+              "hall_lo": 0.011566505202348934,
+              "hall_hi": 0.24306664367588374,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null,
+              "defined": true,
+              "supports": true,
+              "falsifies": false
+            },
+            "reading": ""
+          },
+          "md": {
+            "n_fault": 0,
+            "k": 0,
+            "without_data": 32,
+            "strata_without_data": [
+              "chirp",
+              "main",
+              "slow"
+            ],
+            "md_iw": "nan",
+            "md_cn0": "nan",
+            "theta": "nan",
+            "lo": "nan",
+            "hi": "nan",
+            "nonfinite": 0,
+            "no_spread": false,
+            "defined": false,
+            "p": 1.0,
+            "holds": false,
+            "block_windows": null,
+            "tau_int_s": null,
+            "gap": {
+              "theta": "nan",
+              "lo": "nan",
+              "hi": "nan",
+              "nonfinite": 0,
+              "no_spread": false,
+              "shown": false,
+              "docs15": "docs/15 \u00a74.5 item 40 (MD(Bk) - MD(IW): a lower end above 0.02 sets Bk aside)"
+            },
+            "reading": "undefined: no fault pair (\u00a74.5 item 5)"
+          },
+          "equal_md": true,
+          "component": {
+            "p": 1.0,
+            "holds": false,
+            "falsifies": false
+          }
+        },
+        "B2": {
+          "r_fa": {
+            "n_iw": 15,
+            "n_cn0": 0,
+            "k": 10,
+            "without_data": 0,
+            "strata_without_data": [],
+            "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+            "d1": {
+              "theta": 15.0,
+              "lo": 3.2142788341090167,
+              "hi": 65.56405499323992,
+              "se_t": 9.3640159895892,
+              "k": 10,
+              "level": 0.95,
+              "gamma": 1.2724451353551525,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -6.18287584340613,
+              "t_hi": 36.18287584340613,
+              "hall_lo": 3.2142788341090167,
+              "hall_hi": 65.56405499323992,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "d2": {
+              "theta": 15.0,
+              "lo": 3.2142788341090167,
+              "hi": 65.56405499323992,
+              "se_t": 9.3640159895892,
+              "k": 10,
+              "level": 0.95,
+              "gamma": 1.2724451353551525,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -6.18287584340613,
+              "t_hi": 36.18287584340613,
+              "hall_lo": 3.2142788341090167,
+              "hall_hi": 65.56405499323992,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "p": 0.9941199842100437,
+            "holds": false,
+            "falsifies": true,
+            "block_windows": 2,
+            "tau_int_s": 1.0,
+            "ratio": {
+              "decides": "nothing",
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+              "theta": "nan",
+              "lo": "nan",
+              "hi": "nan",
+              "nonfinite": 0,
+              "no_spread": false,
+              "defined": false,
+              "k": 10,
+              "supports": false,
+              "falsifies": false,
+              "reading": "undefined: FA(Bk) = 0 at the point (\u00a74.5 item 13), which no longer decides (item 42)"
+            },
+            "reading": ""
+          },
+          "md": {
+            "n_fault": 0,
+            "k": 0,
+            "without_data": 32,
+            "strata_without_data": [
+              "chirp",
+              "main",
+              "slow"
+            ],
+            "md_iw": "nan",
+            "md_cn0": "nan",
+            "theta": "nan",
+            "lo": "nan",
+            "hi": "nan",
+            "nonfinite": 0,
+            "no_spread": false,
+            "defined": false,
+            "p": 1.0,
+            "holds": false,
+            "block_windows": null,
+            "tau_int_s": null,
+            "gap": {
+              "theta": "nan",
+              "lo": "nan",
+              "hi": "nan",
+              "nonfinite": 0,
+              "no_spread": false,
+              "shown": false,
+              "docs15": "docs/15 \u00a74.5 item 40 (MD(Bk) - MD(IW): a lower end above 0.02 sets Bk aside)"
+            },
+            "reading": "undefined: no fault pair (\u00a74.5 item 5)"
+          },
+          "equal_md": true,
+          "component": {
+            "p": 1.0,
+            "holds": false,
+            "falsifies": true
+          }
+        },
+        "B3c": {
+          "r_fa": {
+            "n_iw": 15,
+            "n_cn0": 275,
+            "k": 10,
+            "without_data": 0,
+            "strata_without_data": [],
+            "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+            "d1": {
+              "theta": -260.0,
+              "lo": -444.34409047792303,
+              "hi": -161.2615514813066,
+              "se_t": 54.03788220335044,
+              "k": 10,
+              "level": 0.95,
+              "gamma": -0.32165135305678855,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -382.24218228875486,
+              "t_hi": -137.75781771124514,
+              "hall_lo": -444.34409047792303,
+              "hall_hi": -161.2615514813066,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "d2": {
+              "theta": -122.5,
+              "lo": -208.94375873224521,
+              "hi": -74.25794767578628,
+              "se_t": 26.182650287435543,
+              "k": 10,
+              "level": 0.95,
+              "gamma": -0.3064630271992402,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -181.7292698887628,
+              "t_hi": -63.27073011123721,
+              "hall_lo": -208.94375873224521,
+              "hall_hi": -74.25794767578628,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null
+            },
+            "p": 1.3905567369217927e-05,
+            "holds": true,
+            "falsifies": false,
+            "block_windows": 2,
+            "tau_int_s": 1.0,
+            "ratio": {
+              "decides": "nothing",
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+              "theta": 0.05454545454545454,
+              "lo": 0.011798453049218616,
+              "hi": 0.2583795962582255,
+              "se_t": 0.030393590748384807,
+              "k": 10,
+              "level": 0.95,
+              "gamma": 0.928407951090838,
+              "guard": false,
+              "nonfinite": 0,
+              "t_lo": -0.014209624469161401,
+              "t_hi": 0.12330053356007048,
+              "hall_lo": 0.011798453049218616,
+              "hall_hi": 0.2583795962582255,
+              "gamma_warning": false,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null,
+              "defined": true,
+              "supports": true,
+              "falsifies": false
+            },
+            "reading": ""
+          },
+          "md": {
+            "n_fault": 0,
+            "k": 0,
+            "without_data": 32,
+            "strata_without_data": [
+              "chirp",
+              "main",
+              "slow"
+            ],
+            "md_iw": "nan",
+            "md_cn0": "nan",
+            "theta": "nan",
+            "lo": "nan",
+            "hi": "nan",
+            "nonfinite": 0,
+            "no_spread": false,
+            "defined": false,
+            "p": 1.0,
+            "holds": false,
+            "block_windows": null,
+            "tau_int_s": null,
+            "gap": {
+              "theta": "nan",
+              "lo": "nan",
+              "hi": "nan",
+              "nonfinite": 0,
+              "no_spread": false,
+              "shown": false,
+              "docs15": "docs/15 \u00a74.5 item 40 (MD(Bk) - MD(IW): a lower end above 0.02 sets Bk aside)"
+            },
+            "reading": "undefined: no fault pair (\u00a74.5 item 5)"
+          },
+          "equal_md": true,
+          "component": {
+            "p": 1.0,
+            "holds": false,
+            "falsifies": false
+          }
+        }
+      },
+      "clause": {
+        "decides": {
+          "n_fa": 15,
+          "n_pairs": 6634,
+          "lambda0": 17.394562792299002,
+          "phi": 4.0488888888888885,
+          "p": 0.622150276658048,
+          "holds": true,
+          "alpha": 0.001,
+          "rho": {
+            "1": 2.3493481380714383,
+            "2": 2.728272990256835
+          },
+          "blocks": 16,
+          "block_windows": 2
+        },
+        "beside": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a74.5 item 41 (the clause's Poisson p, phi and the blocks' counts, beside)",
+          "p_poisson": 0.7496057584713423,
+          "holds_poisson": true,
+          "phi": 4.0488888888888885,
+          "block_counts": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            8,
+            0
+          ]
+        },
+        "reading": "item 32: N is the pairs without a fault in item 14's sense, which excludes every slip; item 38: each at d = n_ghost; item 41: p is the quasi-Poisson p, and its B counts the blocks that hold a fault-free pair (a block of L W consecutive pairs without one has no count; the re-review's M-4)",
+        "docs15": "docs/15 \u00a72.7, the false-alarm clause re-ruled; \u00a74.5 item 14 (the faults), item 32 (the pairs it counts), item 38 (its d) and item 41 (its p)"
+      },
+      "beside": {
+        "alpha_1e-2": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a72.7 (alpha_FA = 1e-2 reported beside, N-5)",
+          "alpha": 0.01,
+          "comparators": {
+            "B1": {
+              "n_iw": 94,
+              "n_cn0": 454,
+              "k": 10,
+              "without_data": 0,
+              "strata_without_data": [],
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+              "d1": {
+                "theta": -360.0,
+                "lo": -532.8812066334872,
+                "hi": -238.4235798001958,
+                "se_t": 62.065339115714686,
+                "k": 10,
+                "level": 0.95,
+                "gamma": -0.20195039531092746,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -500.4015514421136,
+                "t_hi": -219.59844855788643,
+                "hall_lo": -532.8812066334872,
+                "hall_hi": -238.4235798001958,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "d2": {
+                "theta": -133.0,
+                "lo": -205.85619839344025,
+                "hi": -72.95683846607304,
+                "se_t": 28.95401661298694,
+                "k": 10,
+                "level": 0.95,
+                "gamma": -0.11501874562659016,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -198.49853607284663,
+                "t_hi": -67.50146392715337,
+                "hall_lo": -205.85619839344025,
+                "hall_hi": -72.95683846607304,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "p": 7.5256725144204085e-06,
+              "holds": true,
+              "falsifies": false,
+              "block_windows": 2,
+              "tau_int_s": 1.0,
+              "ratio": {
+                "decides": "nothing",
+                "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+                "theta": 0.20704845814977973,
+                "lo": 0.11711531506694954,
+                "hi": 0.3467700873908346,
+                "se_t": 0.0471393868624475,
+                "k": 10,
+                "level": 0.95,
+                "gamma": 0.2455490134132263,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": 0.10041175650897852,
+                "t_hi": 0.313685159790581,
+                "hall_lo": 0.11711531506694954,
+                "hall_hi": 0.3467700873908346,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null,
+                "defined": true,
+                "supports": true,
+                "falsifies": false
+              },
+              "reading": ""
+            },
+            "B2": {
+              "n_iw": 94,
+              "n_cn0": 0,
+              "k": 10,
+              "without_data": 0,
+              "strata_without_data": [],
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+              "d1": {
+                "theta": 94.0,
+                "lo": 48.555691360680555,
+                "hi": 339.96546818323804,
+                "se_t": 28.757824570276266,
+                "k": 10,
+                "level": 0.95,
+                "gamma": 0.6253517898036048,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": 28.945281161855334,
+                "t_hi": 159.05471883814465,
+                "hall_lo": 48.555691360680555,
+                "hall_hi": 339.96546818323804,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "d2": {
+                "theta": 94.0,
+                "lo": 48.555691360680555,
+                "hi": 339.96546818323804,
+                "se_t": 28.757824570276266,
+                "k": 10,
+                "level": 0.95,
+                "gamma": 0.6253517898036048,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": 28.945281161855334,
+                "t_hi": 159.05471883814465,
+                "hall_lo": 48.555691360680555,
+                "hall_hi": 339.96546818323804,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "p": 0.9999110127788674,
+              "holds": false,
+              "falsifies": true,
+              "block_windows": 2,
+              "tau_int_s": 1.0,
+              "ratio": {
+                "decides": "nothing",
+                "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+                "theta": "nan",
+                "lo": "nan",
+                "hi": "nan",
+                "nonfinite": 0,
+                "no_spread": false,
+                "defined": false,
+                "k": 10,
+                "supports": false,
+                "falsifies": false,
+                "reading": "undefined: FA(Bk) = 0 at the point (\u00a74.5 item 13), which no longer decides (item 42)"
+              },
+              "reading": ""
+            },
+            "B3c": {
+              "n_iw": 94,
+              "n_cn0": 412,
+              "k": 10,
+              "without_data": 0,
+              "strata_without_data": [],
+              "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+              "d1": {
+                "theta": -318.0,
+                "lo": -477.1976381593706,
+                "hi": -203.2648048693478,
+                "se_t": 58.10649680626651,
+                "k": 10,
+                "level": 0.95,
+                "gamma": -0.18917321638913448,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -449.4460279554068,
+                "t_hi": -186.5539720445932,
+                "hall_lo": -477.1976381593706,
+                "hall_hi": -203.2648048693478,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "d2": {
+                "theta": -112.0,
+                "lo": -181.1741449263475,
+                "hi": -53.71532371942104,
+                "se_t": 27.855069220163042,
+                "k": 10,
+                "level": 0.95,
+                "gamma": -0.10220082110659552,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": -175.01254435663162,
+                "t_hi": -48.98745564336837,
+                "hall_lo": -181.1741449263475,
+                "hall_hi": -53.71532371942104,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null
+              },
+              "p": 1.6459751297833966e-05,
+              "holds": true,
+              "falsifies": false,
+              "block_windows": 2,
+              "tau_int_s": 1.0,
+              "ratio": {
+                "decides": "nothing",
+                "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+                "theta": 0.22815533980582525,
+                "lo": 0.12956475376595356,
+                "hi": 0.3936748004274644,
+                "se_t": 0.052724947256990264,
+                "k": 10,
+                "level": 0.95,
+                "gamma": 0.2801756241127353,
+                "guard": false,
+                "nonfinite": 0,
+                "t_lo": 0.10888322271026717,
+                "t_hi": 0.3474274569013833,
+                "hall_lo": 0.12956475376595356,
+                "hall_hi": 0.3936748004274644,
+                "gamma_warning": false,
+                "no_spread": false,
+                "left_out": 0,
+                "item5_p": null,
+                "defined": true,
+                "supports": true,
+                "falsifies": false
+              },
+              "reading": ""
+            }
+          },
+          "clause": {
+            "n_fa": 94,
+            "n_pairs": 6634,
+            "lambda0": 125.2954273990316,
+            "phi": 6.0113475177304965,
+            "p": 0.8825898284869789,
+            "holds": true,
+            "p_poisson": 0.9984611416885522,
+            "p_exact_null": 0.0007938376154315654,
+            "alpha": 0.01,
+            "rho": {
+              "1": 1.7248869435393697,
+              "2": 1.9525037756430523
+            },
+            "blocks": 16
+          }
+        },
+        "clause_slip_only": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a74.5 item 32 (the clause over the pairs without a slip, beside)",
+          "alpha": 0.001,
+          "n_fa": 15,
+          "n_pairs": 6634,
+          "lambda0": 17.394562792299002,
+          "p_poisson": 0.7496057584713423,
+          "p": 0.622150276658048,
+          "phi": 4.0488888888888885,
+          "increment_only_pairs": 0
+        },
+        "clean_ratio": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a72.7 (the clean-twin ratio, beside since I-5)",
+          "reading": "the clean-twin clause would hold if the ratio's 95 % interval includes 1 or lies below it",
+          "pairs": 620,
+          "dropped": {},
+          "computed": true,
+          "comparators": {
+            "B1": {
+              "n_iw": 1,
+              "n_cn0": 1,
+              "k": 5,
+              "without_data": 0,
+              "strata_without_data": [],
+              "theta": 1.0,
+              "lo": "nan",
+              "hi": "nan",
+              "se_t": "nan",
+              "level": 0.95,
+              "gamma": "nan",
+              "guard": false,
+              "nonfinite": 1112,
+              "t_lo": "nan",
+              "t_hi": "nan",
+              "hall_lo": "nan",
+              "hall_hi": "nan",
+              "gamma_warning": true,
+              "no_spread": false,
+              "left_out": 0,
+              "item5_p": null,
+              "defined": true,
+              "block_windows": 2,
+              "tau_int_s": 1.0,
+              "includes_1_or_below": null
+            },
+            "B2": {
+              "n_iw": 1,
+              "n_cn0": 0,
+              "k": 5,
+              "without_data": 0,
+              "strata_without_data": [],
+              "theta": "nan",
+              "lo": "nan",
+              "hi": "nan",
+              "nonfinite": 0,
+              "no_spread": false,
+              "defined": false,
+              "block_windows": 2,
+              "tau_int_s": 1.0,
+              "includes_1_or_below": null
+            },
+            "B3c": {
+              "n_iw": 1,
+              "n_cn0": 0,
+              "k": 5,
+              "without_data": 0,
+              "strata_without_data": [],
+              "theta": "nan",
+              "lo": "nan",
+              "hi": "nan",
+              "nonfinite": 0,
+              "no_spread": false,
+              "defined": false,
+              "block_windows": 2,
+              "tau_int_s": 1.0,
+              "includes_1_or_below": null
+            }
+          },
+          "k": 5,
+          "without_data": 0,
+          "strata_without_data": [],
+          "k_design": 5
+        },
+        "exact_null": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a72.7 (the clause's null of exact calibration, beside)",
+          "p": 0.0035557320411568607,
+          "lambda": 6.634
+        },
+        "md_matched": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a74.5 item 40 (each comparator's false alarms at the threshold matching IW's MD, beside)",
+          "computed": false,
+          "reason": "no fault pair: IW's MD is undefined"
+        },
+        "full_raim": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a74.5 item 39 (the full TDCP-RAIM over ghost and real rows, referenced to the clean twins, beside)",
+          "reading": "The full reading tests every ghost and real row through gnssaudit.eval.raim at d = n - rank: n rows less the unknowns the real rows identify (3 position and 1 clock at full geometry); a ghost row adds to n and not to the rank, so d = n_ghost + n_real - 4 at full geometry (docs/15 \u00a74.5 items 10 and 39). It decides nothing.",
+          "gross_check": {
+            "decides": "nothing",
+            "docs15": "docs/15 \u00a74.5 item 39 (the full TDCP-RAIM over ghost and real rows, referenced to the clean twins, beside)",
+            "bar_m": 1.0,
+            "pairs_ref_not_whole": 50,
+            "twins": {
+              "A-clean-data-r1": 0.0017368562158317502,
+              "A-clean-data-r2": 0.002206367757572991,
+              "A-clean-data-r3": 0.0021949255826712033,
+              "A-clean-data-r4": 0.0020937819460193907,
+              "A-clean-data-r5": 0.002163334285684826,
+              "A-clean-slow-r1": 0.0021631914131869934,
+              "A-clean-slow-r2": 0.002199379008425595,
+              "A-clean-slow-r3": 0.002195132685272938,
+              "A-clean-slow-r4": 0.0018734800363517934,
+              "A-clean-slow-r5": 0.0018999689956835653
+            },
+            "clean_rms_by_elevation": {
+              "decides": "nothing",
+              "bins": [
+                {
+                  "lo_deg": 0.0,
+                  "hi_deg": 10.0,
+                  "rows": 0,
+                  "rms_m": null
+                },
+                {
+                  "lo_deg": 10.0,
+                  "hi_deg": 15.0,
+                  "rows": 0,
+                  "rms_m": null
+                },
+                {
+                  "lo_deg": 15.0,
+                  "hi_deg": 20.0,
+                  "rows": 0,
+                  "rms_m": null
+                },
+                {
+                  "lo_deg": 20.0,
+                  "hi_deg": 30.0,
+                  "rows": 1539,
+                  "rms_m": 0.004495791681252939
+                },
+                {
+                  "lo_deg": 30.0,
+                  "hi_deg": 45.0,
+                  "rows": 1083,
+                  "rms_m": 0.004575996119063281
+                },
+                {
+                  "lo_deg": 45.0,
+                  "hi_deg": 90.0,
+                  "rows": 570,
+                  "rms_m": 0.004504673183512344
+                }
+              ]
+            },
+            "passes": true
+          },
+          "clean_rms_by_elevation": {
+            "decides": "nothing",
+            "bins": [
+              {
+                "lo_deg": 0.0,
+                "hi_deg": 10.0,
+                "rows": 0,
+                "rms_m": null
+              },
+              {
+                "lo_deg": 10.0,
+                "hi_deg": 15.0,
+                "rows": 0,
+                "rms_m": null
+              },
+              {
+                "lo_deg": 15.0,
+                "hi_deg": 20.0,
+                "rows": 0,
+                "rms_m": null
+              },
+              {
+                "lo_deg": 20.0,
+                "hi_deg": 30.0,
+                "rows": 1539,
+                "rms_m": 0.004495791681252939
+              },
+              {
+                "lo_deg": 30.0,
+                "hi_deg": 45.0,
+                "rows": 1083,
+                "rms_m": 0.004575996119063281
+              },
+              {
+                "lo_deg": 45.0,
+                "hi_deg": 90.0,
+                "rows": 570,
+                "rms_m": 0.004504673183512344
+              }
+            ]
+          },
+          "ref_not_whole": {
+            "pairs": 535,
+            "fault_free": 535,
+            "docs15": "docs/15 \u00a74.5 item 48 (a pair whose +-5 s reference window is not whole inside the record is dropped from the full reading, and counted)",
+            "reading": "scored pairs whose +-5 s reference window is not whole inside the record (from the clean twins' first observables epoch to their last increment's start): out of this reading, in the deciding one"
+          },
+          "computed": true,
+          "pairs": 6099,
+          "fault_free": 6099,
+          "counts": {
+            "IW": 2,
+            "B1": 209,
+            "B2": 0,
+            "B3c": 186
+          },
+          "comparators": {
+            "B1": {
+              "r_fa": {
+                "n_iw": 2,
+                "n_cn0": 209,
+                "k": 10,
+                "without_data": 0,
+                "strata_without_data": [],
+                "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+                "d1": {
+                  "theta": -207.0,
+                  "lo": -346.116378785248,
+                  "hi": -116.69517958479747,
+                  "se_t": 47.22254494163007,
+                  "k": 10,
+                  "level": 0.95,
+                  "gamma": -0.2415591943182731,
+                  "guard": false,
+                  "nonfinite": 0,
+                  "t_lo": -313.82481828526863,
+                  "t_hi": -100.1751817147314,
+                  "hall_lo": -346.116378785248,
+                  "hall_hi": -116.69517958479747,
+                  "gamma_warning": false,
+                  "no_spread": false,
+                  "left_out": 0,
+                  "item5_p": null
+                },
+                "d2": {
+                  "theta": -102.5,
+                  "lo": -170.70316767309143,
+                  "hi": -55.958616300501305,
+                  "se_t": 23.983918698213305,
+                  "k": 10,
+                  "level": 0.95,
+                  "gamma": -0.21722133623077094,
+                  "guard": false,
+                  "nonfinite": 0,
+                  "t_lo": -156.75539347513302,
+                  "t_hi": -48.244606524866974,
+                  "hall_lo": -170.70316767309143,
+                  "hall_hi": -55.958616300501305,
+                  "gamma_warning": false,
+                  "no_spread": false,
+                  "left_out": 0,
+                  "item5_p": null
+                },
+                "p": 8.40572563176536e-05,
+                "holds": true,
+                "falsifies": false,
+                "block_windows": 2,
+                "tau_int_s": 1.0,
+                "ratio": {
+                  "decides": "nothing",
+                  "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+                  "theta": 0.009569377990430622,
+                  "lo": -0.0044150891998462945,
+                  "hi": 0.06012811352431299,
+                  "se_t": 0.014668745737855081,
+                  "k": 10,
+                  "level": 0.95,
+                  "gamma": 2.394954045408944,
+                  "guard": false,
+                  "nonfinite": 0,
+                  "t_lo": -0.02361363024972389,
+                  "t_hi": 0.04275238623058514,
+                  "hall_lo": -0.0044150891998462945,
+                  "hall_hi": 0.06012811352431299,
+                  "gamma_warning": false,
+                  "no_spread": false,
+                  "left_out": 0,
+                  "item5_p": null,
+                  "defined": true,
+                  "supports": true,
+                  "falsifies": false
+                },
+                "reading": "",
+                "decides": "nothing"
+              }
+            },
+            "B2": {
+              "r_fa": {
+                "n_iw": 2,
+                "n_cn0": 0,
+                "k": 10,
+                "without_data": 0,
+                "strata_without_data": [],
+                "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+                "d1": {
+                  "theta": 2.0,
+                  "lo": -0.7638041462485377,
+                  "hi": 12.850606749757253,
+                  "se_t": 2.4746006168663635,
+                  "k": 10,
+                  "level": 0.95,
+                  "gamma": 1.7078804599411257,
+                  "guard": false,
+                  "nonfinite": 0,
+                  "t_lo": -3.5979355105091004,
+                  "t_hi": 7.5979355105091,
+                  "hall_lo": -0.7638041462485377,
+                  "hall_hi": 12.850606749757253,
+                  "gamma_warning": false,
+                  "no_spread": false,
+                  "left_out": 0,
+                  "item5_p": null
+                },
+                "d2": {
+                  "theta": 2.0,
+                  "lo": -0.7638041462485377,
+                  "hi": 12.850606749757253,
+                  "se_t": 2.4746006168663635,
+                  "k": 10,
+                  "level": 0.95,
+                  "gamma": 1.7078804599411257,
+                  "guard": false,
+                  "nonfinite": 0,
+                  "t_lo": -3.5979355105091004,
+                  "t_hi": 7.5979355105091,
+                  "hall_lo": -0.7638041462485377,
+                  "hall_hi": 12.850606749757253,
+                  "gamma_warning": false,
+                  "no_spread": false,
+                  "left_out": 0,
+                  "item5_p": null
+                },
+                "p": 0.9188011850088186,
+                "holds": false,
+                "falsifies": false,
+                "block_windows": 2,
+                "tau_int_s": 1.0,
+                "ratio": {
+                  "decides": "nothing",
+                  "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+                  "theta": "nan",
+                  "lo": "nan",
+                  "hi": "nan",
+                  "nonfinite": 0,
+                  "no_spread": false,
+                  "defined": false,
+                  "k": 10,
+                  "supports": false,
+                  "falsifies": false,
+                  "reading": "undefined: FA(Bk) = 0 at the point (\u00a74.5 item 13), which no longer decides (item 42)"
+                },
+                "reading": "",
+                "decides": "nothing"
+              }
+            },
+            "B3c": {
+              "r_fa": {
+                "n_iw": 2,
+                "n_cn0": 186,
+                "k": 10,
+                "without_data": 0,
+                "strata_without_data": [],
+                "docs15": "docs/15 \u00a74.5 item 42 (R_FA's rule read on D1 and D2), K by items 45 and 46",
+                "d1": {
+                  "theta": -184.0,
+                  "lo": -316.07834306709105,
+                  "hi": -101.64533504953214,
+                  "se_t": 43.53829440064731,
+                  "k": 10,
+                  "level": 0.95,
+                  "gamma": -0.2601645539715327,
+                  "guard": false,
+                  "nonfinite": 0,
+                  "t_lo": -282.4904645344413,
+                  "t_hi": -85.50953546555871,
+                  "hall_lo": -316.07834306709105,
+                  "hall_hi": -101.64533504953214,
+                  "gamma_warning": false,
+                  "no_spread": false,
+                  "left_out": 0,
+                  "item5_p": null
+                },
+                "d2": {
+                  "theta": -91.0,
+                  "lo": -155.09326576623369,
+                  "hi": -48.48427861436425,
+                  "se_t": 22.09514681297454,
+                  "k": 10,
+                  "level": 0.95,
+                  "gamma": -0.2311750511147997,
+                  "guard": false,
+                  "nonfinite": 0,
+                  "t_lo": -140.98269462604827,
+                  "t_hi": -41.017305373951714,
+                  "hall_lo": -155.09326576623369,
+                  "hall_hi": -48.48427861436425,
+                  "gamma_warning": false,
+                  "no_spread": false,
+                  "left_out": 0,
+                  "item5_p": null
+                },
+                "p": 0.00010030650971518546,
+                "holds": true,
+                "falsifies": false,
+                "block_windows": 2,
+                "tau_int_s": 1.0,
+                "ratio": {
+                  "decides": "nothing",
+                  "docs15": "docs/15 \u00a74.5 item 42 (R_FA's point and interval, beside)",
+                  "theta": 0.010752688172043012,
+                  "lo": -0.004647682148487041,
+                  "hi": 0.06600919106715966,
+                  "se_t": 0.01646797370919871,
+                  "k": 10,
+                  "level": 0.95,
+                  "gamma": 2.4872227663811457,
+                  "guard": false,
+                  "nonfinite": 0,
+                  "t_lo": -0.026500456510993375,
+                  "t_hi": 0.048005832855079394,
+                  "hall_lo": -0.004647682148487041,
+                  "hall_hi": 0.06600919106715966,
+                  "gamma_warning": false,
+                  "no_spread": false,
+                  "left_out": 0,
+                  "item5_p": null,
+                  "defined": true,
+                  "supports": true,
+                  "falsifies": false
+                },
+                "reading": "",
+                "decides": "nothing"
+              }
+            }
+          },
+          "clause": {
+            "decides": "nothing",
+            "docs15": "docs/15 \u00a74.5 item 41 (the clause's Poisson p, phi and the blocks' counts, beside)",
+            "block_windows": 2,
+            "n_fa": 2,
+            "n_pairs": 6099,
+            "lambda0": 19.2857944949035,
+            "phi": 1.0,
+            "p": 0.9999999145960626,
+            "holds": true,
+            "p_poisson": 0.9999999145960626,
+            "p_exact_null": 0.9840619519777163,
+            "alpha": 0.001,
+            "rho": {
+              "2": 2.728272990256835,
+              "3": 3.040463085046568,
+              "4": 3.323614360280372
+            },
+            "blocks": 15
+          },
+          "d_full": {
+            "2": 570,
+            "3": 2280,
+            "4": 3249
+          },
+          "real_rows": {
+            "kept": 34884,
+            "dropped": {}
+          },
+          "jammed_spread_m": {
+            "median": 0.0026874552722233602,
+            "max": 0.02310174791131203
+          },
+          "multi_unit_share": {
+            "IW": {
+              "alarms": 2,
+              "at_multi_unit_epochs": 0,
+              "share": 0.0
+            },
+            "B1": {
+              "alarms": 209,
+              "at_multi_unit_epochs": 207,
+              "share": 0.9904306220095693
+            },
+            "B2": {
+              "alarms": 0,
+              "at_multi_unit_epochs": 0,
+              "share": null
+            },
+            "B3c": {
+              "alarms": 186,
+              "at_multi_unit_epochs": 186,
+              "share": 1.0
+            }
+          },
+          "multi_unit_share_reading": "an epoch is a pair's recording time t rounded to 1 ms: units whose pair grids (first target + k Delta) are offset by a fraction of Delta share no epoch, even where they overlap in time (the re-review's M-4)",
+          "position_shifts": {
+            "decides": "nothing",
+            "docs15": "docs/15 \u00a74.5 items 11 and 39 (the position moved by +-5 m, beside)",
+            "alpha": 0.001,
+            "nominal": {
+              "IW": 2,
+              "B1": 209,
+              "B2": 0,
+              "B3c": 186
+            },
+            "counts": {
+              "E+5": {
+                "IW": 2,
+                "B1": 209,
+                "B2": 0,
+                "B3c": 186
+              },
+              "E-5": {
+                "IW": 2,
+                "B1": 209,
+                "B2": 0,
+                "B3c": 186
+              },
+              "N+5": {
+                "IW": 2,
+                "B1": 209,
+                "B2": 0,
+                "B3c": 186
+              },
+              "N-5": {
+                "IW": 2,
+                "B1": 209,
+                "B2": 0,
+                "B3c": 186
+              },
+              "U+5": {
+                "IW": 2,
+                "B1": 209,
+                "B2": 0,
+                "B3c": 186
+              },
+              "U-5": {
+                "IW": 2,
+                "B1": 209,
+                "B2": 0,
+                "B3c": 186
+              }
+            }
+          }
+        },
+        "gate": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a74.5 item 12 (P9's gated windows, beside)",
+          "pairs": 34,
+          "iw_alarms_fault_free": 0
+        },
+        "route_b": {
+          "decides": "nothing",
+          "docs15": "docs/15 \u00a72.7 (faults on real satellites: Route B, exploratory) and \u00a74.5 item 14",
+          "computed": false,
+          "reason": "faults on real satellites are Route B, exploratory; not computed by this scorer"
+        }
+      },
+      "pairs": {
+        "scored": 6634,
+        "dropped": {},
+        "faults": 0,
+        "fault_free": 6634,
+        "slip": 0,
+        "increment_only": 0,
+        "real_dropped": 0
+      },
+      "design": {
+        "k": 10,
+        "strata": [
+          "chirp",
+          "main",
+          "slow"
+        ],
+        "n_boot": 2000,
+        "seed": 20261104,
+        "window_s": 2.0,
+        "lag_s": 1.0,
+        "reading": "k is the full design's; each interval's K counts the realizations carrying its data, over the strata that hold any (docs/15 \u00a74.5 items 45 and 46)"
+      },
+      "docs15": "docs/15 \u00a72.7 and \u00a72.9 (H5a); \u00a74.5 items 5, 6, 13, 27, 38, 40, 42, 45, 46, 49, 50 and 51",
+      "label": "conditional, exploratory; front-end premise unresolved",
+      "units": {
+        "read": 107,
+        "left_out": {
+          "units": 0,
+          "cells": []
+        },
+        "families": {
+          "chirp": [
+            "chirp"
+          ],
+          "main": [
+            "cw",
+            "swept_cw"
+          ],
+          "pulsed": [
+            "pulsed_cw",
+            "pulsed_noise"
+          ],
+          "slow": [
+            "slow_cw_0p1",
+            "slow_cw_2",
+            "slow_envelope"
+          ]
+        },
+        "not_read": {
+          "main": 33
+        },
+        "absent": {},
+        "docs15": "docs/15 \u00a74.5 item 9"
+      },
+      "position": {
+        "ecef_m": [
+          2176352.7531105126,
+          622783.8556223953,
+          5942981.098999195
+        ],
+        "nav": "raw/igs-brdc/extracted/BRDC00IGS_R_20232610000_01D_MN.rnx",
+        "day_start_gps_s": 1379030400.0,
+        "skipped": {
+          "R": 1196,
+          "C": 1081,
+          "J": 100,
+          "I": 187,
+          "S": 10577
+        },
+        "source": "experiments/admit-fgi-jt2023-JT23_4.1.5-sky.yaml",
+        "spp_epochs": 630,
+        "clean_twins": [
+          "A-clean-data-r1",
+          "A-clean-data-r2",
+          "A-clean-data-r3",
+          "A-clean-data-r4",
+          "A-clean-data-r5",
+          "A-clean-slow-r1",
+          "A-clean-slow-r2",
+          "A-clean-slow-r3",
+          "A-clean-slow-r4",
+          "A-clean-slow-r5"
+        ],
+        "sd_m": [
+          2.9266410861781047,
+          1.938343690725544,
+          6.995720865036542
+        ],
+        "docs15": "docs/15 \u00a74.5 item 11"
+      },
+      "b1": {
+        "source": "fitted on the run's clean twins 1-5 (docs/15 \u00a74.5 item 18)",
+        "clean_twins": [
+          "A-clean-data-r1",
+          "A-clean-data-r2",
+          "A-clean-data-r3",
+          "A-clean-data-r4",
+          "A-clean-data-r5",
+          "A-clean-slow-r1",
+          "A-clean-slow-r2",
+          "A-clean-slow-r3",
+          "A-clean-slow-r4",
+          "A-clean-slow-r5"
+        ],
+        "epochs": 62944,
+        "realizations": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "c_i_m2hz": 0.029933695234672552,
+        "band": "G1",
+        "finite": true,
+        "b1_absent": null,
+        "docs15": "docs/15 section 4.5 items 18 and 51: B1's constant, fitted on set B's clean twins 1-5; where it is not finite, B1 has no valid prediction or variance and leaves the models and H5a's weightings present (s40's rule), and nothing stops"
+      },
+      "configuration": {
+        "iw": {
+          "key": "W2-gate5-fG4-off-off",
+          "window_s": 2.0,
+          "dyn": "gate",
+          "gate_z": 5.0,
+          "fg_mult": 4.0,
+          "amp": "off",
+          "common_mode": "off",
+          "causal": false
+        },
+        "real_channels": {
+          "key": "W2-gate5-fG4-off-off",
+          "window_s": 2.0,
+          "dyn": "gate",
+          "gate_z": 5.0,
+          "fg_mult": 4.0,
+          "amp": "off",
+          "common_mode": "off",
+          "causal": false
+        },
+        "real_label": "the frozen IW configuration with its amplitude step off on real channels (docs/15 \u00a74.5 item 11)",
+        "lag_s": 1.0,
+        "alert_limit_m": 0.05,
+        "alpha_fa": 0.001,
+        "alpha_beside": 0.01,
+        "slip_cyc": 0.5,
+        "tau_loop_s": 0.03,
+        "b2_ghost_elevation_deg": 90.0,
+        "b2_real_elevation": "the satellite's, at the static position",
+        "reference_half_s": 5.0
+      }
+    }
+  }
+}

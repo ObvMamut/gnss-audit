@@ -1,0 +1,57 @@
+# E3-dev: E3's development data (P4 tasks 4 and 5; docs/superpowers/plans/2026-11-11-p4-mechanisms-and-downstream.md).
+# The pilot: swept CW and chirp at E4-cal's points and band-limited noise at 2 MHz, each at 60, 65 and 70 dB-Hz, K = 2,
+# every twin received under the six D-39 configurations and Q20's default-loop anchor. It records lock, truth kept,
+# wall time and bytes per receive for the level rule (R-P4-4, Q8) and E3's sizing; r is never computed on it.
+# Development data: never confirmatory, its own root (e3.DEV_ROOT), segment A only (the runner refuses set B, segment B
+# and the pulsed families, with no D-20 escape). Every result is "conditional, exploratory; front-end premise
+# unresolved" (R-P4-0). The runner is src/gnssaudit/experiments/e3.py.
+#
+# The receiver, front end, timing and ghosts are E4-cal's (experiments/E4-cal.yaml; Q12: 120 s twins, warm-up 30 s,
+# onset 55 s): the patched image p2 with the D-34 deviations, decimation 4 through 129 taps, two C/A ghosts at 45 dB-Hz
+# on the PRNs run 3's survey A gives (PRN 32 at 1510 Hz, PRN 31 at -2440 Hz; D-62), each realization with its own code
+# phase.
+id: E3-dev
+config_set: E3-dev
+segments:
+  A: {interval: fgi-jt2023-JT23_4.1.5_L1_E1-clean, item_type: ibyte, fs_hz: 30690000.0}
+template: 1C
+decim: 4
+fir_taps: 129
+frontend_bw_hz: 20000000.0  # the flat part of the LabSat 3W band (+-10 MHz, docs/7 section 2.3)
+quant: {max_level: 4, zero_level: false}  # FGI's 3-bit alphabet (docs/7 section 2.3)
+seed: 20261113  # e3.DEV_ROOT: E3-dev's own root (E4-cal 20261029, set B 20261104, E4-dev 20261106)
+receiver_patch: "p2:0001-acc-phase-float64+0002-log-every-integration+0003-l5-xb-period"
+max_channels: 9  # the 7 strongest real satellites and 2 ghosts
+min_locked_real: 4  # D-34: the ghosts must lock; a real channel that starts badly is excluded
+rx_attempts: 30  # D-34's amendment of 8 Nov 2026, as E4-cal
+min_cn0_dbhz: 35.0
+survey_channels: 12
+warmup_s: 30.0
+pre_window_s: 20.0
+onset_s: 55.0
+ghosts: {cn0_db_hz: 45.0, doppler_hz: [1500.0, -2500.0]}
+code_offsets: {k: 2, min_sep_chips: 2.0}  # K = 2: one code phase per ghost per realization
+levels_db_hz: [60.0, 65.0, 70.0]  # Q8's candidates; 70 sets the int16 scale
+families:
+  swept_cw: {span_hz: 1000000.0, period_s: 0.01}  # E4-cal's point (R-P3-1, The families as run)
+  chirp: {span_hz: 10000000.0, period_s: 0.00001}  # E4-cal's point
+  noise: {bw_hz: 2000000.0}  # Q15: 2 MHz, E4's
+blocks:
+  pilot:
+    seed_block: 10
+    K: 2
+    cells: {swept_cw: [60.0, 65.0, 70.0], chirp: [60.0, 65.0, 70.0], noise: [60.0, 65.0, 70.0]}
+configurations:  # R-P4-3: the six D-39 configurations, and Q20's anchor (the default loop at alpha 0.002)
+  loops: [bn15-t1, bn15-t20, bn5-t20]
+  alphas: [0.002, 0.05]
+  anchor: true
+survey_check:  # the run's survey must place the ghosts where run 3's survey A does (D-62)
+  reference:
+    A: {ghosts: [[32, 1510.0], [31, -2440.0]]}
+pipelines: 3
+workers_a: 6
+timeout_s: 3600
+abort_on_gate_failure: false  # a lock failure is the pilot's data (R-P4-4), reported, never re-run (R-P4-11)
+confirmatory: false
+# D-34: the carrier-lock rule never drops a twin's channel, and the pull-in uses the FLL
+receiver_overrides: {Tracking_1C.max_carrier_lock_fail: "1000000", Tracking_1C.enable_fll_pull_in: "true"}

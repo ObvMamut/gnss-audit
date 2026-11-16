@@ -1,0 +1,313 @@
+# The held-out manifest: segment B with configuration set B, the held-out half of E4 and E5, run in P5 after D-20
+# (docs/5 section 7, item 4; docs/5 section 6, amendment of 4 Nov 2026, "configuration sets A and B"; R-P3-1 and
+# R-P3-9 of docs/12 section 1.3; the owner's decisions 2, 3, 5 and 6 of 29 Oct 2026, D-49; decision 14 of the P3
+# plan). DRAFT, P3 task 12a, 8 Nov 2026, revised the same day after its review (fix round 1: the pulsed scoring rule,
+# the clipped twin, set B's bootstrap seed and the P5 hand-off), and on 9 Nov 2026 for the pulsed CW's reading (P3
+# task 12b, the controller's ruling under D-52, before any E4-cal or held-out data), and on 10 Nov 2026 for D-57
+# (3)'s reserve rule (written after E4-cal's first analysis output, s40 ca1457c at 01:29:21 UTC, before the freeze:
+# spec.lock_reserve and draws.code_reserves_chips): the freeze (P3 task 12) may change it before D-20 exists, and
+# then records its SHA-256 in D-20. registry/preregistration.yaml and docs/15 cite this file's SHA-256;
+# tests/unit/test_heldout_manifest.py checks both, the mirror of E4-cal and every draw below.
+#
+# Held out (R-P3-9, decision 14): this file NAMES segment B's recording and run 3's segment B files. Nothing in it was
+# read from them, and no set B unit runs before D-20 exists (experiments.e4.refuse_heldout refuses segment B, set B and
+# every pulsed family until registry/preregistration.yaml is committed with status: frozen). Every value comes from a
+# committed file named beside it: registry/intervals.yaml and registry/datasets.yaml (segment B's registry entries),
+# experiments/E4-cal.yaml (set A's design, mirrored), docs/8 section 3 (the pulsed family) or experiments.e4's seed
+# functions (set B's draws).
+manifest: heldout
+status: draft
+drafted: 2026-11-08
+label: "conditional, exploratory; front-end premise unresolved"  # R-5 and R-P3-0: every set B result carries it too
+when: P5, after D-20  # docs/12 section 1, P5 row; decision 14: no set B unit before the freeze
+
+recording:  # segment B (decision 2; admitted on the 3 dB bar with the sky check, D-37), as the registry holds it
+  segment: B
+  interval_id: fgi-jt2023-JT23_16.1.1_L1_E1-clean  # registry/intervals.yaml
+  dataset_id: fgi-jt2023
+  file: JT23_16.1.1_L1_E1.iq
+  state: clean
+  sample_start: 0
+  sample_end: 3652110000  # the window ends 1 s before the first onset sign, a C/N0 step at 120.04 s
+  fs_hz: 30690000.0  # LabSat 3 Wideband, complex int8 (3-bit levels; docs/7 section 2.3), as E4-cal's segment A
+  duration_s: 119.0
+  doi: https://doi.org/10.23729/fd-06d27736-45cb-3ca2-aff8-725d42c6caeb  # registry/datasets.yaml, fgi-jt2023
+  published_checksum: sha256:328250e8918cc2ccfedbb2f33b5e6362fb43670c2b0c2a35deb5da4b097a72a7  # the whole file
+  prefix_sha256: 518041ac4eefa93be067da562048b1e231aa02548b6ad380f696b06f54412063  # the 150 s prefix kept on disk
+  local_path: raw/fgi-jt2023/JT23_16.1.1_L1_E1.iq  # under GNSSAUDIT_DATA
+
+held_out_paths:  # named, never opened before D-20 (R-P3-9: "run 3's segment B tracks" too)
+  - raw/fgi-jt2023/JT23_16.1.1_L1_E1.iq
+  - /srv/gnss/results/E2/9650dc00e766/units/survey-B/survey.json  # run 3's survey of segment B
+  - /srv/gnss/results/E2/9650dc00e766/units/B-*  # run 3's segment B units
+
+config_set: B
+root_seed: 20261104  # R-P3-1, Configuration set B (docs/5 section 6: "20261104 (the date of this rule)")
+
+mirrors:  # set B's design is set A's (docs/5 section 6: "the same design on set B's survey, plus pulsed")
+  path: experiments/E4-cal.yaml
+  sha256: a7dfffa03f22f89899e329145bd4e3bf589132ce987848daaedcf6df8a8c8251
+
+draws:  # set B's own draws, from experiments.e4 on `spec` (none depends on set B's survey)
+  ghost_seeds: [15777198390067844838, 14422988223761176953]  # disturbance_seed(20261104, 0, 0, i):
+    # ghost i's carrier phase and data bits (E2's survey); a screen draws from it and the realization
+  code_offset_seeds: [3060344157353214612, 9821200257094715178]  # disturbance_seed(20261104, e4.CODE_CONFIG = 60, 0, i)
+  code_reserve_seeds: [14714561679906919124, 2929498169045283911]  # disturbance_seed(20261104, e4.RESERVE_CONFIG =
+    # 61, 0, i): the reserve rule's code offsets (D-57 (3); code_reserves_chips)
+  dither_seeds: [4126623931736913345]  # disturbance_seed(20261104, 800, 0, 0): mode B's analog reconstruction
+  jammer_seeds:  # every unit's jammer seed, e2._cell(spec, family, level, r, seed_block): their count, and the
+    # SHA-256 of the sorted seeds written one decimal per line
+    count: 479
+    sha256: ff8a4168387b23462f49eac02a2b1636bbdbead565275b2bcddf635992cfc76f
+  code_offsets_chips:  # e4.code_offsets(spec): per ghost, 51 offsets at least 2 chips apart, drawn as one set;
+    # realization r takes the r-th (list index r - 1) in every cell, mode and layout, and in its clean twin (decision
+    # 6), unless the reserve rule (spec.lock_reserve, D-57 (3)) gives its group of one layout another entry: the run
+    # records each such entry (lock_reserve/round_<n>.json, and the replaced units' reserve record in unit.json and
+    # the summary)
+    ghost_0: [
+      529.0185775037075, 391.9357012227465, 292.2737105749684, 585.606329762549, 262.7106531209906,
+      1013.7050437129922, 681.7204856956819, 188.08490064292073, 140.43822060874754, 985.7006005689207,
+      675.3765652826619, 590.2452185629775, 568.6364954812366, 509.6863636260023, 327.65846130600585,
+      484.41363740464794, 230.9023842582178, 171.57285348403502, 953.9104745217669, 131.55070614722695,
+      148.5717236469527, 175.30786569987413, 942.8997249712502, 843.81259754354, 463.2756947975804,
+      302.79760945160206, 39.62491354824351, 336.34580523902537, 736.7197764540992, 927.173944889599,
+      309.9632068507567, 253.94080976103896, 813.3078051608564, 699.6969120953613, 668.9330753217932,
+      1009.3986548305195, 20.46233670267111, 885.5804150822381, 370.5262108181603, 305.84901168354895,
+      342.1098399547525, 634.482137382113, 911.5897288983286, 592.2670693415323, 88.02325030903967,
+      854.5137622041639, 769.5757205821767, 163.19990689573206, 752.5951262037398, 270.2027688266653,
+      30.29977370283541]
+    ghost_1: [
+      543.204528896046, 231.67294547782421, 748.0986579565295, 637.7363724004825, 462.59888642267146,
+      354.7638494274486, 836.877035731618, 396.3233039349292, 687.4189889680066, 194.89930168623027,
+      61.51133448920086, 428.39336765455874, 975.162293497136, 453.01482185418246, 878.0981738459603,
+      918.7717380126439, 541.0001525513942, 289.84493424090874, 130.3335687727215, 466.75768673248547,
+      228.40973084045004, 1016.1874643119338, 145.54479824800228, 655.8675743015795, 514.8171011486605,
+      523.1040887659414, 319.3267384057217, 263.00807670253516, 258.0794449576415, 947.8902270594881,
+      608.4409191003895, 448.50000399599924, 25.89235960146766, 241.02761846876865, 281.4873881449503,
+      250.8367240693517, 925.8741149588316, 901.2054649598149, 509.2262666153326, 417.4155537872412,
+      853.3267903284507, 765.2775265427565, 407.0774018698696, 302.09332979625674, 412.52752843010677,
+      700.6396587084209, 120.37024122581784, 706.9260883582881, 770.8907774570957, 711.713264012672,
+      652.992183659921]
+  code_reserves_chips:  # e4.code_reserves(spec): per ghost, the reserve rule's 30 further entries, 52 to 81 (D-57
+    # (3)), uniform candidates on [0, 1023) kept in draw order when at least 2 chips from the ghost's 51 offsets and
+    # from every reserve before them (inject.families.ghost_code_reserves_chips). A draw of their own: at a larger k,
+    # ghost_code_offsets_chips redraws all 51 (no offset of k = 51 survives at k = 52, 60, 81 or 102)
+    ghost_0: [
+      240.27591530085135, 265.96621783556895, 827.2904421960908, 285.1995008489053, 277.8738171271446,
+      1019.9089508794729, 407.08084789510684, 969.3725089816747, 32.996303573415446, 707.8677042204304,
+      295.1306972910709, 429.88991023772786, 218.32991318589333, 848.537989117917, 22.839678162039974,
+      45.40752092005239, 425.8112244603458, 720.8269661575479, 237.7626449362024, 169.05134604898973,
+      258.9375599905671, 962.6873347677692, 207.28061069344207, 357.4566233165956, 561.3830618699278,
+      502.8915607772008, 994.3262328378039, 789.1581162231788, 638.1994712011455, 703.8896527724869]
+    ghost_1: [
+      886.4998714506712, 387.0349334335472, 81.83059681413552, 555.1500989600383, 781.2650338381096,
+      442.8172248912713, 898.4191330534694, 908.0999200001718, 357.3240059313902, 1022.9627747489159,
+      162.55378058376658, 35.43110767937439, 489.8470530207249, 174.83904227605404, 797.8423308755988,
+      253.63238110290072, 29.83729666002634, 824.5371109445749, 755.4199938041723, 91.70355038243594,
+      942.5718208741168, 359.5358583378689, 632.6590810119482, 329.0006848205877, 602.5991466266285,
+      647.623268162679, 850.7809795771558, 628.3133819500462, 156.97478522993447, 275.9503049916192]
+  units: 504  # e4.plan_e4(spec, segment B): the clean twins and every block's cells
+  units_per_block: {chirp: 21, clean: 10, e5: 50, main: 189, mode_b: 15, oracle: 30, pulsed: 126, slow: 63}
+
+# E4's spec for set B, in experiments/E4-cal.yaml's form. Every key is E4-cal.yaml's, unchanged, except:
+# - config_set B and its root (above), and segment B for segment A;
+# - each CW family (cw, the two slow CWs, pulsed_cw) set by its beat on ghost 0, f_hz = wrap(f_g0 + beat_hz) with f_g0
+#   ghost 0's Doppler on set B's survey (experiments.e4.wrap_hz): R-P3-1's rule ("The CW (decision 9)", "The slow
+#   class"), which gives E4-cal's -483.0, -489.9 and -488.0 Hz on run 3's survey A. The P5 spec enters each f_hz;
+#   E4's runner takes a CW by its f_hz only;
+# - the survey check's reference: run 3's survey of segment B, read only after D-20, in place of its survey A (the
+#   controller's ruling of 5 Nov 2026 for set A, R-P3-1, mirrored): the runner refuses to start if its own survey of
+#   segment B moves a ghost (another PRN, or a Doppler more than 1 Hz away) or fails a CW criterion at the f_hz it
+#   gives (experiments.e4.survey_refusals);
+# - the pulsed class (decision 3): two families and a block of their own;
+# - the reserve rule (D-57 (3), 10 Nov 2026, written after E4-cal's first analysis output and before the freeze;
+#   E4-cal ran without it): lock_reserve. A group (one layout and realization: every cell, mode and screen at it and
+#   its clean twin) in which a twin missed the lock policy within rx_attempts on its ghosts alone, any ghost, scored or
+#   not (the owner's decision of 10 Nov 2026, item 2, before set B runs), takes the next unused entry of its layout,
+#   inside the run and before any scoring (experiments.e4.lock_reserve). The data layout takes entries 1-51, so its
+#   reserves are 52-81; the slow layout's are 22-51, then 52-81. A real-channel miss is not replaced, and
+#   G-warmup-lock fails when a layout's reserves run out. K stays 21, and only the code phase changes: every jammer
+#   seed, psi_0, bit and screen stays the realization's.
+spec:
+  id: E4
+  config_set: B
+  segments:
+    B: {interval: fgi-jt2023-JT23_16.1.1_L1_E1-clean, item_type: ibyte, fs_hz: 30690000.0}
+  template: 1C
+  decim: 4
+  fir_taps: 129
+  frontend_bw_hz: 20000000.0
+  quant: {max_level: 4, zero_level: false}
+  seed: 20261104
+  receiver_patch: "p2:0001-acc-phase-float64+0002-log-every-integration+0003-l5-xb-period"
+  max_channels: 9
+  min_locked_real: 4
+  rx_attempts: 30  # E4-cal's (D-34's amendment of 8 Nov 2026, P3 task 9c)
+  min_cn0_dbhz: 35.0
+  survey_channels: 12
+  warmup_s: 30.0
+  pre_window_s: 20.0
+  onset_s: 55.0
+  ghosts: {cn0_db_hz: 45.0, doppler_hz: [1500.0, -2500.0]}
+  code_offsets: {k: 51, min_sep_chips: 2.0}
+  lock_reserve: {extra_entries: 30}  # D-57 (3): entries 52-81 (draws.code_reserves_chips); k stays 51
+  levels_db_hz: [50.0, 55.0, 60.0, 65.0, 70.0]
+  families:
+    noise: {bw_hz: 2000000.0}
+    swept_cw: {span_hz: 1000000.0, period_s: 0.01}
+    chirp: {span_hz: 10000000.0, period_s: 0.00001}
+    cw: {kind: cw, beat_hz: 7.0}  # E4-cal: f_hz -483.0 = wrap(1510 + 7) on run 3's survey A
+    slow_cw_0p1: {kind: cw, beat_hz: 0.1}  # the blind-band cell; E4-cal: -489.9
+    slow_cw_2: {kind: cw, beat_hz: 2.0}  # the identifiable cell; E4-cal: -488.0
+    slow_envelope: {kind: slow_noise, bw_hz: 2000000.0, env_sd_db: 3.0, env_fc_hz: 0.1, env_p: 2.0}
+    p1_screen: {kind: screen, screen_sigma_rad: 0.6, screen_fc_hz: 1.0, screen_p: 2.5}
+    p2_screen: {kind: screen, screen_sigma_rad: 0.1, screen_fc_hz: 1.0, screen_p: 2.5}
+    p3_clock: {kind: phase_noise, sigma_rad: 0.875, fc_hz: 1.0, alpha: 3.0, after_ghosts: 1.0}
+    p4_clock: {kind: phase_noise, sigma_rad: 0.146, fc_hz: 1.0, alpha: 3.0, after_ghosts: 1.0}
+    # The pulsed class (decision 3; docs/8 section 3, amendment of 1 Nov 2026: bursts of the noise or the CW, keyed on
+    # for duty / prf_hz in every 1 / prf_hz from a start drawn per realization, at mean power 1, so the level is the
+    # mean J/N0). Each is its continuous counterpart (noise; the CW at its 7 Hz beat) with the gate alone added. The
+    # train is 100 us bursts at 0.1 kHz (duty 0.01), from docs/8's grid (width 1, 10, 100 us; PRF 0.1, 1, 10 kHz):
+    # - 0.1 kHz is the grid's only rate whose period (10 ms) exceeds an integration (T = 1 ms), and so the only one
+    #   whose pulsing reaches the loop. At 1 and 10 kHz every 1 ms integration holds whole periods and the same
+    #   on-time, so each receives the same energy; the gate's harmonics, at multiples of 1 kHz, land on the C/A code's
+    #   1 kHz lines, so the pulsed CW despreads as a steady CW at its 7 Hz beat with another level, the same from one
+    #   integration to the next. At 0.1 kHz the despread power changes from one integration to the next
+    #   (tests/unit/test_heldout_manifest.py: the injector's waveform through sim.despread, a 20 ms snapshot on a
+    #   code without Doppler);
+    # - at every rate of the grid the pulsed CW's despread level depends on where its bursts fall in the code period.
+    #   The start drawn per realization sets that place at the unit's start; within a unit the ghost's code Doppler
+    #   moves it (0.98 chips/s on set A's ghost 0, about 62 chips over the scored span against a 102-chip burst), so
+    #   the line power drifts. Averaged over the scored span it still spans more than 10x across the test's 20
+    #   starts (the same module). Its level is its mean J/N0 at the input; its (C/N0)_eff belongs to each
+    #   realization, ghost and window (pulsed.reading);
+    # - 100 us puts a burst's peak power 1 / duty = 20 dB above its mean, inside the 30 dB headroom mode A keeps
+    #   (docs/8 section 5; inject.pipeline.int16_scale); 10 and 1 us would put it 30 and 40 dB above. A twin that
+    #   still clips makes its cell undecided; P5's runner records the clip and does not raise it (pulsed.scoring,
+    #   p5_handoff.clipped_twin).
+    pulsed_noise: {kind: pulsed_noise, bw_hz: 2000000.0, prf_hz: 100.0, duty: 0.01}
+    pulsed_cw: {kind: pulsed_cw, beat_hz: 7.0, prf_hz: 100.0, duty: 0.01}
+  mode_b: {tau_s: 0.01}
+  blocks:
+    main:
+      seed_block: 10
+      K: 21
+      cells: {noise: [60.0, 65.0, 70.0], swept_cw: [60.0, 65.0, 70.0], cw: [50.0, 55.0, 60.0]}
+    chirp:
+      seed_block: 11
+      K: 21
+      cells: {chirp: [70.0]}
+    oracle:
+      seed_block: 10
+      realizations: [22, 51]
+      cells: {noise: [70.0]}
+    mode_b:
+      seed_block: 10
+      K: 5
+      mode: B
+      cells: {noise: [70.0], cw: [60.0], swept_cw: [70.0]}
+    slow:
+      seed_block: 12
+      K: 21
+      ghosts: slow
+      scored_ghosts: [0]
+      cells: {slow_cw_0p1: [50.0], slow_cw_2: [50.0], slow_envelope: [60.0]}
+    e5:
+      seed_block: 13
+      K: 10
+      cells: {p1_screen: null, p2_screen: null, p3_clock: null, p4_clock: null, noise: [50.0]}
+    pulsed:  # the pulsed class: its own seed block (R-P3-1, Seeds: each new class takes its own), main's layout and
+      # K, both ghosts scored, at its counterparts' levels (noise's {60, 65, 70}, the CW's {50, 55, 60}, D-51)
+      seed_block: 14
+      K: 21
+      cells: {pulsed_noise: [60.0, 65.0, 70.0], pulsed_cw: [50.0, 55.0, 60.0]}
+  clean: {data: 5, slow: 5}
+  rules: {lost_truth_max_s: 1.0, c1_rms_max_cyc: 0.001}
+  survey_check:
+    cw_family: cw
+    doppler_tol_hz: 1.0
+    reference:
+      B:
+        path: /srv/gnss/results/E2/9650dc00e766/units/survey-B/survey.json
+        sha256: null  # entered after D-20 from that unit's done.json, as set A's survey A (R-P3-1, Sources)
+        ghosts: null  # entered after D-20 from that file: [PRN, Doppler (Hz)] of ghost 0 and of ghost 1
+  pipelines: 3
+  workers_a: 6
+  workers_b: 6
+  timeout_s: 3600
+  confirmatory: true
+  receiver_overrides: {Tracking_1C.max_carrier_lock_fail: "1000000", Tracking_1C.enable_fll_pull_in: "true"}
+
+survey_dependent:  # what only set B's survey gives (after D-20); each by the rule above, recorded before any unit runs
+  ghosts: >-
+    two C/A ghosts at 45 dB-Hz placed by E2's survey rules on segment B (seven strongest real satellites;
+    experiments.e0b.choose_ghost at the Doppler targets 1500 and -2500 Hz, on PRNs not in view), checked against run
+    3's survey B within 1 Hz
+  cw_f_hz: >-
+    f_hz = wrap(f_g0 + beat_hz) for cw, slow_cw_0p1, slow_cw_2 and pulsed_cw; the beats on both ghosts, the
+    clearances and the code-line powers are recorded in the run's summary (survey_check) before any unit, as for set A
+  pulsed_cw_line_power: >-
+    experiments.e4.pulsed_cw_line_power, for every pulsed_cw unit and scored ghost (the controller's ruling of 9 Nov
+    2026, P3 task 12b): per burst from onset + 2 s to the unit's end, the gated CW's despread power relative to the
+    steady CW's code line L (experiments.e4.line_power), the burst placed in the ghost's code at chip0 (E2's rule) +
+    the code offset of its group's entry (the realization's, or the reserve entry D-57 (3) gave it, read from the
+    round that gave it) + 1.023 MHz x the start drawn from the unit's seed (inject.families.gate_start_s) +
+    1.023 MHz x f_D t / f_L1, mod 1023, and despread by sim.despread at experiments.e4.SURVEY_LINE_FS_HZ; its mean
+    rho over the span and over each IW window (experiments.e4.iw_targets, W = 1, 2 and 5 s); and for each its Betz
+    loss 10 log10(1 + (J/N0) L rho T), J/N0 the cell's level and T = 1 ms, and (C/N0)_eff, the ghost's C/N0 less
+    that loss. Recorded in the run's summary before any unit, as the code-line powers are (cw_f_hz)
+
+pulsed:
+  class: pulsed  # one class (docs/10 section 2.5: class in {noise, CW, swept CW, chirp, pulsed}), held out entirely
+  families: [pulsed_noise, pulsed_cw]
+  block: pulsed
+  scoring:  # decision 3 (D-49): scored only where ghost truth is kept inside the held-out run; otherwise undecided
+    decided: >-
+      a pulsed cell whose truth is kept inside the held-out run by set A's per-cell rule (R-P3-2, as
+      experiments.e4's runner applies it, the summary's cells.<cell>.truth_kept): every (realization, scored ghost) of
+      the cell, and every ghost of each clean twin it pairs with, loses at most rules.lost_truth_max_s (1.0 s) of its
+      own-track truth from onset + 2 s to the unit's end, and C-1 holds on realizations 1-5 (RMS about its median at
+      most rules.c1_rms_max_cyc, 1e-3 cycle, read on at least 90 % of the records); and no twin of the cell clipped
+      (an int16 clip, docs/8 section 5, recorded by P5's runner: p5_handoff.clipped_twin)
+    undecided: >-
+      every other pulsed cell; it is reported with its lost truth and C-1, is never scored, and enters no
+      verdict
+    order: >-
+      the cell verdicts are written (the run's summary) before any pulsed score is computed
+    class: >-
+      the pulsed class is scored on its decided cells only; with none decided it is undecided for every
+      endpoint (H1b, H3), reported as such, and counted neither for IW nor for a baseline. For H3 its decided cells
+      are further subject to H3's class condition, as every class's cells on set B: R-P3-4's assumption rule (at
+      most 5 % of a cell's IW windows on its scored ghosts flagged ASSUMPTION or BITWIPE, a window with no sigma-hat
+      counted as flagged; docs/12 section 1.3), or the circularity verdict, as the freeze decides (docs/15 section 12)
+  reading: >-
+    H1b reads the pulsed CW at matched (C/N0)_eff per (realization, scored ghost, window) on
+    survey_dependent.pulsed_cw_line_power, never on its cell's nominal J/N0. GNSS-SDR's reported C/N0 is reported
+    beside it and matches nothing. Decided and undecided cells are pulsed.scoring's; a decided cell's c(0.95) at its
+    nominal level is reported. The train, the levels, K and every seed are unchanged (the controller's ruling of 9 Nov
+    2026 under D-52, before any E4-cal or held-out data)
+
+analysis:  # set B's intervals: R-P3-6's crossed bootstrap (realization x window-block, ghosts as strata, the same
+  # replicates for every comparison), B = 2 000; the seed is set B's root, as set A's intervals use set A's root
+  # 20261029 (docs/12 section 1.3, R-P3-4 and R-P3-6; experiments/E4-cal.yaml, seed)
+  bootstrap: {replicates: 2000, seed: 20261104}
+
+p5_handoff:  # what P5's runner and its tests must do with this file before set B runs (docs/15 section 4.4)
+  run_spec: >-
+    P5's run spec equals `spec` key for key, with only the rule-derived values filled in: each CW family's f_hz in
+    place of its beat_hz (cw, slow_cw_0p1, slow_cw_2 and pulsed_cw; f_hz = e4.wrap_hz(f_g0 + beat_hz), with f_g0
+    ghost 0's Doppler on set B's survey), and survey_check.reference.B's sha256 (from run 3's survey-B done.json)
+    and ghosts (from that file), each read after D-20. A test checks it:
+    test_the_p5_run_spec_is_the_manifests_spec_with_only_the_rule_derived_values_filled
+  clipped_twin: >-
+    a pulsed twin that clips is recorded with its clip count and first clipped sample, and is not raised; its cell
+    is undecided (pulsed.scoring.decided). At this draft a clip raises inject.pipeline.ClipError, the unit writes
+    no unit.json, and e4.aggregate, which reads every unit's, cannot build the run's summary
+  bootstrap: analysis.bootstrap, seed 20261104 and B = 2 000, for every interval on set B
+  pulsed_cw_reading: >-
+    P5's runner calls experiments.e4.pulsed_cw_line_power for every pulsed_cw unit and scored ghost on set B's survey
+    and records each reading (PulsedLine.record) in the run's summary before any unit
+    (survey_dependent.pulsed_cw_line_power); a unit the reserve rule moves to another entry has its reading on that
+    entry recorded in the round that moves it, before the unit runs again, and the summary's reading is the latest
+    (experiments.e4.reading_after). Its test against the injector's waveform through sim.despread, on a
+    stand-in survey: test_the_pulsed_cw_reading_is_the_injectors_waveform_despread

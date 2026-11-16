@@ -1,0 +1,13 @@
+# D-20, the G4 freeze, in code (docs/15 section 4.5 item 3; D-54): public, read by set B's runner
+# (experiments.e4.d20_exists, the key set) and set B's scorer (review._setb_guard.require_frozen, every value). Entered
+# 10 Nov 2026 in the commit after the freeze (P3 task 12), with docs/6's D-20 row, which carries the same values.
+# e4_cal_analysis_commit names one commit per study (docs/15 section 4.5 item 52, the owner's ruling of 10 Nov 2026).
+d20_date: 2026-11-10
+freeze_commit: b6c687649b25d16216c190701a7674015d0d7141
+note_sha256: b5410b6e16a1c05d55af39a401516dd76a35277b48df0957f017c3cbb8d973cf
+manifest_sha256: 35f2d5168b42f6b0df1c8733dd29eb037a08f390beb939973bb5f0dbcbaa7044
+e4_cal_run_id: E4/632fbcf2cf02
+e4_cal_analysis_commit:
+  s40: 74f9eea7151f51533c9c645c2e76e0fa5e6604c6
+  s41: 13dd26e803c468698f0c2ee03e5d6fb5fcb644f4
+  s43: 6a53b43d961d41a721cd4a90e4ec2bed34fdfe6d

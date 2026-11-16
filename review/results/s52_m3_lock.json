@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "study": "s52_m3_lock",
+    "generated": "2026-11-13T20:41:52+0100",
+    "python": "3.14.8",
+    "platform": "Linux-6.18.63_1-x86_64-with-glibc2.41",
+    "numpy": "2.5.3",
+    "packages": [
+      "numpy==2.5.3",
+      "scipy==1.18.1"
+    ],
+    "provenance": {
+      "run_dir": "/home/mamut/all/private/GNSS-results-e3/E3-dev/e5db04c04c26",
+      "code": {
+        "head": "db6f72001375d1f87dc725c81a0aab0f7913f6db",
+        "paths": [
+          "review/s52_m3_lock.py",
+          "review/s49_e3_pilot.py",
+          "review/_e3_run.py"
+        ],
+        "dirty": []
+      }
+    }
+  },
+  "label": "development data: lock and truth only, never r (R-P4-8)",
+  "level_db_hz": 55.0,
+  "baseline": "bn15-t1-a0.002",
+  "cells": {
+    "m3-off-b0": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-off-bm10": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-off-bm20": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-off-bm5": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-off-bp10": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-off-bp20": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-off-bp5": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-on-b0": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-on-bm10": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-on-bm20": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-on-bm5": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-on-bp10": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-on-bp20": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    },
+    "m3-on-bp5": {
+      "units": 1,
+      "lock": true,
+      "ghost0_kept": true,
+      "ghost1_kept": true
+    }
+  },
+  "failing": [],
+  "verdict": "keeps",
+  "rule": {
+    "commit": "ee1157e68cc75821316c4834f2919496ae015957",
+    "committed_utc": "2026-11-13T19:35:49+01:00"
+  },
+  "run_id": "e5db04c04c26",
+  "describe": "ee1157e68cc7",
+  "started_utc": "2026-11-13T18:35:54+00:00"
+}

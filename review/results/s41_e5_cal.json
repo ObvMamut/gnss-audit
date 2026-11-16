@@ -1,0 +1,7257 @@
+{
+  "meta": {
+    "study": "s41_e5_cal",
+    "generated": "2026-11-10T11:48:29+0100",
+    "python": "3.14.8",
+    "platform": "Linux-6.18.58_1-x86_64-with-glibc2.41",
+    "numpy": "2.5.3",
+    "packages": [
+      "numpy==2.5.3",
+      "scipy==1.18.1"
+    ],
+    "provenance": {
+      "run_id": "632fbcf2cf02",
+      "experiment": "E4",
+      "label": "conditional, exploratory; front-end premise unresolved; post-data exclusion of one realization whose scored ghost never locked at the warm-up, decided by the owner on 10 Nov 2026 before any score was read (D-57)",
+      "started_json_sha256": "ce8326e0a12b2ad2129667285ad0b12aab7890ed332a4469cd7c47006ab7b03b",
+      "started_parsed_sha256": "a1a751625196af97f314688058da0ce05eaf3085c472a5c06d9c8283eff9197d",
+      "summary_json_sha256": "975fd51c51f416f5cbeace8307eb54159937de4861e4cfd72806ce1191f8fa14",
+      "s42_json_sha256": "5d7edcc11a9cead8c217762fad00f508e2d20e3590c2e29289eb79a8dbe44d81",
+      "analysis": {
+        "commit": "13dd26e803c468698f0c2ee03e5d6fb5fcb644f4",
+        "describe": "13dd26e803c4",
+        "dirty": false
+      }
+    }
+  },
+  "label": "conditional, exploratory; front-end premise unresolved; post-data exclusion of one realization whose scored ghost never locked at the warm-up, decided by the owner on 10 Nov 2026 before any score was read (D-57)",
+  "deviation": {
+    "decision": "D-57",
+    "label": "post-data exclusion of one realization whose scored ghost never locked at the warm-up, decided by the owner on 10 Nov 2026 before any score was read (D-57)",
+    "decided": "10 Nov 2026, the owner, after E4-cal's first analysis output (s40, ca1457c, 01:29:21 UTC) and the brainstorm D-56 requires; docs/6 D-57",
+    "gate": "G-warmup-lock[A]",
+    "gate_record": {
+      "excluded_channels": {
+        "A-chirp-chirp-70-A-r1": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r10": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r11": [
+          2,
+          3
+        ],
+        "A-chirp-chirp-70-A-r12": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r13": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r14": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r15": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r16": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r17": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r18": [
+          1,
+          3
+        ],
+        "A-chirp-chirp-70-A-r19": [
+          2,
+          3
+        ],
+        "A-chirp-chirp-70-A-r2": [
+          1,
+          3
+        ],
+        "A-chirp-chirp-70-A-r20": [
+          1,
+          3
+        ],
+        "A-chirp-chirp-70-A-r21": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r3": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r4": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r5": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r6": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r7": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r8": [
+          3
+        ],
+        "A-chirp-chirp-70-A-r9": [
+          3
+        ],
+        "A-clean-data-r1": [
+          1,
+          2,
+          3
+        ],
+        "A-clean-data-r2": [
+          3
+        ],
+        "A-clean-data-r3": [
+          3
+        ],
+        "A-clean-data-r4": [
+          3
+        ],
+        "A-clean-data-r5": [
+          3
+        ],
+        "A-clean-slow-r1": [
+          3
+        ],
+        "A-clean-slow-r2": [
+          3
+        ],
+        "A-clean-slow-r3": [
+          3
+        ],
+        "A-clean-slow-r4": [
+          3,
+          5
+        ],
+        "A-clean-slow-r5": [
+          2,
+          3
+        ],
+        "A-e5-noise-50-A-r1": [
+          3
+        ],
+        "A-e5-noise-50-A-r10": [
+          3
+        ],
+        "A-e5-noise-50-A-r2": [
+          3
+        ],
+        "A-e5-noise-50-A-r3": [
+          3
+        ],
+        "A-e5-noise-50-A-r4": [
+          3
+        ],
+        "A-e5-noise-50-A-r5": [
+          3
+        ],
+        "A-e5-noise-50-A-r6": [
+          3
+        ],
+        "A-e5-noise-50-A-r7": [
+          3
+        ],
+        "A-e5-noise-50-A-r8": [
+          1,
+          3
+        ],
+        "A-e5-noise-50-A-r9": [
+          3
+        ],
+        "A-e5-p1_screen-A-r1": [
+          3
+        ],
+        "A-e5-p1_screen-A-r10": [
+          3
+        ],
+        "A-e5-p1_screen-A-r2": [
+          3
+        ],
+        "A-e5-p1_screen-A-r3": [
+          3
+        ],
+        "A-e5-p1_screen-A-r4": [
+          3
+        ],
+        "A-e5-p1_screen-A-r5": [
+          3,
+          5
+        ],
+        "A-e5-p1_screen-A-r6": [
+          3
+        ],
+        "A-e5-p1_screen-A-r7": [
+          3
+        ],
+        "A-e5-p1_screen-A-r8": [
+          3
+        ],
+        "A-e5-p1_screen-A-r9": [
+          3
+        ],
+        "A-e5-p2_screen-A-r1": [
+          3
+        ],
+        "A-e5-p2_screen-A-r10": [
+          3
+        ],
+        "A-e5-p2_screen-A-r2": [
+          3
+        ],
+        "A-e5-p2_screen-A-r3": [
+          3
+        ],
+        "A-e5-p2_screen-A-r4": [
+          3
+        ],
+        "A-e5-p2_screen-A-r5": [
+          3
+        ],
+        "A-e5-p2_screen-A-r6": [
+          3
+        ],
+        "A-e5-p2_screen-A-r7": [
+          3
+        ],
+        "A-e5-p2_screen-A-r8": [
+          3
+        ],
+        "A-e5-p2_screen-A-r9": [
+          3
+        ],
+        "A-e5-p3_clock-A-r1": [
+          3
+        ],
+        "A-e5-p3_clock-A-r10": [
+          3
+        ],
+        "A-e5-p3_clock-A-r2": [
+          3
+        ],
+        "A-e5-p3_clock-A-r3": [
+          3
+        ],
+        "A-e5-p3_clock-A-r4": [
+          3
+        ],
+        "A-e5-p3_clock-A-r5": [
+          3
+        ],
+        "A-e5-p3_clock-A-r6": [
+          3
+        ],
+        "A-e5-p3_clock-A-r7": [
+          3
+        ],
+        "A-e5-p3_clock-A-r8": [
+          3
+        ],
+        "A-e5-p3_clock-A-r9": [
+          3
+        ],
+        "A-e5-p4_clock-A-r1": [
+          3
+        ],
+        "A-e5-p4_clock-A-r10": [
+          3
+        ],
+        "A-e5-p4_clock-A-r2": [
+          3
+        ],
+        "A-e5-p4_clock-A-r3": [
+          3
+        ],
+        "A-e5-p4_clock-A-r4": [
+          3
+        ],
+        "A-e5-p4_clock-A-r5": [
+          3
+        ],
+        "A-e5-p4_clock-A-r6": [
+          3
+        ],
+        "A-e5-p4_clock-A-r7": [
+          3,
+          5
+        ],
+        "A-e5-p4_clock-A-r8": [
+          3
+        ],
+        "A-e5-p4_clock-A-r9": [
+          1,
+          3
+        ],
+        "A-main-cw-50-A-r1": [
+          3
+        ],
+        "A-main-cw-50-A-r10": [
+          3
+        ],
+        "A-main-cw-50-A-r11": [
+          3
+        ],
+        "A-main-cw-50-A-r12": [
+          3
+        ],
+        "A-main-cw-50-A-r13": [
+          3
+        ],
+        "A-main-cw-50-A-r14": [
+          3
+        ],
+        "A-main-cw-50-A-r15": [
+          3
+        ],
+        "A-main-cw-50-A-r16": [
+          3
+        ],
+        "A-main-cw-50-A-r17": [
+          3
+        ],
+        "A-main-cw-50-A-r18": [
+          1,
+          3
+        ],
+        "A-main-cw-50-A-r19": [
+          3
+        ],
+        "A-main-cw-50-A-r2": [
+          3
+        ],
+        "A-main-cw-50-A-r20": [
+          3
+        ],
+        "A-main-cw-50-A-r21": [
+          2,
+          3
+        ],
+        "A-main-cw-50-A-r3": [
+          3
+        ],
+        "A-main-cw-50-A-r4": [
+          3
+        ],
+        "A-main-cw-50-A-r5": [
+          3
+        ],
+        "A-main-cw-50-A-r6": [
+          3
+        ],
+        "A-main-cw-50-A-r7": [
+          3
+        ],
+        "A-main-cw-50-A-r8": [
+          3,
+          5
+        ],
+        "A-main-cw-50-A-r9": [
+          3
+        ],
+        "A-main-cw-55-A-r1": [
+          3
+        ],
+        "A-main-cw-55-A-r10": [
+          3
+        ],
+        "A-main-cw-55-A-r11": [
+          3
+        ],
+        "A-main-cw-55-A-r12": [
+          3
+        ],
+        "A-main-cw-55-A-r13": [
+          2,
+          3
+        ],
+        "A-main-cw-55-A-r14": [
+          1,
+          3
+        ],
+        "A-main-cw-55-A-r15": [
+          2,
+          3
+        ],
+        "A-main-cw-55-A-r16": [
+          3
+        ],
+        "A-main-cw-55-A-r17": [
+          3
+        ],
+        "A-main-cw-55-A-r18": [
+          3
+        ],
+        "A-main-cw-55-A-r19": [
+          1,
+          3
+        ],
+        "A-main-cw-55-A-r2": [
+          3
+        ],
+        "A-main-cw-55-A-r20": [
+          3
+        ],
+        "A-main-cw-55-A-r21": [
+          3
+        ],
+        "A-main-cw-55-A-r3": [
+          3
+        ],
+        "A-main-cw-55-A-r4": [
+          1,
+          3
+        ],
+        "A-main-cw-55-A-r5": [
+          3
+        ],
+        "A-main-cw-55-A-r6": [
+          3
+        ],
+        "A-main-cw-55-A-r7": [
+          3
+        ],
+        "A-main-cw-55-A-r8": [
+          3
+        ],
+        "A-main-cw-55-A-r9": [
+          3
+        ],
+        "A-main-cw-60-A-r1": [
+          3
+        ],
+        "A-main-cw-60-A-r10": [
+          2,
+          3
+        ],
+        "A-main-cw-60-A-r11": [
+          3
+        ],
+        "A-main-cw-60-A-r12": [
+          3
+        ],
+        "A-main-cw-60-A-r13": [
+          3
+        ],
+        "A-main-cw-60-A-r14": [
+          3
+        ],
+        "A-main-cw-60-A-r15": [
+          3
+        ],
+        "A-main-cw-60-A-r16": [
+          3
+        ],
+        "A-main-cw-60-A-r17": [
+          3
+        ],
+        "A-main-cw-60-A-r18": [
+          3
+        ],
+        "A-main-cw-60-A-r19": [
+          3
+        ],
+        "A-main-cw-60-A-r2": [
+          3
+        ],
+        "A-main-cw-60-A-r20": [
+          1,
+          3
+        ],
+        "A-main-cw-60-A-r21": [
+          3
+        ],
+        "A-main-cw-60-A-r3": [
+          3
+        ],
+        "A-main-cw-60-A-r4": [
+          3
+        ],
+        "A-main-cw-60-A-r5": [
+          3
+        ],
+        "A-main-cw-60-A-r6": [
+          3
+        ],
+        "A-main-cw-60-A-r7": [
+          2,
+          3
+        ],
+        "A-main-cw-60-A-r8": [
+          3
+        ],
+        "A-main-cw-60-A-r9": [
+          3
+        ],
+        "A-main-noise-60-A-r1": [
+          3
+        ],
+        "A-main-noise-60-A-r10": [
+          3
+        ],
+        "A-main-noise-60-A-r11": [
+          3
+        ],
+        "A-main-noise-60-A-r12": [
+          1,
+          3
+        ],
+        "A-main-noise-60-A-r13": [
+          3
+        ],
+        "A-main-noise-60-A-r14": [
+          1,
+          3
+        ],
+        "A-main-noise-60-A-r15": [
+          3
+        ],
+        "A-main-noise-60-A-r16": [
+          3
+        ],
+        "A-main-noise-60-A-r17": [
+          3
+        ],
+        "A-main-noise-60-A-r18": [
+          3
+        ],
+        "A-main-noise-60-A-r19": [
+          3
+        ],
+        "A-main-noise-60-A-r2": [
+          3
+        ],
+        "A-main-noise-60-A-r20": [
+          3
+        ],
+        "A-main-noise-60-A-r21": [
+          3
+        ],
+        "A-main-noise-60-A-r3": [
+          3
+        ],
+        "A-main-noise-60-A-r4": [
+          3
+        ],
+        "A-main-noise-60-A-r5": [
+          1,
+          3
+        ],
+        "A-main-noise-60-A-r6": [
+          3
+        ],
+        "A-main-noise-60-A-r7": [
+          3
+        ],
+        "A-main-noise-60-A-r8": [
+          3
+        ],
+        "A-main-noise-60-A-r9": [
+          3
+        ],
+        "A-main-noise-65-A-r1": [
+          3
+        ],
+        "A-main-noise-65-A-r10": [
+          3
+        ],
+        "A-main-noise-65-A-r11": [
+          3
+        ],
+        "A-main-noise-65-A-r12": [
+          3
+        ],
+        "A-main-noise-65-A-r13": [
+          3
+        ],
+        "A-main-noise-65-A-r14": [
+          3
+        ],
+        "A-main-noise-65-A-r15": [
+          3,
+          5
+        ],
+        "A-main-noise-65-A-r16": [
+          3
+        ],
+        "A-main-noise-65-A-r17": [
+          3
+        ],
+        "A-main-noise-65-A-r18": [
+          3
+        ],
+        "A-main-noise-65-A-r19": [
+          3
+        ],
+        "A-main-noise-65-A-r2": [
+          2,
+          3
+        ],
+        "A-main-noise-65-A-r20": [
+          3
+        ],
+        "A-main-noise-65-A-r21": [
+          3
+        ],
+        "A-main-noise-65-A-r3": [
+          3,
+          5
+        ],
+        "A-main-noise-65-A-r4": [
+          3
+        ],
+        "A-main-noise-65-A-r5": [
+          3
+        ],
+        "A-main-noise-65-A-r6": [
+          3
+        ],
+        "A-main-noise-65-A-r7": [
+          3
+        ],
+        "A-main-noise-65-A-r8": [
+          3
+        ],
+        "A-main-noise-65-A-r9": [
+          3
+        ],
+        "A-main-noise-70-A-r1": [
+          3
+        ],
+        "A-main-noise-70-A-r10": [
+          1,
+          3
+        ],
+        "A-main-noise-70-A-r11": [
+          3
+        ],
+        "A-main-noise-70-A-r12": [
+          3
+        ],
+        "A-main-noise-70-A-r13": [
+          3
+        ],
+        "A-main-noise-70-A-r14": [
+          3
+        ],
+        "A-main-noise-70-A-r15": [
+          3
+        ],
+        "A-main-noise-70-A-r16": [
+          3
+        ],
+        "A-main-noise-70-A-r17": [
+          3
+        ],
+        "A-main-noise-70-A-r18": [
+          3
+        ],
+        "A-main-noise-70-A-r19": [
+          3
+        ],
+        "A-main-noise-70-A-r2": [
+          2,
+          3
+        ],
+        "A-main-noise-70-A-r20": [
+          3
+        ],
+        "A-main-noise-70-A-r21": [
+          3
+        ],
+        "A-main-noise-70-A-r3": [
+          3
+        ],
+        "A-main-noise-70-A-r4": [
+          3
+        ],
+        "A-main-noise-70-A-r5": [
+          3
+        ],
+        "A-main-noise-70-A-r6": [
+          3
+        ],
+        "A-main-noise-70-A-r7": [
+          3
+        ],
+        "A-main-noise-70-A-r8": [
+          3
+        ],
+        "A-main-noise-70-A-r9": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r1": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r10": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r11": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r12": [
+          3,
+          5
+        ],
+        "A-main-swept_cw-60-A-r13": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r14": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r15": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r16": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-60-A-r17": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r18": [
+          1,
+          2,
+          3
+        ],
+        "A-main-swept_cw-60-A-r19": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r2": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r20": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r21": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r3": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r4": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r5": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-60-A-r6": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r7": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-60-A-r8": [
+          3
+        ],
+        "A-main-swept_cw-60-A-r9": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r1": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r10": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r11": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r12": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r13": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-65-A-r14": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r15": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r16": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-65-A-r17": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r18": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-65-A-r19": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r2": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r20": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r21": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r3": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r4": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r5": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r6": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r7": [
+          3
+        ],
+        "A-main-swept_cw-65-A-r8": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-65-A-r9": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r1": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r10": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r11": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r12": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r13": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r14": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-70-A-r15": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r16": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-70-A-r17": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-70-A-r18": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r19": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r2": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r20": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r21": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r3": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-70-A-r4": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-70-A-r5": [
+          1,
+          3
+        ],
+        "A-main-swept_cw-70-A-r6": [
+          2,
+          3
+        ],
+        "A-main-swept_cw-70-A-r7": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r8": [
+          3
+        ],
+        "A-main-swept_cw-70-A-r9": [
+          3
+        ],
+        "A-mode_b-cw-60-B10-r1": [
+          3
+        ],
+        "A-mode_b-cw-60-B10-r2": [
+          3
+        ],
+        "A-mode_b-cw-60-B10-r3": [
+          1,
+          3
+        ],
+        "A-mode_b-cw-60-B10-r4": [
+          2,
+          3
+        ],
+        "A-mode_b-cw-60-B10-r5": [
+          1,
+          3
+        ],
+        "A-mode_b-noise-70-B10-r1": [
+          3
+        ],
+        "A-mode_b-noise-70-B10-r2": [
+          3
+        ],
+        "A-mode_b-noise-70-B10-r3": [
+          2,
+          3
+        ],
+        "A-mode_b-noise-70-B10-r4": [
+          3
+        ],
+        "A-mode_b-noise-70-B10-r5": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r1": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r2": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r3": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r4": [
+          3
+        ],
+        "A-mode_b-swept_cw-70-B10-r5": [
+          3
+        ],
+        "A-oracle-noise-70-A-r22": [
+          1,
+          3
+        ],
+        "A-oracle-noise-70-A-r23": [
+          3
+        ],
+        "A-oracle-noise-70-A-r24": [
+          3
+        ],
+        "A-oracle-noise-70-A-r25": [
+          2,
+          3
+        ],
+        "A-oracle-noise-70-A-r26": [
+          3
+        ],
+        "A-oracle-noise-70-A-r27": [
+          3
+        ],
+        "A-oracle-noise-70-A-r28": [
+          3
+        ],
+        "A-oracle-noise-70-A-r29": [
+          1,
+          3
+        ],
+        "A-oracle-noise-70-A-r30": [
+          3
+        ],
+        "A-oracle-noise-70-A-r31": [
+          3
+        ],
+        "A-oracle-noise-70-A-r32": [
+          3
+        ],
+        "A-oracle-noise-70-A-r33": [
+          3
+        ],
+        "A-oracle-noise-70-A-r34": [
+          3
+        ],
+        "A-oracle-noise-70-A-r35": [
+          3
+        ],
+        "A-oracle-noise-70-A-r36": [
+          3
+        ],
+        "A-oracle-noise-70-A-r37": [
+          3
+        ],
+        "A-oracle-noise-70-A-r38": [
+          3
+        ],
+        "A-oracle-noise-70-A-r39": [
+          3
+        ],
+        "A-oracle-noise-70-A-r40": [
+          3
+        ],
+        "A-oracle-noise-70-A-r41": [
+          3
+        ],
+        "A-oracle-noise-70-A-r42": [
+          3
+        ],
+        "A-oracle-noise-70-A-r43": [
+          2,
+          3
+        ],
+        "A-oracle-noise-70-A-r44": [
+          3
+        ],
+        "A-oracle-noise-70-A-r45": [
+          1,
+          3
+        ],
+        "A-oracle-noise-70-A-r46": [
+          3
+        ],
+        "A-oracle-noise-70-A-r47": [
+          3
+        ],
+        "A-oracle-noise-70-A-r48": [
+          3
+        ],
+        "A-oracle-noise-70-A-r49": [
+          2,
+          3
+        ],
+        "A-oracle-noise-70-A-r50": [
+          3,
+          5
+        ],
+        "A-oracle-noise-70-A-r51": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r1": [
+          1,
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r10": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r11": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r12": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r13": [
+          3,
+          6,
+          7
+        ],
+        "A-slow-slow_cw_0p1-50-A-r14": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r15": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r16": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r17": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r18": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r19": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r2": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r20": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r21": [
+          3,
+          5
+        ],
+        "A-slow-slow_cw_0p1-50-A-r3": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r4": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r5": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r6": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r7": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r8": [
+          3
+        ],
+        "A-slow-slow_cw_0p1-50-A-r9": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r1": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r10": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r11": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r12": [
+          3,
+          5
+        ],
+        "A-slow-slow_cw_2-50-A-r13": [
+          3,
+          7
+        ],
+        "A-slow-slow_cw_2-50-A-r14": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r15": [
+          3,
+          5
+        ],
+        "A-slow-slow_cw_2-50-A-r16": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r17": [
+          1,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r18": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r19": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r2": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r20": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r21": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r3": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r4": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r5": [
+          2,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r6": [
+          1,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r7": [
+          1,
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r8": [
+          3
+        ],
+        "A-slow-slow_cw_2-50-A-r9": [
+          2,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r1": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r10": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r11": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r12": [
+          1,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r13": [
+          3,
+          5,
+          7
+        ],
+        "A-slow-slow_envelope-60-A-r14": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r15": [
+          2,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r16": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r17": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r18": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r19": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r2": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r20": [
+          1,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r21": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r3": [
+          1,
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r4": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r5": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r6": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r7": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r8": [
+          3
+        ],
+        "A-slow-slow_envelope-60-A-r9": [
+          3
+        ]
+      },
+      "passed": false,
+      "units_failed": [
+        "A-slow-slow_cw_0p1-50-A-r13",
+        "A-slow-slow_cw_2-50-A-r13",
+        "A-slow-slow_envelope-60-A-r13"
+      ]
+    },
+    "units_excluded": [
+      "A-slow-slow_cw_0p1-50-A-r13",
+      "A-slow-slow_cw_2-50-A-r13",
+      "A-slow-slow_envelope-60-A-r13"
+    ],
+    "preregistered_verdict": "not scored: G-warmup-lock[A]",
+    "cells_recomputed": {
+      "A-slow-slow_cw_0p1-50-A": {
+        "units_dropped": [
+          "A-slow-slow_cw_0p1-50-A-r13"
+        ],
+        "realizations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "recorded": {
+          "truth_kept": false,
+          "lost_ghost_s_max": {
+            "7": null
+          },
+          "realizations": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "recomputed": {
+          "truth_kept": true,
+          "lost_ghost_s_max": {
+            "7": 0.08899999999999864
+          },
+          "c1_rms_max_cyc": {
+            "7": 9.541329582777816e-12
+          },
+          "own_vs_plain_max_cyc": null
+        }
+      },
+      "A-slow-slow_cw_2-50-A": {
+        "units_dropped": [
+          "A-slow-slow_cw_2-50-A-r13"
+        ],
+        "realizations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "recorded": {
+          "truth_kept": false,
+          "lost_ghost_s_max": {
+            "7": null
+          },
+          "realizations": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "recomputed": {
+          "truth_kept": true,
+          "lost_ghost_s_max": {
+            "7": 0.06499999999999773
+          },
+          "c1_rms_max_cyc": {
+            "7": 9.551806779197116e-12
+          },
+          "own_vs_plain_max_cyc": null
+        }
+      },
+      "A-slow-slow_envelope-60-A": {
+        "units_dropped": [
+          "A-slow-slow_envelope-60-A-r13"
+        ],
+        "realizations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "recorded": {
+          "truth_kept": false,
+          "lost_ghost_s_max": {
+            "7": null
+          },
+          "realizations": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        "recomputed": {
+          "truth_kept": true,
+          "lost_ghost_s_max": {
+            "7": 0.0730000000000004
+          },
+          "c1_rms_max_cyc": {
+            "7": 9.570312590240422e-12
+          },
+          "own_vs_plain_max_cyc": null
+        }
+      }
+    }
+  },
+  "decides": "whether Lambda stays in the method's claims (R-P3-7): the mean window AUC of the four pairs against 0.75",
+  "run": {
+    "run_id": "632fbcf2cf02",
+    "experiment": "E4",
+    "dev": false
+  },
+  "cells": {
+    "P1": [
+      "A-e5-p1_screen-A"
+    ],
+    "P2": [
+      "A-e5-p2_screen-A"
+    ],
+    "P3": [
+      "A-e5-p3_clock-A"
+    ],
+    "P4": [
+      "A-e5-p4_clock-A"
+    ],
+    "N60": [
+      "A-main-noise-60-A",
+      "A-slow-slow_envelope-60-A"
+    ],
+    "N50": [
+      "A-e5-noise-50-A"
+    ]
+  },
+  "cells_missing": {},
+  "not_scored": [],
+  "null": {
+    "label": "conditional, exploratory; front-end premise unresolved",
+    "units": [
+      "A-clean-data-r1",
+      "A-clean-data-r2",
+      "A-clean-data-r3",
+      "A-clean-data-r4",
+      "A-clean-data-r5"
+    ],
+    "mean": 0.010102875634969177,
+    "var": 0.03240963363382733,
+    "sd": 0.1800267581050865,
+    "n_windows": 309,
+    "fit": "uq.circularity.NullCalibration.fit (F16's empirical variance)"
+  },
+  "endpoint": {
+    "label": "conditional, exploratory; front-end premise unresolved",
+    "unit": "the 2 s window, ghost windows only (R-P3-7)",
+    "pairs": {
+      "P1-N60": {
+        "auc": 0.999106421647819,
+        "ci95": [
+          0.9977118664730891,
+          0.9998255733635484
+        ],
+        "se": 0.0005433640056580055,
+        "n_positive": 619,
+        "n_negative": 1920,
+        "positive_cells": [
+          "A-e5-p1_screen-A"
+        ],
+        "negative_cells": [
+          "A-main-noise-60-A",
+          "A-slow-slow_envelope-60-A"
+        ]
+      },
+      "P3-N60": {
+        "auc": 0.9759095651588584,
+        "ci95": [
+          0.9648533162425089,
+          0.983106076928931
+        ],
+        "se": 0.004579686003750608,
+        "n_positive": 619,
+        "n_negative": 1920,
+        "positive_cells": [
+          "A-e5-p3_clock-A"
+        ],
+        "negative_cells": [
+          "A-main-noise-60-A",
+          "A-slow-slow_envelope-60-A"
+        ]
+      },
+      "P2-N50": {
+        "auc": 0.5626981869240345,
+        "ci95": [
+          0.5183368755008224,
+          0.6034701363719923
+        ],
+        "se": 0.021141624139802865,
+        "n_positive": 619,
+        "n_negative": 619,
+        "positive_cells": [
+          "A-e5-p2_screen-A"
+        ],
+        "negative_cells": [
+          "A-e5-noise-50-A"
+        ]
+      },
+      "P4-N50": {
+        "auc": 0.5354146168320889,
+        "ci95": [
+          0.4935517039542144,
+          0.577755455943309
+        ],
+        "se": 0.021253427008927343,
+        "n_positive": 619,
+        "n_negative": 619,
+        "positive_cells": [
+          "A-e5-p4_clock-A"
+        ],
+        "negative_cells": [
+          "A-e5-noise-50-A"
+        ]
+      }
+    },
+    "mean": {
+      "value": 0.7682821976407002,
+      "ci95": [
+        0.7485531726508189,
+        0.7857505986355539
+      ],
+      "se": 0.009349852246411303
+    },
+    "bootstrap": {
+      "n_boot": 2000,
+      "seed": 20261029,
+      "level": 0.95,
+      "kind": "percentile",
+      "block_length_note": "Geyer's initial-positive-sequence truncation reads a short series high: on 31 windows of white Lambda its median tau_int is about 1.08 windows, so L = 4 where the white value is 3. The interval is a little wider for it.",
+      "block_windows": 4,
+      "tau_int_s": 2.0598674037931377,
+      "strata": [
+        "A-e5-noise-50-A",
+        "A-e5-p1_screen-A",
+        "A-e5-p2_screen-A",
+        "A-e5-p3_clock-A",
+        "A-e5-p4_clock-A",
+        "A-main-noise-60-A",
+        "A-slow-slow_envelope-60-A"
+      ],
+      "realizations": 91,
+      "windows": 31,
+      "rows": 5015,
+      "run": true
+    },
+    "drop_rule": {
+      "threshold": 0.75,
+      "dropped": false,
+      "reason": "the mean window AUC 0.7683 is at or above 0.75",
+      "rule": "R-P3-7: Lambda is dropped from the method claims if the mean is below 0.75"
+    }
+  },
+  "unit_level": {
+    "label": "conditional, exploratory; front-end premise unresolved",
+    "decides": "nothing",
+    "unit": "a channel's mean Lambda over its windows",
+    "pairs": {
+      "P1-N60": {
+        "auc": 1.0,
+        "n_positive": 20,
+        "n_negative": 62
+      },
+      "P3-N60": {
+        "auc": 1.0,
+        "n_positive": 20,
+        "n_negative": 62
+      },
+      "P2-N50": {
+        "auc": 0.8775,
+        "n_positive": 20,
+        "n_negative": 20
+      },
+      "P4-N50": {
+        "auc": 0.7525,
+        "n_positive": 20,
+        "n_negative": 20
+      }
+    },
+    "mean": 0.9075
+  },
+  "confusion": {
+    "label": "conditional, exploratory; front-end premise unresolved",
+    "decides": "nothing",
+    "rows": "true class, on the ROC's ghost windows: additive = N60 and N50 (READINGS['additive_row'])",
+    "band": {
+      "lo_hz": 4.0,
+      "hi_hz": 15.0,
+      "n_bins": 23,
+      "floor_hz": 4.0,
+      "rule": "R-P3-7 (fix round 1): uq.circularity.low_band with its bins below 4 Hz removed"
+    },
+    "threshold": {
+      "coh_d": {
+        "mean": 0.14516364437411633,
+        "sd": 0.021624283620546157,
+        "n_windows": 308,
+        "threshold": 0.19546172807550669
+      },
+      "coh_m": {
+        "mean": 0.14173109547480056,
+        "sd": 0.02535582034327093,
+        "n_windows": 308,
+        "threshold": 0.20070873359324876
+      },
+      "coh_high": 0.20070873359324876,
+      "fixed_beside": 0.5
+    },
+    "significance": {
+      "alpha": 0.05,
+      "coh_high": 0.20070873359324876,
+      "columns": [
+        "additive",
+        "common_phase",
+        "satellite_phase",
+        "common_amplitude",
+        "satellite_amplitude"
+      ],
+      "classes": {
+        "additive": {
+          "additive": 2426,
+          "common_phase": 0,
+          "satellite_phase": 64,
+          "common_amplitude": 2,
+          "satellite_amplitude": 45
+        },
+        "per-satellite phase": {
+          "additive": 589,
+          "common_phase": 3,
+          "satellite_phase": 637,
+          "common_amplitude": 0,
+          "satellite_amplitude": 7
+        },
+        "common-mode phase": {
+          "additive": 704,
+          "common_phase": 523,
+          "satellite_phase": 1,
+          "common_amplitude": 1,
+          "satellite_amplitude": 7
+        }
+      },
+      "cells": {
+        "A-e5-noise-50-A": {
+          "additive": 593,
+          "common_phase": 0,
+          "satellite_phase": 13,
+          "common_amplitude": 0,
+          "satellite_amplitude": 12
+        },
+        "A-e5-p1_screen-A": {
+          "additive": 6,
+          "common_phase": 3,
+          "satellite_phase": 609,
+          "common_amplitude": 0,
+          "satellite_amplitude": 0
+        },
+        "A-e5-p2_screen-A": {
+          "additive": 583,
+          "common_phase": 0,
+          "satellite_phase": 28,
+          "common_amplitude": 0,
+          "satellite_amplitude": 7
+        },
+        "A-e5-p3_clock-A": {
+          "additive": 120,
+          "common_phase": 498,
+          "satellite_phase": 0,
+          "common_amplitude": 0,
+          "satellite_amplitude": 0
+        },
+        "A-e5-p4_clock-A": {
+          "additive": 584,
+          "common_phase": 25,
+          "satellite_phase": 1,
+          "common_amplitude": 1,
+          "satellite_amplitude": 7
+        },
+        "A-main-noise-60-A": {
+          "additive": 1243,
+          "common_phase": 0,
+          "satellite_phase": 34,
+          "common_amplitude": 2,
+          "satellite_amplitude": 21
+        },
+        "A-slow-slow_envelope-60-A": {
+          "additive": 590,
+          "common_phase": 0,
+          "satellite_phase": 17,
+          "common_amplitude": 0,
+          "satellite_amplitude": 12
+        }
+      },
+      "no_coherence": {
+        "A-e5-noise-50-A": 1,
+        "A-e5-p1_screen-A": 1,
+        "A-e5-p2_screen-A": 1,
+        "A-e5-p3_clock-A": 1,
+        "A-e5-p4_clock-A": 1,
+        "A-main-noise-60-A": 1
+      }
+    },
+    "fixed_0.5": {
+      "alpha": 0.05,
+      "coh_high": 0.5,
+      "columns": [
+        "additive",
+        "common_phase",
+        "satellite_phase",
+        "common_amplitude",
+        "satellite_amplitude"
+      ],
+      "classes": {
+        "additive": {
+          "additive": 2426,
+          "common_phase": 0,
+          "satellite_phase": 64,
+          "common_amplitude": 0,
+          "satellite_amplitude": 47
+        },
+        "per-satellite phase": {
+          "additive": 589,
+          "common_phase": 0,
+          "satellite_phase": 640,
+          "common_amplitude": 0,
+          "satellite_amplitude": 7
+        },
+        "common-mode phase": {
+          "additive": 704,
+          "common_phase": 498,
+          "satellite_phase": 26,
+          "common_amplitude": 0,
+          "satellite_amplitude": 8
+        }
+      },
+      "cells": {
+        "A-e5-noise-50-A": {
+          "additive": 593,
+          "common_phase": 0,
+          "satellite_phase": 13,
+          "common_amplitude": 0,
+          "satellite_amplitude": 12
+        },
+        "A-e5-p1_screen-A": {
+          "additive": 6,
+          "common_phase": 0,
+          "satellite_phase": 612,
+          "common_amplitude": 0,
+          "satellite_amplitude": 0
+        },
+        "A-e5-p2_screen-A": {
+          "additive": 583,
+          "common_phase": 0,
+          "satellite_phase": 28,
+          "common_amplitude": 0,
+          "satellite_amplitude": 7
+        },
+        "A-e5-p3_clock-A": {
+          "additive": 120,
+          "common_phase": 498,
+          "satellite_phase": 0,
+          "common_amplitude": 0,
+          "satellite_amplitude": 0
+        },
+        "A-e5-p4_clock-A": {
+          "additive": 584,
+          "common_phase": 0,
+          "satellite_phase": 26,
+          "common_amplitude": 0,
+          "satellite_amplitude": 8
+        },
+        "A-main-noise-60-A": {
+          "additive": 1243,
+          "common_phase": 0,
+          "satellite_phase": 34,
+          "common_amplitude": 0,
+          "satellite_amplitude": 23
+        },
+        "A-slow-slow_envelope-60-A": {
+          "additive": 590,
+          "common_phase": 0,
+          "satellite_phase": 17,
+          "common_amplitude": 0,
+          "satellite_amplitude": 12
+        }
+      },
+      "no_coherence": {
+        "A-e5-noise-50-A": 1,
+        "A-e5-p1_screen-A": 1,
+        "A-e5-p2_screen-A": 1,
+        "A-e5-p3_clock-A": 1,
+        "A-e5-p4_clock-A": 1,
+        "A-main-noise-60-A": 1
+      }
+    },
+    "real_satellites": {
+      "label": "conditional, exploratory; front-end premise unresolved",
+      "decides": "nothing (descriptive, unscored; not in the ROC)",
+      "significance": {
+        "alpha": 0.05,
+        "coh_high": 0.20070873359324876,
+        "columns": [
+          "additive",
+          "common_phase",
+          "satellite_phase",
+          "common_amplitude",
+          "satellite_amplitude"
+        ],
+        "classes": {
+          "real satellites": {
+            "additive": 12856,
+            "common_phase": 748,
+            "satellite_phase": 95,
+            "common_amplitude": 1664,
+            "satellite_amplitude": 1180
+          }
+        },
+        "cells": {
+          "A-e5-noise-50-A": {
+            "additive": 1410,
+            "common_phase": 0,
+            "satellite_phase": 11,
+            "common_amplitude": 269,
+            "satellite_amplitude": 133
+          },
+          "A-e5-p1_screen-A": {
+            "additive": 1381,
+            "common_phase": 0,
+            "satellite_phase": 18,
+            "common_amplitude": 297,
+            "satellite_amplitude": 127
+          },
+          "A-e5-p2_screen-A": {
+            "additive": 1413,
+            "common_phase": 0,
+            "satellite_phase": 15,
+            "common_amplitude": 299,
+            "satellite_amplitude": 127
+          },
+          "A-e5-p3_clock-A": {
+            "additive": 1122,
+            "common_phase": 732,
+            "satellite_phase": 0,
+            "common_amplitude": 0,
+            "satellite_amplitude": 0
+          },
+          "A-e5-p4_clock-A": {
+            "additive": 1430,
+            "common_phase": 16,
+            "satellite_phase": 0,
+            "common_amplitude": 241,
+            "satellite_amplitude": 105
+          },
+          "A-main-noise-60-A": {
+            "additive": 3163,
+            "common_phase": 0,
+            "satellite_phase": 22,
+            "common_amplitude": 257,
+            "satellite_amplitude": 365
+          },
+          "A-slow-slow_envelope-60-A": {
+            "additive": 2937,
+            "common_phase": 0,
+            "satellite_phase": 29,
+            "common_amplitude": 301,
+            "satellite_amplitude": 323
+          }
+        },
+        "no_coherence": {
+          "A-e5-noise-50-A": 6,
+          "A-e5-p1_screen-A": 6,
+          "A-e5-p2_screen-A": 6,
+          "A-e5-p3_clock-A": 6,
+          "A-e5-p4_clock-A": 6,
+          "A-main-noise-60-A": 6,
+          "A-slow-slow_envelope-60-A": 6
+        }
+      },
+      "fixed_0.5": {
+        "alpha": 0.05,
+        "coh_high": 0.5,
+        "columns": [
+          "additive",
+          "common_phase",
+          "satellite_phase",
+          "common_amplitude",
+          "satellite_amplitude"
+        ],
+        "classes": {
+          "real satellites": {
+            "additive": 12856,
+            "common_phase": 732,
+            "satellite_phase": 111,
+            "common_amplitude": 0,
+            "satellite_amplitude": 2844
+          }
+        },
+        "cells": {
+          "A-e5-noise-50-A": {
+            "additive": 1410,
+            "common_phase": 0,
+            "satellite_phase": 11,
+            "common_amplitude": 0,
+            "satellite_amplitude": 402
+          },
+          "A-e5-p1_screen-A": {
+            "additive": 1381,
+            "common_phase": 0,
+            "satellite_phase": 18,
+            "common_amplitude": 0,
+            "satellite_amplitude": 424
+          },
+          "A-e5-p2_screen-A": {
+            "additive": 1413,
+            "common_phase": 0,
+            "satellite_phase": 15,
+            "common_amplitude": 0,
+            "satellite_amplitude": 426
+          },
+          "A-e5-p3_clock-A": {
+            "additive": 1122,
+            "common_phase": 732,
+            "satellite_phase": 0,
+            "common_amplitude": 0,
+            "satellite_amplitude": 0
+          },
+          "A-e5-p4_clock-A": {
+            "additive": 1430,
+            "common_phase": 0,
+            "satellite_phase": 16,
+            "common_amplitude": 0,
+            "satellite_amplitude": 346
+          },
+          "A-main-noise-60-A": {
+            "additive": 3163,
+            "common_phase": 0,
+            "satellite_phase": 22,
+            "common_amplitude": 0,
+            "satellite_amplitude": 622
+          },
+          "A-slow-slow_envelope-60-A": {
+            "additive": 2937,
+            "common_phase": 0,
+            "satellite_phase": 29,
+            "common_amplitude": 0,
+            "satellite_amplitude": 624
+          }
+        },
+        "no_coherence": {
+          "A-e5-noise-50-A": 6,
+          "A-e5-p1_screen-A": 6,
+          "A-e5-p2_screen-A": 6,
+          "A-e5-p3_clock-A": 6,
+          "A-e5-p4_clock-A": 6,
+          "A-main-noise-60-A": 6,
+          "A-slow-slow_envelope-60-A": 6
+        }
+      }
+    },
+    "channel_sets": {
+      "A-e5-p1_screen-A-r1": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r1",
+        "clean_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-e5-p1_screen-A-r10": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p1_screen-A-r2": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r2",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p1_screen-A-r3": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r3",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p1_screen-A-r4": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r4",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p1_screen-A-r5": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "clean_twin": "A-clean-data-r5",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-e5-p1_screen-A-r6": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p1_screen-A-r7": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p1_screen-A-r8": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p1_screen-A-r9": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p2_screen-A-r1": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r1",
+        "clean_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-e5-p2_screen-A-r10": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p2_screen-A-r2": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r2",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p2_screen-A-r3": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r3",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p2_screen-A-r4": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r4",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p2_screen-A-r5": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r5",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p2_screen-A-r6": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p2_screen-A-r7": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p2_screen-A-r8": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p2_screen-A-r9": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p3_clock-A-r1": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r1",
+        "clean_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-e5-p3_clock-A-r10": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p3_clock-A-r2": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r2",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p3_clock-A-r3": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r3",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p3_clock-A-r4": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r4",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p3_clock-A-r5": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r5",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p3_clock-A-r6": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p3_clock-A-r7": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p3_clock-A-r8": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p3_clock-A-r9": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p4_clock-A-r1": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r1",
+        "clean_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-e5-p4_clock-A-r10": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p4_clock-A-r2": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r2",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p4_clock-A-r3": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r3",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p4_clock-A-r4": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r4",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p4_clock-A-r5": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r5",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p4_clock-A-r6": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p4_clock-A-r7": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p4_clock-A-r8": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-p4_clock-A-r9": {
+        "set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r1": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r1",
+        "clean_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-main-noise-60-A-r10": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r11": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r12": {
+        "set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r13": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r14": {
+        "set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r15": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r16": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r17": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r18": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r19": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r2": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r2",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r20": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r21": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r3": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r3",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r4": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r4",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r5": {
+        "set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r5",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-main-noise-60-A-r6": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r7": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r8": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-main-noise-60-A-r9": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r1": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-slow-r1",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r10": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r11": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r12": {
+        "set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r14": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r15": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r16": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r17": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r18": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r19": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r2": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-slow-r2",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r20": {
+        "set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r21": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r3": {
+        "set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-slow-r3",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-slow-slow_envelope-60-A-r4": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-slow-r4",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-slow-slow_envelope-60-A-r5": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-slow-r5",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-slow-slow_envelope-60-A-r6": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r7": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r8": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-slow-slow_envelope-60-A-r9": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-noise-50-A-r1": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r1",
+        "clean_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          4,
+          5,
+          6
+        ],
+        "differs": true,
+        "strict_differs": true
+      },
+      "A-e5-noise-50-A-r10": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-noise-50-A-r2": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r2",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-noise-50-A-r3": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r3",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-noise-50-A-r4": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r4",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-noise-50-A-r5": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": "A-clean-data-r5",
+        "clean_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-noise-50-A-r6": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-noise-50-A-r7": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-noise-50-A-r8": {
+        "set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      },
+      "A-e5-noise-50-A-r9": {
+        "set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "strict_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "undropped_set": [
+          7,
+          8,
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "clean_twin": null,
+        "clean_set": null,
+        "clean_strict_set": null,
+        "differs": false,
+        "strict_differs": false
+      }
+    },
+    "differs": [
+      "A-e5-noise-50-A-r1",
+      "A-e5-p1_screen-A-r1",
+      "A-e5-p1_screen-A-r5",
+      "A-e5-p2_screen-A-r1",
+      "A-e5-p3_clock-A-r1",
+      "A-e5-p4_clock-A-r1",
+      "A-main-noise-60-A-r1",
+      "A-main-noise-60-A-r5",
+      "A-slow-slow_envelope-60-A-r3",
+      "A-slow-slow_envelope-60-A-r4",
+      "A-slow-slow_envelope-60-A-r5"
+    ],
+    "strict_differs": [
+      "A-e5-noise-50-A-r1",
+      "A-e5-p1_screen-A-r1",
+      "A-e5-p1_screen-A-r5",
+      "A-e5-p2_screen-A-r1",
+      "A-e5-p3_clock-A-r1",
+      "A-e5-p4_clock-A-r1",
+      "A-main-noise-60-A-r1",
+      "A-main-noise-60-A-r5",
+      "A-slow-slow_envelope-60-A-r3",
+      "A-slow-slow_envelope-60-A-r4",
+      "A-slow-slow_envelope-60-A-r5"
+    ],
+    "pull_in_alternative": {
+      "label": "conditional, exploratory; front-end premise unresolved",
+      "decides": "nothing",
+      "reading": {
+        "reading": "Locked at a record = judged (past the stock pull-in of its tracking episode) and not dropped.",
+        "alternative": "~drop alone: every record the rule does not drop the channel on counts as held, the records of a pull-in included.",
+        "ruling": "Ruling (controller, 9 Nov 2026): s41's reading kept. GNSS-SDR's stock lock state is not yet judged during the pull-in, and counting such a record as held would admit a channel the receiver has not confirmed: the conservative choice.",
+        "beside": "confusion.pull_in_alternative: the count of (unit, channel) pairs, over every unit read with its set, whose coherence-set membership differs under the alternative; each unit's set under it is recorded as undropped_set."
+      },
+      "n_units": 101,
+      "n_pairs_differ": 0,
+      "pairs_differ": []
+    },
+    "set_rule": {
+      "status": "Ruling (controller, 9 Nov 2026): changed from s41's first reading",
+      "reading": "A real satellite enters the coherence set when GNSS-SDR's lock flag is set at every record of the scored span: the receiver's own lock state, the stock lock rule for the template (sdr.lock.stock_rule: the carrier lock test at 0.7 with its fail counter, the C/N0 test at 25 dB-Hz with its counter) replayed record by record as e0b.lock_report applies it (sdr.lock.replay). Locked at a record: the rule judges it (past the pull-in of its tracking episode, which starts at the first record, after a re-acquisition gap and after a would-be drop) and does not drop the channel on it; a cell of the span with no record is not locked. The same on every unit, from the reduced columns (iw_ch, lock_test and cn0_dbhz kept) or a clean twin's full track.",
+      "beside": "The strict set, deciding nothing: the lock test passing at every record of the span (carrier lock statistic >= 0.7 and C/N0 >= 25 dB-Hz), with no record missing; both sets are recorded per unit.",
+      "sub_reading": {
+        "reading": "Locked at a record = judged (past the stock pull-in of its tracking episode) and not dropped.",
+        "alternative": "~drop alone: every record the rule does not drop the channel on counts as held, the records of a pull-in included.",
+        "ruling": "Ruling (controller, 9 Nov 2026): s41's reading kept. GNSS-SDR's stock lock state is not yet judged during the pull-in, and counting such a record as held would admit a channel the receiver has not confirmed: the conservative choice.",
+        "beside": "confusion.pull_in_alternative: the count of (unit, channel) pairs, over every unit read with its set, whose coherence-set membership differs under the alternative; each unit's set under it is recorded as undropped_set."
+      }
+    }
+  },
+  "beside": {
+    "label": "conditional, exploratory; front-end premise unresolved",
+    "decides": "nothing",
+    "false_phase": {
+      "A-chirp-chirp-70-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "chirp",
+        "cell": "chirp-70",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.0925818407639771,
+        "rate": 0.07840122982321292
+      },
+      "A-e5-noise-50-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "e5",
+        "cell": "noise-50",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 619,
+        "lambda_mean": 0.020624044708292145,
+        "rate": 0.0210016155088853
+      },
+      "A-main-cw-50-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "main",
+        "cell": "cw-50",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.017398978258126307,
+        "rate": 0.015372790161414296
+      },
+      "A-main-cw-55-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "main",
+        "cell": "cw-55",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.023508733919610718,
+        "rate": 0.014604150653343582
+      },
+      "A-main-cw-60-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "main",
+        "cell": "cw-60",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.020527444538063724,
+        "rate": 0.011529592621060722
+      },
+      "A-main-noise-60-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "main",
+        "cell": "noise-60",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.03083353791079403,
+        "rate": 0.026133743274404306
+      },
+      "A-main-noise-65-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "main",
+        "cell": "noise-65",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.05124007210026224,
+        "rate": 0.04304381245196003
+      },
+      "A-main-noise-70-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "main",
+        "cell": "noise-70",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.13099334891550923,
+        "rate": 0.09992313604919292
+      },
+      "A-main-swept_cw-60-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "main",
+        "cell": "swept_cw-60",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.03783333582550342,
+        "rate": 0.030745580322828592
+      },
+      "A-main-swept_cw-65-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "main",
+        "cell": "swept_cw-65",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.08909620025505109,
+        "rate": 0.03689469638739431
+      },
+      "A-main-swept_cw-70-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "main",
+        "cell": "swept_cw-70",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1301,
+        "lambda_mean": 0.2349252794375958,
+        "rate": 0.23597232897770945
+      },
+      "A-mode_b-cw-60-B10": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "mode_b",
+        "cell": "cw-60",
+        "mode": "B",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 309,
+        "lambda_mean": 0.023188039438755453,
+        "rate": 0.006472491909385114
+      },
+      "A-mode_b-noise-70-B10": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "mode_b",
+        "cell": "noise-70",
+        "mode": "B",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 309,
+        "lambda_mean": 0.1118183321261953,
+        "rate": 0.08090614886731391
+      },
+      "A-mode_b-swept_cw-70-B10": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "mode_b",
+        "cell": "swept_cw-70",
+        "mode": "B",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 309,
+        "lambda_mean": 0.21944673168984638,
+        "rate": 0.21035598705501618
+      },
+      "A-oracle-noise-70-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "oracle",
+        "cell": "noise-70",
+        "mode": "A",
+        "layout": "data",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7,
+          8
+        ],
+        "n_windows": 1853,
+        "lambda_mean": 0.12143204193454044,
+        "rate": 0.07285483000539665
+      },
+      "A-slow-slow_cw_0p1-50-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "slow",
+        "cell": "slow_cw_0p1-50",
+        "mode": "A",
+        "layout": "slow",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7
+        ],
+        "n_windows": 619,
+        "lambda_mean": 0.025537728113058662,
+        "rate": 0.01938610662358643
+      },
+      "A-slow-slow_cw_2-50-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "slow",
+        "cell": "slow_cw_2-50",
+        "mode": "A",
+        "layout": "slow",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7
+        ],
+        "n_windows": 619,
+        "lambda_mean": 0.02952427556085618,
+        "rate": 0.01938610662358643
+      },
+      "A-slow-slow_envelope-60-A": {
+        "label": "conditional, exploratory; front-end premise unresolved",
+        "decides": "nothing",
+        "block": "slow",
+        "cell": "slow_envelope-60",
+        "mode": "A",
+        "layout": "slow",
+        "truth_kept": true,
+        "scored_ghost_ch": [
+          7
+        ],
+        "n_windows": 619,
+        "lambda_mean": 0.030665938203661643,
+        "rate": 0.027463651050080775
+      }
+    },
+    "lambda_null_vs_s42": {
+      "label": "conditional, exploratory; front-end premise unresolved",
+      "decides": "nothing",
+      "mean": 0.010102875634969177,
+      "se": 0.010241364447208268,
+      "s42": {
+        "key": "headline.lambda_null.ghosts_pooled",
+        "sha256": "5d7edcc11a9cead8c217762fad00f508e2d20e3590c2e29289eb79a8dbe44d81",
+        "mean": 0.026666049544275663,
+        "se": 0.019979579120679568,
+        "sd": 0.18528299446575383,
+        "n_windows": 86,
+        "se_window_means": 0.020870008631115586
+      },
+      "difference": -0.016563173909306485,
+      "z": -0.7377318136981161
+    },
+    "lambda_null_on_s42_span": {
+      "label": "conditional, exploratory; front-end premise unresolved",
+      "decides": "nothing",
+      "span": "s42's: every whole window after the warm-up",
+      "mean": 0.015240639073669104,
+      "var": 0.03164821674912446,
+      "n_windows": 439,
+      "units": {
+        "A-clean-data-r1": {
+          "g0_s": 31.0,
+          "n_windows": 44
+        },
+        "A-clean-data-r2": {
+          "g0_s": 31.0,
+          "n_windows": 44
+        },
+        "A-clean-data-r3": {
+          "g0_s": 31.0,
+          "n_windows": 44
+        },
+        "A-clean-data-r4": {
+          "g0_s": 31.0,
+          "n_windows": 44
+        },
+        "A-clean-data-r5": {
+          "g0_s": 31.0,
+          "n_windows": 44
+        }
+      }
+    },
+    "s42_other_numbers": {
+      "label": "conditional, exploratory; front-end premise unresolved",
+      "decides": "nothing (R-P3-7, docs/12:855)",
+      "source": {
+        "path": "review/results/s42_segment_a_clean_structure.json",
+        "sha256": "5d7edcc11a9cead8c217762fad00f508e2d20e3590c2e29289eb79a8dbe44d81"
+      },
+      "values": {
+        "headline.clock_ghost_ghost_r45": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "the front-end clock's level as a multiple of thermal (r45 = S_c / TH45 at 45 dB-Hz, by band): ghost-ghost",
+          "value": {
+            "low": {
+              "r45": -0.011143869646433066,
+              "r45_se": 0.029079027029714863,
+              "r45_upper95": 0.03669112981744788,
+              "var_rad2": -4.052601153535538e-06,
+              "var_rad2_se": 1.0574935118882479e-05,
+              "n_bins": 23,
+              "n_windows": 43
+            },
+            "lambda": {
+              "r45": -0.1323600314161772,
+              "r45_se": 0.02564635289425766,
+              "r45_upper95": -0.09017178090512334,
+              "var_rad2": -0.0001464957096562967,
+              "var_rad2_se": 2.8385311087806987e-05,
+              "n_bins": 70,
+              "n_windows": 43
+            }
+          }
+        },
+        "headline.clock_ghost_real_r45": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "the front-end clock's level as a multiple of thermal: ghost-real",
+          "value": {
+            "low": {
+              "r45": 0.005164065054010691,
+              "r45_se": 0.009285794289508053,
+              "r45_upper95": 0.020439196660251437,
+              "var_rad2": 1.8779738689347364e-06,
+              "var_rad2_se": 3.3768898814424987e-06,
+              "n_bins": 23,
+              "n_windows": 43
+            },
+            "lambda": {
+              "r45": -0.01233516434157408,
+              "r45_se": 0.010444283835445265,
+              "r45_upper95": 0.004845682567733382,
+              "var_rad2": -1.365252512115286e-05,
+              "var_rad2_se": 1.1559703907250199e-05,
+              "n_bins": 70,
+              "n_windows": 43
+            }
+          }
+        },
+        "headline.clock_real_real_r45": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "the front-end clock's level as a multiple of thermal: real-real",
+          "value": {
+            "low": {
+              "r45": 0.014816954531050839,
+              "r45_se": 0.010197887946576353,
+              "r45_upper95": 0.03159248020316894,
+              "var_rad2": 5.388362295106363e-06,
+              "var_rad2_se": 3.7085836219512605e-06,
+              "n_bins": 23,
+              "n_windows": 43
+            },
+            "8_12hz": {
+              "r45": 0.018907012633604458,
+              "r45_se": 0.012946460703603203,
+              "r45_upper95": 0.04020394049103172,
+              "var_rad2": 2.690515065229592e-06,
+              "var_rad2_se": 1.842313655756349e-06,
+              "n_bins": 9,
+              "n_windows": 43
+            },
+            "lambda": {
+              "r45": 0.20514592035199075,
+              "r45_se": 0.015617895762459947,
+              "r45_upper95": 0.23083735888123735,
+              "var_rad2": 0.00022705492635132372,
+              "var_rad2_se": 1.7285843003962926e-05,
+              "n_bins": 70,
+              "n_windows": 43
+            }
+          }
+        },
+        "headline.common_amplitude_ghost_ghost": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "the common amplitude, ghost-ghost (the cross-covariance of m by lag)",
+          "value": {
+            "lag_cov": {
+              "-2": {
+                "mean": 0.000260929300189592,
+                "se": 0.0001022645351616658,
+                "upper95": 0.0004291544605305323,
+                "n_windows": 43
+              },
+              "-1": {
+                "mean": 0.00035163356720164943,
+                "se": 9.605715555670599e-05,
+                "upper95": 0.0005096475880924308,
+                "n_windows": 43
+              },
+              "0": {
+                "mean": 0.0003350863303010466,
+                "se": 0.0001027681588701839,
+                "upper95": 0.0005041399516424991,
+                "n_windows": 43
+              },
+              "1": {
+                "mean": 0.00034921910545148235,
+                "se": 9.238867538992352e-05,
+                "upper95": 0.0005011984764679066,
+                "n_windows": 43
+              },
+              "2": {
+                "mean": 0.000293471570753562,
+                "se": 8.813010730211488e-05,
+                "upper95": 0.00043844559726554093,
+                "n_windows": 43
+              }
+            },
+            "var_lag0": {
+              "mean": 0.0003350863303010466,
+              "se": 0.0001027681588701839,
+              "upper95": 0.0005041399516424991,
+              "n_windows": 43
+            },
+            "rms_lag0": 0.018305363429908912
+          }
+        },
+        "headline.common_amplitude_ghost_real": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "the common amplitude, ghost-real",
+          "value": {
+            "lag_cov": {
+              "-2": {
+                "mean": 2.926810011478704e-05,
+                "se": 4.2970595675811245e-05,
+                "upper95": 9.995473000149655e-05,
+                "n_windows": 43
+              },
+              "-1": {
+                "mean": 5.487050749611354e-05,
+                "se": 4.004938629230388e-05,
+                "upper95": 0.00012075174794695342,
+                "n_windows": 43
+              },
+              "0": {
+                "mean": 0.00014896860860783045,
+                "se": 4.874467151650537e-05,
+                "upper95": 0.0002291535932524818,
+                "n_windows": 43
+              },
+              "1": {
+                "mean": 0.00011795949249154414,
+                "se": 4.867446685218429e-05,
+                "upper95": 0.0001980289904633873,
+                "n_windows": 43
+              },
+              "2": {
+                "mean": -7.263083968627147e-05,
+                "se": 3.758866404242068e-05,
+                "upper95": -1.0797487336489453e-05,
+                "n_windows": 43
+              }
+            },
+            "var_lag0": {
+              "mean": 0.00014896860860783045,
+              "se": 4.874467151650537e-05,
+              "upper95": 0.0002291535932524818,
+              "n_windows": 43
+            },
+            "rms_lag0": 0.012205269706476398
+          }
+        },
+        "headline.common_amplitude_real_real": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "the real satellites' common amplitude (RMS 0.101 over lags -1..1)",
+          "value": {
+            "var_lag0": {
+              "mean": 0.007226854189810437,
+              "se": 0.00012741560226475388,
+              "upper95": 0.007436452855535957,
+              "n_windows": 43
+            },
+            "var_lagsum": {
+              "mean": 0.010183315461692748,
+              "se": 0.0001849445215496825,
+              "upper95": 0.010487549199641975,
+              "n_windows": 43
+            },
+            "rms_lag0": 0.08501090629919456,
+            "rms_lagsum": 0.10091241480458561
+          }
+        },
+        "headline.iw_loo": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "the common amplitude's removal: what IW's leave-one-out common-mode step removes, per channel (s42's question 2: cm_beta, cm_share, the noise term's ratio loo / off)",
+          "value": {
+            "0": {
+              "n_windows": 44,
+              "cm_beta": 0.5855916153263746,
+              "cm_share": 0.16042304861628773,
+              "noise_ratio_loo_over_off": 0.7872122621436415,
+              "common_share_lag0": 0.3831441721741865
+            },
+            "1": {
+              "n_windows": 44,
+              "cm_beta": 0.6582792287790293,
+              "cm_share": 0.08551304841234965,
+              "noise_ratio_loo_over_off": 0.8865059062849376,
+              "common_share_lag0": 0.172032708764834
+            },
+            "2": {
+              "n_windows": 44,
+              "cm_beta": 0.6579611914061739,
+              "cm_share": 0.07924947310143858,
+              "noise_ratio_loo_over_off": 0.9043658113963687,
+              "common_share_lag0": 0.15852065412908656
+            },
+            "4": {
+              "n_windows": 44,
+              "cm_beta": 0.2933722717749313,
+              "cm_share": 0.03814219086470932,
+              "noise_ratio_loo_over_off": 0.8799413610637525,
+              "common_share_lag0": 0.16792749747356783
+            },
+            "5": {
+              "n_windows": 44,
+              "cm_beta": 0.6563470121588761,
+              "cm_share": 0.09841453346681726,
+              "noise_ratio_loo_over_off": 0.8751905852022529,
+              "common_share_lag0": 0.19839536010396347
+            },
+            "6": {
+              "n_windows": 44,
+              "cm_beta": 0.47566180238458694,
+              "cm_share": 0.06801475257667385,
+              "noise_ratio_loo_over_off": 0.871551418703259,
+              "common_share_lag0": 0.19278167182508954
+            },
+            "7": {
+              "n_windows": 44,
+              "cm_beta": 0.015168834764754722,
+              "cm_share": 0.000411554240040506,
+              "noise_ratio_loo_over_off": 1.0002679980755895
+            },
+            "8": {
+              "n_windows": 44,
+              "cm_beta": 0.017553321311523665,
+              "cm_share": 0.0007020666470434604,
+              "noise_ratio_loo_over_off": 0.9998630457189168
+            }
+          }
+        },
+        "headline.lambda_null.0": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "Lambda's measured clean null against C/N0: real channel 0, PRN 4",
+          "value": {
+            "prn": 4,
+            "role": "real",
+            "n_windows": 43,
+            "mean": -0.37755695383824284,
+            "sd": 0.1968755904340009,
+            "se": 0.03002324607457256,
+            "sigma2_m": 0.021352642114777,
+            "cn0_eff_dbhz": 43.69518383294703,
+            "task4_curve": 0.02514375008918678,
+            "minus_curve": -0.4027007039274296,
+            "minus_curve_z": -13.15288435927275,
+            "cn0_dbhz_gnsssdr": 44.43705749511719,
+            "shared_structure_shift": -0.49329598079792203,
+            "minus_curve_minus_shift_z": 2.958994579727924,
+            "minus_curve_minus_shift_se_jackknife": 0.04085597019807898,
+            "minus_curve_minus_shift_z_jackknife": 2.1938987608913303
+          }
+        },
+        "headline.lambda_null.1": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "Lambda's measured clean null against C/N0: real channel 1, PRN 6",
+          "value": {
+            "prn": 6,
+            "role": "real",
+            "n_windows": 43,
+            "mean": -0.10625759649628544,
+            "sd": 0.16645288727960378,
+            "se": 0.025383827337873775,
+            "sigma2_m": 0.04787022086615505,
+            "cn0_eff_dbhz": 40.18904573078614,
+            "task4_curve": 0.059259933278094215,
+            "minus_curve": -0.16551752977437967,
+            "minus_curve_z": -6.345727394694299,
+            "cn0_dbhz_gnsssdr": 40.77113342285156,
+            "shared_structure_shift": -0.18672581852459594,
+            "minus_curve_minus_shift_z": 0.813098280890766,
+            "minus_curve_minus_shift_se_jackknife": 0.0293450030030716,
+            "minus_curve_minus_shift_z_jackknife": 0.7080731578514824
+          }
+        },
+        "headline.lambda_null.2": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "Lambda's measured clean null against C/N0: real channel 2, PRN 7",
+          "value": {
+            "prn": 7,
+            "role": "real",
+            "n_windows": 43,
+            "mean": -0.06869671437604408,
+            "sd": 0.19924414968546017,
+            "se": 0.030384447974168158,
+            "sigma2_m": 0.05157964277009211,
+            "cn0_eff_dbhz": 39.864916743571904,
+            "task4_curve": 0.06377630512299515,
+            "minus_curve": -0.13247301949903922,
+            "minus_curve_z": -4.277298184427848,
+            "cn0_dbhz_gnsssdr": 40.55667495727539,
+            "shared_structure_shift": -0.17144204388703763,
+            "minus_curve_minus_shift_z": 1.2582346042540304,
+            "minus_curve_minus_shift_se_jackknife": 0.030063256812170352,
+            "minus_curve_minus_shift_z_jackknife": 1.2711650657772833
+          }
+        },
+        "headline.lambda_null.4": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "Lambda's measured clean null against C/N0: real channel 4, PRN 11",
+          "value": {
+            "prn": 11,
+            "role": "real",
+            "n_windows": 43,
+            "mean": -0.3330271976638136,
+            "sd": 0.1896865683117773,
+            "se": 0.02892693047884399,
+            "sigma2_m": 0.02489302276416969,
+            "cn0_eff_dbhz": 43.02892368069297,
+            "task4_curve": 0.029698625778463925,
+            "minus_curve": -0.36272582344227755,
+            "minus_curve_z": -12.278045557434396,
+            "cn0_dbhz_gnsssdr": 43.71328544616699,
+            "shared_structure_shift": -0.33419210154091494,
+            "minus_curve_minus_shift_z": -0.9658488995996307,
+            "minus_curve_minus_shift_se_jackknife": 0.03262375402125786,
+            "minus_curve_minus_shift_z_jackknife": -0.8602031470499997
+          }
+        },
+        "headline.lambda_null.5": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "Lambda's measured clean null against C/N0: real channel 5, PRN 16",
+          "value": {
+            "prn": 16,
+            "role": "real",
+            "n_windows": 43,
+            "mean": -0.13824936394149875,
+            "sd": 0.20432239856114617,
+            "se": 0.03115887366750343,
+            "sigma2_m": 0.04148962581531145,
+            "cn0_eff_dbhz": 40.81030486284058,
+            "task4_curve": 0.051050980581102454,
+            "minus_curve": -0.1893003445226012,
+            "minus_curve_z": -5.965729223827862,
+            "cn0_dbhz_gnsssdr": 41.442949295043945,
+            "shared_structure_shift": -0.231303622589789,
+            "minus_curve_minus_shift_z": 1.3237175246243285,
+            "minus_curve_minus_shift_se_jackknife": 0.031040299453039027,
+            "minus_curve_minus_shift_z_jackknife": 1.3285923421344195
+          }
+        },
+        "headline.lambda_null.6": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "Lambda's measured clean null against C/N0: real channel 6, PRN 26",
+          "value": {
+            "prn": 26,
+            "role": "real",
+            "n_windows": 43,
+            "mean": -0.1716471242733451,
+            "sd": 0.1719289334034346,
+            "se": 0.026218916542833374,
+            "sigma2_m": 0.033504357185048815,
+            "cn0_eff_dbhz": 41.738687143626755,
+            "task4_curve": 0.04077753555971192,
+            "minus_curve": -0.21242465983305703,
+            "minus_curve_z": -7.897801215169093,
+            "cn0_dbhz_gnsssdr": 42.33673667907715,
+            "shared_structure_shift": -0.27399537014219655,
+            "minus_curve_minus_shift_z": 2.28915621698773,
+            "minus_curve_minus_shift_se_jackknife": 0.032560050812702565,
+            "minus_curve_minus_shift_z_jackknife": 1.8596782042655478
+          }
+        },
+        "headline.lambda_null.7": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "Lambda's measured clean null against C/N0: ghost channel 7, PRN 32",
+          "value": {
+            "prn": 32,
+            "role": "ghost",
+            "n_windows": 43,
+            "mean": 0.0498068213922947,
+            "sd": 0.19392617281016655,
+            "se": 0.02957346410362403,
+            "sigma2_m": 0.026994985441325167,
+            "cn0_eff_dbhz": 42.676869067482,
+            "task4_curve": 0.03240290524614933,
+            "minus_curve": 0.017403916146145365,
+            "minus_curve_z": 0.5767473351108647,
+            "cn0_dbhz_gnsssdr": 43.18494415283203
+          }
+        },
+        "headline.lambda_null.8": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "Lambda's measured clean null against C/N0: ghost channel 8, PRN 31",
+          "value": {
+            "prn": 31,
+            "role": "ghost",
+            "n_windows": 43,
+            "mean": 0.003525277696256632,
+            "sd": 0.1754226355422723,
+            "se": 0.02675170112417409,
+            "sigma2_m": 0.027604514529326427,
+            "cn0_eff_dbhz": 42.579898905736314,
+            "task4_curve": 0.03318709471609248,
+            "minus_curve": -0.029661817019835845,
+            "minus_curve_z": -1.0819044464376724,
+            "cn0_dbhz_gnsssdr": 43.06962013244629
+          }
+        },
+        "headline.lambda_null.ghosts_pooled": {
+          "label": "conditional, exploratory; front-end premise unresolved",
+          "decides": "nothing (R-P3-7, docs/12:855)",
+          "what": "Lambda's measured clean null against C/N0: the ghosts pooled",
+          "value": {
+            "n_windows": 86,
+            "mean": 0.026666049544275663,
+            "sd": 0.18528299446575383,
+            "se": 0.019979579120679568,
+            "sigma2_m": 0.0272997499853258,
+            "cn0_eff_dbhz": 42.628113346026105,
+            "task4_curve": 0.032794999981120905,
+            "minus_curve": -0.006128950436845242,
+            "minus_curve_z": -0.29379869212634835,
+            "se_window_means": 0.020870008631115586,
+            "minus_curve_z_window_means": -0.2822402131591597,
+            "corr_between_ghosts": 0.09605484369133953
+          }
+        }
+      }
+    },
+    "limitations": [
+      "1. No amplitude-only process: no mode A family modulates the signal's amplitude, so H4's amplitude-only flag (the R << 1 rows of docs/4 section 3.8) is untested at calibration.",
+      "2. The weak pair's mismatch: N50's Delta Var(d) is 3.26 times the weak positives' (P2, P4), because 45 dB-Hz is not an allowed level (R-5).",
+      "3. The forecast sits near the kill line: a mean window AUC of 0.772 against 0.75. The weak pairs decide it (0.569 and 0.537), and the additive cells' own small shift, left out of the forecast, would lower it."
+    ]
+  },
+  "readings": {
+    "lock_flag": {
+      "status": "Ruling (controller, 9 Nov 2026): changed from s41's first reading",
+      "reading": "A real satellite enters the coherence set when GNSS-SDR's lock flag is set at every record of the scored span: the receiver's own lock state, the stock lock rule for the template (sdr.lock.stock_rule: the carrier lock test at 0.7 with its fail counter, the C/N0 test at 25 dB-Hz with its counter) replayed record by record as e0b.lock_report applies it (sdr.lock.replay). Locked at a record: the rule judges it (past the pull-in of its tracking episode, which starts at the first record, after a re-acquisition gap and after a would-be drop) and does not drop the channel on it; a cell of the span with no record is not locked. The same on every unit, from the reduced columns (iw_ch, lock_test and cn0_dbhz kept) or a clean twin's full track.",
+      "beside": "The strict set, deciding nothing: the lock test passing at every record of the span (carrier lock statistic >= 0.7 and C/N0 >= 25 dB-Hz), with no record missing; both sets are recorded per unit.",
+      "sub_reading": {
+        "reading": "Locked at a record = judged (past the stock pull-in of its tracking episode) and not dropped.",
+        "alternative": "~drop alone: every record the rule does not drop the channel on counts as held, the records of a pull-in included.",
+        "ruling": "Ruling (controller, 9 Nov 2026): s41's reading kept. GNSS-SDR's stock lock state is not yet judged during the pull-in, and counting such a record as held would admit a channel the receiver has not confirmed: the conservative choice.",
+        "beside": "confusion.pull_in_alternative: the count of (unit, channel) pairs, over every unit read with its set, whose coherence-set membership differs under the alternative; each unit's set under it is recorded as undropped_set."
+      }
+    },
+    "block_length": {
+      "status": "Ruling (controller, 9 Nov 2026): accepted",
+      "reading": "R-P3-6's rule applied to Lambda's own per-window series: tau_int is tau_int_s of each (unit, ghost) channel's window series at T = 2 s, its median over the endpoint's channels, and L = block_windows(tau_int, 2 s)."
+    },
+    "clean_windows": {
+      "status": "Ruling (controller, 9 Nov 2026): accepted",
+      "reading": "The clean null on the jammed units' span (onset + 2 s to the last whole window), so the null and the positives share recording time; the null on s42's span (every whole window after the warm-up) is reported beside."
+    },
+    "missing_pair": {
+      "status": "Ruling (controller, 9 Nov 2026): accepted",
+      "reading": "A pair with no scored window on a side (a cell cut under R-P3-8, not run, or whose truth was not kept) means the mean is not shown, so Lambda is dropped (conservative, as the 5 Nov ruling that a missing baseline fails its comparison)."
+    },
+    "truth_kept": {
+      "status": "Ruling (controller, 9 Nov 2026): accepted",
+      "reading": "R-P3-2 applies to E5's cells and their negatives: a cell whose truth was not kept is reported and not scored, in the ROC and in the confusion table."
+    },
+    "additive_row": {
+      "status": "Ruling (controller, 9 Nov 2026): accepted",
+      "reading": "The confusion table's additive row is N60 and N50; every additive cell's false-phase rate is reported beside."
+    },
+    "coh_z": {
+      "status": "Ruling (controller, 9 Nov 2026): accepted",
+      "reading": "COH_Z = 2.326 as written (z(0.99) = 2.32635)."
+    },
+    "units_without_a_clean_twin": {
+      "status": "Ruling (controller, 9 Nov 2026): accepted",
+      "reading": "A unit with no clean twin (realization above 5, or a layout with fewer twins) is reported with its set and compared with none."
+    },
+    "real_satellite_row": {
+      "status": "Ruling (controller, 9 Nov 2026): accepted",
+      "reading": "The real satellites' descriptive row reads each real satellite of the ROC's units in the coherence set against the ghosts' null and coh_high."
+    },
+    "realizations_and_strata": {
+      "status": "Ruling (controller, 9 Nov 2026): accepted",
+      "reading": "Each unit is a realization and the cells are the strata, so pairing across cells that share a realization index is not used (conservative)."
+    },
+    "partly_cut_side": {
+      "status": "Ruling (controller, 9 Nov 2026): added in fix round 1",
+      "reading": "A side read on part of its R-P3-7 cells is scored on the cells that remain: if R-P3-8 cuts the slow envelope (the slow class's first cut), N60 is main noise-60 alone (E4's main noise-60 cell). The drop rule's reason says so, and the cell is listed in cells_missing (in not_scored if its truth was not kept).",
+      "alternative": "The side counted as missing, so the mean is not shown and Lambda dropped (READINGS['missing_pair'])."
+    },
+    "coherence_set_source": {
+      "status": "Ruling (controller, 9 Nov 2026): added in fix round 1",
+      "reading": "docs/12 section 1.3 says of the coherence set \"(task 8 records the set)\"; that is inaccurate: E4 records no coherence set. s41 computes it per unit from the iw_ch files (a clean twin's track files) with the stock lock replay (READINGS['lock_flag']; docs/12's correction of 9 Nov 2026)."
+    }
+  },
+  "timing": {
+    "n_units": 375,
+    "seconds_total": 104.68053039200458,
+    "seconds_per_unit_median": 0.06678167400241364,
+    "seconds_per_unit": {
+      "A-clean-data-r1": 0.7266936279993388,
+      "A-clean-data-r2": 0.7859285820013611,
+      "A-clean-data-r3": 0.8285470349946991,
+      "A-clean-data-r4": 0.870429062997573,
+      "A-clean-data-r5": 0.8146921689985902,
+      "A-e5-p1_screen-A-r1": 0.7670663149983739,
+      "A-e5-p1_screen-A-r10": 0.8503669950005133,
+      "A-e5-p1_screen-A-r2": 0.859266587998718,
+      "A-e5-p1_screen-A-r3": 0.8778101970019634,
+      "A-e5-p1_screen-A-r4": 0.9451123469989398,
+      "A-e5-p1_screen-A-r5": 1.1579545190033969,
+      "A-e5-p1_screen-A-r6": 1.3983606420006254,
+      "A-e5-p1_screen-A-r7": 1.4033834700021544,
+      "A-e5-p1_screen-A-r8": 0.9706484369962709,
+      "A-e5-p1_screen-A-r9": 0.8353555040011997,
+      "A-e5-p2_screen-A-r1": 0.9119444030002342,
+      "A-e5-p2_screen-A-r10": 0.8145700759996544,
+      "A-e5-p2_screen-A-r2": 0.840083790004428,
+      "A-e5-p2_screen-A-r3": 1.0252008109964663,
+      "A-e5-p2_screen-A-r4": 1.3802709790033987,
+      "A-e5-p2_screen-A-r5": 1.3809517170011532,
+      "A-e5-p2_screen-A-r6": 1.3779767009982606,
+      "A-e5-p2_screen-A-r7": 0.7385790449989145,
+      "A-e5-p2_screen-A-r8": 0.7793970510028885,
+      "A-e5-p2_screen-A-r9": 0.7463283589968341,
+      "A-e5-p3_clock-A-r1": 0.7344983400034835,
+      "A-e5-p3_clock-A-r10": 0.7655516000013449,
+      "A-e5-p3_clock-A-r2": 0.7522880799951963,
+      "A-e5-p3_clock-A-r3": 0.7320632170012686,
+      "A-e5-p3_clock-A-r4": 0.7257641129981494,
+      "A-e5-p3_clock-A-r5": 0.7398640629980946,
+      "A-e5-p3_clock-A-r6": 0.7080012419974082,
+      "A-e5-p3_clock-A-r7": 0.7337911810027435,
+      "A-e5-p3_clock-A-r8": 0.7466992769986973,
+      "A-e5-p3_clock-A-r9": 0.727028673994937,
+      "A-e5-p4_clock-A-r1": 0.7246345200037467,
+      "A-e5-p4_clock-A-r10": 0.7229916629949003,
+      "A-e5-p4_clock-A-r2": 0.7219756560007227,
+      "A-e5-p4_clock-A-r3": 0.7432204919969081,
+      "A-e5-p4_clock-A-r4": 0.7423545669953455,
+      "A-e5-p4_clock-A-r5": 0.7935902740064193,
+      "A-e5-p4_clock-A-r6": 0.8311646399961319,
+      "A-e5-p4_clock-A-r7": 0.6014694260011311,
+      "A-e5-p4_clock-A-r8": 0.7373688010047772,
+      "A-e5-p4_clock-A-r9": 0.635736561001977,
+      "A-main-noise-60-A-r1": 0.7586209990040516,
+      "A-main-noise-60-A-r10": 0.7425448459980544,
+      "A-main-noise-60-A-r11": 0.7387710849943687,
+      "A-main-noise-60-A-r12": 0.6142895490047522,
+      "A-main-noise-60-A-r13": 0.7332827999998699,
+      "A-main-noise-60-A-r14": 0.7162130249998881,
+      "A-main-noise-60-A-r15": 0.8539390150035615,
+      "A-main-noise-60-A-r16": 0.7499512380018132,
+      "A-main-noise-60-A-r17": 0.8219016779985395,
+      "A-main-noise-60-A-r18": 0.7435375620043487,
+      "A-main-noise-60-A-r19": 0.8122856629997841,
+      "A-main-noise-60-A-r2": 0.7740300349978497,
+      "A-main-noise-60-A-r20": 0.8734936519977055,
+      "A-main-noise-60-A-r21": 0.8822089409950422,
+      "A-main-noise-60-A-r3": 0.9539002059973427,
+      "A-main-noise-60-A-r4": 0.850663851997524,
+      "A-main-noise-60-A-r5": 0.7444154820041149,
+      "A-main-noise-60-A-r6": 1.004729114996735,
+      "A-main-noise-60-A-r7": 1.382208520997665,
+      "A-main-noise-60-A-r8": 1.3575218219993985,
+      "A-main-noise-60-A-r9": 1.3889179679972585,
+      "A-slow-slow_envelope-60-A-r1": 0.9336913759980234,
+      "A-slow-slow_envelope-60-A-r10": 0.8328872400015825,
+      "A-slow-slow_envelope-60-A-r11": 0.8376284759942791,
+      "A-slow-slow_envelope-60-A-r12": 0.7093042729975423,
+      "A-slow-slow_envelope-60-A-r14": 0.9125245370014454,
+      "A-slow-slow_envelope-60-A-r15": 0.8276428610042785,
+      "A-slow-slow_envelope-60-A-r16": 0.8978650659992127,
+      "A-slow-slow_envelope-60-A-r17": 0.9593869909949717,
+      "A-slow-slow_envelope-60-A-r18": 0.9265256509970641,
+      "A-slow-slow_envelope-60-A-r19": 0.9103051409983891,
+      "A-slow-slow_envelope-60-A-r2": 1.1602308779984014,
+      "A-slow-slow_envelope-60-A-r20": 1.0979811529978178,
+      "A-slow-slow_envelope-60-A-r21": 1.3239277739994577,
+      "A-slow-slow_envelope-60-A-r3": 1.0994654909954988,
+      "A-slow-slow_envelope-60-A-r4": 0.9323408720010775,
+      "A-slow-slow_envelope-60-A-r5": 0.796865850003087,
+      "A-slow-slow_envelope-60-A-r6": 0.6920160760055296,
+      "A-slow-slow_envelope-60-A-r7": 0.6932187800048268,
+      "A-slow-slow_envelope-60-A-r8": 0.8310022610021406,
+      "A-slow-slow_envelope-60-A-r9": 0.6964372440052102,
+      "A-e5-noise-50-A-r1": 0.7353688119983417,
+      "A-e5-noise-50-A-r10": 0.8150003679984366,
+      "A-e5-noise-50-A-r2": 0.8306735759979347,
+      "A-e5-noise-50-A-r3": 0.83429282400175,
+      "A-e5-noise-50-A-r4": 0.8445116260045324,
+      "A-e5-noise-50-A-r5": 0.7275771450003958,
+      "A-e5-noise-50-A-r6": 0.7245012170023983,
+      "A-e5-noise-50-A-r7": 0.8280187499985914,
+      "A-e5-noise-50-A-r8": 0.7079108690013527,
+      "A-e5-noise-50-A-r9": 0.843187761005538,
+      "A-clean-slow-r1": 0.8532459600028233,
+      "A-clean-slow-r2": 0.8424174679967109,
+      "A-clean-slow-r3": 0.7822143680023146,
+      "A-clean-slow-r4": 0.6880699440007447,
+      "A-clean-slow-r5": 0.7634376109999721,
+      "A-chirp-chirp-70-A-r1": 0.061244456002896186,
+      "A-chirp-chirp-70-A-r10": 0.050536880997242406,
+      "A-chirp-chirp-70-A-r11": 0.05163216700020712,
+      "A-chirp-chirp-70-A-r12": 0.05628432799858274,
+      "A-chirp-chirp-70-A-r13": 0.07850245499867015,
+      "A-chirp-chirp-70-A-r14": 0.05561743099679006,
+      "A-chirp-chirp-70-A-r15": 0.06938011099555297,
+      "A-chirp-chirp-70-A-r16": 0.07687510299729183,
+      "A-chirp-chirp-70-A-r17": 0.05394393699680222,
+      "A-chirp-chirp-70-A-r18": 0.05199176099995384,
+      "A-chirp-chirp-70-A-r19": 0.04815586400218308,
+      "A-chirp-chirp-70-A-r2": 0.04977670100197429,
+      "A-chirp-chirp-70-A-r20": 0.04830840999784414,
+      "A-chirp-chirp-70-A-r21": 0.04961186300351983,
+      "A-chirp-chirp-70-A-r3": 0.05584304300282383,
+      "A-chirp-chirp-70-A-r4": 0.05086272900371114,
+      "A-chirp-chirp-70-A-r5": 0.060121383001387585,
+      "A-chirp-chirp-70-A-r6": 0.0477543879969744,
+      "A-chirp-chirp-70-A-r7": 0.0489357319966075,
+      "A-chirp-chirp-70-A-r8": 0.05300919400178827,
+      "A-chirp-chirp-70-A-r9": 0.0491456730014761,
+      "A-main-cw-50-A-r1": 0.055489964004664216,
+      "A-main-cw-50-A-r10": 0.04812067799502984,
+      "A-main-cw-50-A-r11": 0.05034583499946166,
+      "A-main-cw-50-A-r12": 0.04951975199946901,
+      "A-main-cw-50-A-r13": 0.05124541599798249,
+      "A-main-cw-50-A-r14": 0.08712356600153726,
+      "A-main-cw-50-A-r15": 0.06469783799548168,
+      "A-main-cw-50-A-r16": 0.055038709004293196,
+      "A-main-cw-50-A-r17": 0.051424777004285716,
+      "A-main-cw-50-A-r18": 0.054835669994645286,
+      "A-main-cw-50-A-r19": 0.053211669997836,
+      "A-main-cw-50-A-r2": 0.05397439499938628,
+      "A-main-cw-50-A-r20": 0.06644586499896832,
+      "A-main-cw-50-A-r21": 0.057352543000888545,
+      "A-main-cw-50-A-r3": 0.058362252995721065,
+      "A-main-cw-50-A-r4": 0.052097801002673805,
+      "A-main-cw-50-A-r5": 0.05094433799968101,
+      "A-main-cw-50-A-r6": 0.05194582699914463,
+      "A-main-cw-50-A-r7": 0.05012958199949935,
+      "A-main-cw-50-A-r8": 0.05777823099924717,
+      "A-main-cw-50-A-r9": 0.0520782550011063,
+      "A-main-cw-55-A-r1": 0.05017788099939935,
+      "A-main-cw-55-A-r10": 0.051785916002700105,
+      "A-main-cw-55-A-r11": 0.053783083996677306,
+      "A-main-cw-55-A-r12": 0.0537403069974971,
+      "A-main-cw-55-A-r13": 0.05055016100232024,
+      "A-main-cw-55-A-r14": 0.05017671099631116,
+      "A-main-cw-55-A-r15": 0.04871251599979587,
+      "A-main-cw-55-A-r16": 0.05370880800182931,
+      "A-main-cw-55-A-r17": 0.05375790199468611,
+      "A-main-cw-55-A-r18": 0.053962645994033664,
+      "A-main-cw-55-A-r19": 0.05055644099775236,
+      "A-main-cw-55-A-r2": 0.05302624999603722,
+      "A-main-cw-55-A-r20": 0.0566689950064756,
+      "A-main-cw-55-A-r21": 0.04753385400545085,
+      "A-main-cw-55-A-r3": 0.04470641200168757,
+      "A-main-cw-55-A-r4": 0.04394792600214714,
+      "A-main-cw-55-A-r5": 0.04404754899587715,
+      "A-main-cw-55-A-r6": 0.045043239995720796,
+      "A-main-cw-55-A-r7": 0.0477126350015169,
+      "A-main-cw-55-A-r8": 0.048383050998381805,
+      "A-main-cw-55-A-r9": 0.047344550999696366,
+      "A-main-cw-60-A-r1": 0.04410300600284245,
+      "A-main-cw-60-A-r10": 0.04788999000447802,
+      "A-main-cw-60-A-r11": 0.04900778500450542,
+      "A-main-cw-60-A-r12": 0.05360424499667715,
+      "A-main-cw-60-A-r13": 0.055563520996656734,
+      "A-main-cw-60-A-r14": 0.05475395800021943,
+      "A-main-cw-60-A-r15": 0.052037271998415235,
+      "A-main-cw-60-A-r16": 0.0537077999979374,
+      "A-main-cw-60-A-r17": 0.05331314200157067,
+      "A-main-cw-60-A-r18": 0.049181610003870446,
+      "A-main-cw-60-A-r19": 0.048443255000165664,
+      "A-main-cw-60-A-r2": 0.04999911600316409,
+      "A-main-cw-60-A-r20": 0.05714785800228128,
+      "A-main-cw-60-A-r21": 0.05862853700091364,
+      "A-main-cw-60-A-r3": 0.04900048000126844,
+      "A-main-cw-60-A-r4": 0.049428810001700185,
+      "A-main-cw-60-A-r5": 0.04818858100043144,
+      "A-main-cw-60-A-r6": 0.05374938699969789,
+      "A-main-cw-60-A-r7": 0.05508466599712847,
+      "A-main-cw-60-A-r8": 0.0638066789979348,
+      "A-main-cw-60-A-r9": 0.050613962004717905,
+      "A-main-noise-65-A-r1": 0.055046767003659625,
+      "A-main-noise-65-A-r10": 0.05404997499863384,
+      "A-main-noise-65-A-r11": 0.054304944998875726,
+      "A-main-noise-65-A-r12": 0.054407433002779726,
+      "A-main-noise-65-A-r13": 0.0488425650037243,
+      "A-main-noise-65-A-r14": 0.05511210200347705,
+      "A-main-noise-65-A-r15": 0.05365744000300765,
+      "A-main-noise-65-A-r16": 0.04972700000507757,
+      "A-main-noise-65-A-r17": 0.051613809999253135,
+      "A-main-noise-65-A-r18": 0.05533083799673477,
+      "A-main-noise-65-A-r19": 0.05186721000063699,
+      "A-main-noise-65-A-r2": 0.055727630999172106,
+      "A-main-noise-65-A-r20": 0.05616035099956207,
+      "A-main-noise-65-A-r21": 0.05687540899816668,
+      "A-main-noise-65-A-r3": 0.054727308997826185,
+      "A-main-noise-65-A-r4": 0.0636375570029486,
+      "A-main-noise-65-A-r5": 0.07032316499680746,
+      "A-main-noise-65-A-r6": 0.07547842899657553,
+      "A-main-noise-65-A-r7": 0.08059629399940604,
+      "A-main-noise-65-A-r8": 0.07626258699747268,
+      "A-main-noise-65-A-r9": 0.0768989979987964,
+      "A-main-noise-70-A-r1": 0.07574069299880648,
+      "A-main-noise-70-A-r10": 0.0770374650019221,
+      "A-main-noise-70-A-r11": 0.07578695900156163,
+      "A-main-noise-70-A-r12": 0.08041616099944804,
+      "A-main-noise-70-A-r13": 0.09349738599848934,
+      "A-main-noise-70-A-r14": 0.0910645729964017,
+      "A-main-noise-70-A-r15": 0.08912843999860343,
+      "A-main-noise-70-A-r16": 0.09750924999389099,
+      "A-main-noise-70-A-r17": 0.08815535399480723,
+      "A-main-noise-70-A-r18": 0.09925400600332068,
+      "A-main-noise-70-A-r19": 0.09902895100094611,
+      "A-main-noise-70-A-r2": 0.08763407600054052,
+      "A-main-noise-70-A-r20": 0.09133746400038945,
+      "A-main-noise-70-A-r21": 0.08965316599642392,
+      "A-main-noise-70-A-r3": 0.09403490700060502,
+      "A-main-noise-70-A-r4": 0.09492958899500081,
+      "A-main-noise-70-A-r5": 0.09344298200448975,
+      "A-main-noise-70-A-r6": 0.08956627800216665,
+      "A-main-noise-70-A-r7": 0.07722842799557839,
+      "A-main-noise-70-A-r8": 0.0989167490042746,
+      "A-main-noise-70-A-r9": 0.09376654000516282,
+      "A-main-swept_cw-60-A-r1": 0.08719943899632199,
+      "A-main-swept_cw-60-A-r10": 0.09553819699794985,
+      "A-main-swept_cw-60-A-r11": 0.0925171280032373,
+      "A-main-swept_cw-60-A-r12": 0.09252762800315395,
+      "A-main-swept_cw-60-A-r13": 0.09714759499911452,
+      "A-main-swept_cw-60-A-r14": 0.0883482429999276,
+      "A-main-swept_cw-60-A-r15": 0.08551228400028776,
+      "A-main-swept_cw-60-A-r16": 0.08959470199624775,
+      "A-main-swept_cw-60-A-r17": 0.09679366499767639,
+      "A-main-swept_cw-60-A-r18": 0.10516486599954078,
+      "A-main-swept_cw-60-A-r19": 0.09967175099882297,
+      "A-main-swept_cw-60-A-r2": 0.09148857699619839,
+      "A-main-swept_cw-60-A-r20": 0.08975513100449461,
+      "A-main-swept_cw-60-A-r21": 0.09038091199909104,
+      "A-main-swept_cw-60-A-r3": 0.1010136019976926,
+      "A-main-swept_cw-60-A-r4": 0.09999234700080706,
+      "A-main-swept_cw-60-A-r5": 0.09065514199755853,
+      "A-main-swept_cw-60-A-r6": 0.0760952230048133,
+      "A-main-swept_cw-60-A-r7": 0.07541751700046007,
+      "A-main-swept_cw-60-A-r8": 0.07791443000314757,
+      "A-main-swept_cw-60-A-r9": 0.07582669000112219,
+      "A-main-swept_cw-65-A-r1": 0.08110840500012273,
+      "A-main-swept_cw-65-A-r10": 0.07830272899445845,
+      "A-main-swept_cw-65-A-r11": 0.07420835400262149,
+      "A-main-swept_cw-65-A-r12": 0.07315649000520352,
+      "A-main-swept_cw-65-A-r13": 0.07488518200261751,
+      "A-main-swept_cw-65-A-r14": 0.08108320899918908,
+      "A-main-swept_cw-65-A-r15": 0.042254926993336994,
+      "A-main-swept_cw-65-A-r16": 0.04401216599944746,
+      "A-main-swept_cw-65-A-r17": 0.045862052000302356,
+      "A-main-swept_cw-65-A-r18": 0.04772821499500424,
+      "A-main-swept_cw-65-A-r19": 0.049644542996247765,
+      "A-main-swept_cw-65-A-r2": 0.047910808003507555,
+      "A-main-swept_cw-65-A-r20": 0.044397388002835214,
+      "A-main-swept_cw-65-A-r21": 0.04773050699441228,
+      "A-main-swept_cw-65-A-r3": 0.044488833998912014,
+      "A-main-swept_cw-65-A-r4": 0.04886748500575777,
+      "A-main-swept_cw-65-A-r5": 0.0484388350014342,
+      "A-main-swept_cw-65-A-r6": 0.045681879004405346,
+      "A-main-swept_cw-65-A-r7": 0.04751576099806698,
+      "A-main-swept_cw-65-A-r8": 0.04652555599750485,
+      "A-main-swept_cw-65-A-r9": 0.04662463600107003,
+      "A-main-swept_cw-70-A-r1": 0.045638955001777504,
+      "A-main-swept_cw-70-A-r10": 0.045141930000681896,
+      "A-main-swept_cw-70-A-r11": 0.0484857240007841,
+      "A-main-swept_cw-70-A-r12": 0.04485768100130372,
+      "A-main-swept_cw-70-A-r13": 0.04507511999690905,
+      "A-main-swept_cw-70-A-r14": 0.049770907004131004,
+      "A-main-swept_cw-70-A-r15": 0.04666238199570216,
+      "A-main-swept_cw-70-A-r16": 0.04546921400469728,
+      "A-main-swept_cw-70-A-r17": 0.04746840100415284,
+      "A-main-swept_cw-70-A-r18": 0.04549718199996278,
+      "A-main-swept_cw-70-A-r19": 0.04564897900127107,
+      "A-main-swept_cw-70-A-r2": 0.05655111300438875,
+      "A-main-swept_cw-70-A-r20": 0.0736614310008008,
+      "A-main-swept_cw-70-A-r21": 0.06812895899929572,
+      "A-main-swept_cw-70-A-r3": 0.06951588299853029,
+      "A-main-swept_cw-70-A-r4": 0.06724117400153773,
+      "A-main-swept_cw-70-A-r5": 0.06953445499675581,
+      "A-main-swept_cw-70-A-r6": 0.06792067100468557,
+      "A-main-swept_cw-70-A-r7": 0.07247291199746542,
+      "A-main-swept_cw-70-A-r8": 0.07029344400507398,
+      "A-main-swept_cw-70-A-r9": 0.0708401829979266,
+      "A-mode_b-cw-60-B10-r1": 0.07345472399902064,
+      "A-mode_b-cw-60-B10-r2": 0.07359909299702849,
+      "A-mode_b-cw-60-B10-r3": 0.07515580600011162,
+      "A-mode_b-cw-60-B10-r4": 0.07112496699846815,
+      "A-mode_b-cw-60-B10-r5": 0.0766470059970743,
+      "A-mode_b-noise-70-B10-r1": 0.07037051399674965,
+      "A-mode_b-noise-70-B10-r2": 0.06878182000218658,
+      "A-mode_b-noise-70-B10-r3": 0.07931426299910527,
+      "A-mode_b-noise-70-B10-r4": 0.07324399700155482,
+      "A-mode_b-noise-70-B10-r5": 0.07182751999789616,
+      "A-mode_b-swept_cw-70-B10-r1": 0.07305235399689991,
+      "A-mode_b-swept_cw-70-B10-r2": 0.07386242999928072,
+      "A-mode_b-swept_cw-70-B10-r3": 0.07239035800012061,
+      "A-mode_b-swept_cw-70-B10-r4": 0.07649136099644238,
+      "A-mode_b-swept_cw-70-B10-r5": 0.0722389380025561,
+      "A-oracle-noise-70-A-r22": 0.07592685299459845,
+      "A-oracle-noise-70-A-r23": 0.08926709400111577,
+      "A-oracle-noise-70-A-r24": 0.06678167400241364,
+      "A-oracle-noise-70-A-r25": 0.07984564800426597,
+      "A-oracle-noise-70-A-r26": 0.0737112530041486,
+      "A-oracle-noise-70-A-r27": 0.07534440100425854,
+      "A-oracle-noise-70-A-r28": 0.06369056700350484,
+      "A-oracle-noise-70-A-r29": 0.051909328998590354,
+      "A-oracle-noise-70-A-r30": 0.04588691299431957,
+      "A-oracle-noise-70-A-r31": 0.05639106300077401,
+      "A-oracle-noise-70-A-r32": 0.05179035600303905,
+      "A-oracle-noise-70-A-r33": 0.05127292399993166,
+      "A-oracle-noise-70-A-r34": 0.04391531200235477,
+      "A-oracle-noise-70-A-r35": 0.05043266500433674,
+      "A-oracle-noise-70-A-r36": 0.046717110999452416,
+      "A-oracle-noise-70-A-r37": 0.04792574000020977,
+      "A-oracle-noise-70-A-r38": 0.04580779100069776,
+      "A-oracle-noise-70-A-r39": 0.0468791270031943,
+      "A-oracle-noise-70-A-r40": 0.04885970999748679,
+      "A-oracle-noise-70-A-r41": 0.045493403005821165,
+      "A-oracle-noise-70-A-r42": 0.04832166300184326,
+      "A-oracle-noise-70-A-r43": 0.046659269995871,
+      "A-oracle-noise-70-A-r44": 0.046976908000942785,
+      "A-oracle-noise-70-A-r45": 0.044085697998525575,
+      "A-oracle-noise-70-A-r46": 0.04580918300052872,
+      "A-oracle-noise-70-A-r47": 0.05846834700059844,
+      "A-oracle-noise-70-A-r48": 0.04788093800016213,
+      "A-oracle-noise-70-A-r49": 0.053414646004966926,
+      "A-oracle-noise-70-A-r50": 0.048725578002631664,
+      "A-oracle-noise-70-A-r51": 0.044063464003556874,
+      "A-slow-slow_cw_0p1-50-A-r1": 0.04660048399819061,
+      "A-slow-slow_cw_0p1-50-A-r10": 0.046033461003389675,
+      "A-slow-slow_cw_0p1-50-A-r11": 0.047954141999071,
+      "A-slow-slow_cw_0p1-50-A-r12": 0.043309457003488205,
+      "A-slow-slow_cw_0p1-50-A-r14": 0.043403427000157535,
+      "A-slow-slow_cw_0p1-50-A-r15": 0.04460465200099861,
+      "A-slow-slow_cw_0p1-50-A-r16": 0.04766633899998851,
+      "A-slow-slow_cw_0p1-50-A-r17": 0.04781280599854654,
+      "A-slow-slow_cw_0p1-50-A-r18": 0.050436568999430165,
+      "A-slow-slow_cw_0p1-50-A-r19": 0.047403090000443626,
+      "A-slow-slow_cw_0p1-50-A-r2": 0.04512127600173699,
+      "A-slow-slow_cw_0p1-50-A-r20": 0.04603322999901138,
+      "A-slow-slow_cw_0p1-50-A-r21": 0.05118791800487088,
+      "A-slow-slow_cw_0p1-50-A-r3": 0.05023043799883453,
+      "A-slow-slow_cw_0p1-50-A-r4": 0.04813520400057314,
+      "A-slow-slow_cw_0p1-50-A-r5": 0.04879589500342263,
+      "A-slow-slow_cw_0p1-50-A-r6": 0.0511878980032634,
+      "A-slow-slow_cw_0p1-50-A-r7": 0.05299020300299162,
+      "A-slow-slow_cw_0p1-50-A-r8": 0.0503646729994216,
+      "A-slow-slow_cw_0p1-50-A-r9": 0.043428671997389756,
+      "A-slow-slow_cw_2-50-A-r1": 0.053314749005949125,
+      "A-slow-slow_cw_2-50-A-r10": 0.04706763699505245,
+      "A-slow-slow_cw_2-50-A-r11": 0.044807136997405905,
+      "A-slow-slow_cw_2-50-A-r12": 0.047737250999489333,
+      "A-slow-slow_cw_2-50-A-r14": 0.042963637999491766,
+      "A-slow-slow_cw_2-50-A-r15": 0.04762191599729704,
+      "A-slow-slow_cw_2-50-A-r16": 0.04370859200571431,
+      "A-slow-slow_cw_2-50-A-r17": 0.04779496900300728,
+      "A-slow-slow_cw_2-50-A-r18": 0.04532934500457486,
+      "A-slow-slow_cw_2-50-A-r19": 0.048799587006215006,
+      "A-slow-slow_cw_2-50-A-r2": 0.043208447998040356,
+      "A-slow-slow_cw_2-50-A-r20": 0.047002854000311345,
+      "A-slow-slow_cw_2-50-A-r21": 0.046610631005023606,
+      "A-slow-slow_cw_2-50-A-r3": 0.045114843000192195,
+      "A-slow-slow_cw_2-50-A-r4": 0.046874635001586284,
+      "A-slow-slow_cw_2-50-A-r5": 0.04503189899696736,
+      "A-slow-slow_cw_2-50-A-r6": 0.04649709400109714,
+      "A-slow-slow_cw_2-50-A-r7": 0.04502678199787624,
+      "A-slow-slow_cw_2-50-A-r8": 0.04492665300494991,
+      "A-slow-slow_cw_2-50-A-r9": 0.0444332269980805
+    }
+  }
+}

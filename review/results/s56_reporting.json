@@ -1,0 +1,3243 @@
+{
+  "meta": {
+    "study": "s56_reporting",
+    "generated": "2026-11-14T14:34:16+0100",
+    "python": "3.14.8",
+    "platform": "Linux-6.18.63_1-x86_64-with-glibc2.41",
+    "numpy": "2.5.3",
+    "packages": [
+      "numpy==2.5.3",
+      "scipy==1.18.1"
+    ],
+    "provenance": {
+      "git_describe": "f3443480756f-dirty",
+      "code": {
+        "head": "f3443480756f081818f77c7799b17e3eb5012ac8",
+        "paths": [
+          "review/s56_reporting.py"
+        ],
+        "dirty": []
+      },
+      "inputs": {
+        "review/results/s45_setb_score.json": "6f10cbacc9ab518d653e2812062ce6fa28a048547047539444b34ce2d868647c",
+        "review/results/s48_e3_design_inputs.json": "4e6be8acf21c91eab31b50a8945172cff29299b7f2846366d6b776a7241e12b6",
+        "review/results/s50_e3.json": "4183fd11d9f263cc53f7277986a0d42ce2eff14665d18290c84e709dc128814b",
+        "results-private/E1a/b7a0a7f6d31a/result.json": "f9a723ca779135d16f4164e9d944486f9d7fbc5823dc461cfc42064faca55f07"
+      },
+      "inputs_uncommitted": [],
+      "uncommitted": false
+    }
+  },
+  "label": "computed after scoring from the committed records; decides nothing",
+  "decides": "nothing",
+  "labels": {
+    "set_b": "conditional, exploratory; front-end premise unresolved",
+    "e1a": "exploratory (docs/15 section 2.1)",
+    "e3": [
+      "conditional, exploratory; front-end premise unresolved",
+      "design committed locally; no third-party timestamp"
+    ]
+  },
+  "ref": "docs/5 section 8, 'Negative results': reported with the n_eff achieved and the smallest effect the data could have detected (sensitivity, not post hoc power)",
+  "definitions": {
+    "power": 0.8,
+    "n_eff": "c (1 - c) / SE_t^2, where the statistic is a coverage c",
+    "mde": "(t_{K-1}(1 - alpha_1) + t_{K-1}(0.80)) SE_t, at the observed SE_t",
+    "alpha_1": "(1 - level) / 2: 0.025 for an end of a 95 % interval, 0.05 for an end of a 90 % TOST interval",
+    "se_t": "set B's bootstrap SE, sqrt(K / (K - 1)) s* (review/_setb_stats.py), as s45 recorded it",
+    "half_width": "(hi - lo) / 2 of the deciding interval (Hall's or t-calibrated, as s45 recorded it)",
+    "forms": {
+      "below": "holds when the interval's upper end lies below the bound; power 0.8 when the true value is at most power_08_at = bound - MDE",
+      "above": "holds when the interval's lower end lies above the bound (at the bound, where the rule says 'at least'); power 0.8 when the true value is at least power_08_at = bound + MDE",
+      "inside": "holds when the interval lies inside the band (TOST); each one-sided test has power 0.8 when the true value lies in power_08_at = [lower + MDE, upper - MDE] (null when the band is narrower than 2 MDE). Where both edges bind, the joint power is lower: docs/5 section 4.2's planning form at deviation 0 uses t(0.90)",
+      "outside": "holds when the interval lies wholly outside the band; power 0.8 when the true value lies below power_08_at[0] = lower - MDE or above power_08_at[1] = upper + MDE",
+      "point_below": "holds when the point lies below the line (no interval); the point falls below it with probability 0.8 when the true value is at most power_08_at = line - t_{K-1}(0.80) SE_t, so MDE = t_{K-1}(0.80) SE_t"
+    }
+  },
+  "comparisons": {
+    "H1b/noise/B1": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.noise.models.B1",
+      "theta": 0.9421663160430178,
+      "se_t": 0.0011054821053391724,
+      "k": 21,
+      "n_eff": 44586.665797970905,
+      "predicted": "calibrated: c(0.95) within +-0.03 of 0.95 (TOST at the 90 % interval)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            0.940216687625551,
+            0.94403264668165
+          ],
+          "half_width": 0.0019079795280494971,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.00285732045365313,
+          "power_08_at": [
+            0.9228573204536532,
+            0.9771426795463468
+          ],
+          "holds": true
+        }
+      }
+    },
+    "H1b/noise/B2": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.noise.models.B2",
+      "theta": 1.0,
+      "se_t": 0.0,
+      "k": 21,
+      "n_eff": null,
+      "predicted": "calibrated: c(0.95) within +-0.03 of 0.95 (TOST at the 90 % interval)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "half_width": 0.0,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": null,
+          "power_08_at": null,
+          "holds": false
+        }
+      },
+      "degenerate": "SE_t = 0: every replicate equal (docs/15 section 4.5 item 23); n_eff and MDE are not defined"
+    },
+    "H1b/noise/B3c": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.noise.models.B3c",
+      "theta": 0.9478625623627507,
+      "se_t": 0.0010640256684695164,
+      "k": 21,
+      "n_eff": 43650.662926676494,
+      "predicted": "calibrated: c(0.95) within +-0.03 of 0.95 (TOST at the 90 % interval)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            0.9460012789286276,
+            0.9496726171354876
+          ],
+          "half_width": 0.001835669103429971,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0027501687191916254,
+          "power_08_at": [
+            0.9227501687191917,
+            0.9772498312808083
+          ],
+          "holds": true
+        }
+      }
+    },
+    "H1b/structured/swept_cw/B1": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.structured.swept_cw.models.B1",
+      "theta": 0.945734020594781,
+      "se_t": 0.0015406413146383943,
+      "k": 21,
+      "n_eff": 21621.886228979834,
+      "predicted": "overconfident: c(0.95) < 0.90, a coverage deficit of at least 0.05 below nominal 0.95 (the 95 % upper end below 0.90)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": false,
+          "interval": [
+            0.9422177598324226,
+            0.9487128813364107
+          ],
+          "half_width": 0.003247560751994061,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.004538618212654891,
+          "power_08_at": 0.8954613817873451,
+          "holds": false,
+          "beside_at_bound": {
+            "decides": "nothing",
+            "coverage": 0.9,
+            "se": 0.002040208092223062,
+            "mde": 0.006010305914159417,
+            "reads": "SE at a true c(0.95) of 0.90 with the same n_eff, sqrt(c0 (1 - c0) / n_eff) (docs/5 section 4.2's SE form): an assumption, since n_eff can change with the coverage"
+          }
+        },
+        "falsification": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            0.9428654886570981,
+            0.9482199189739143
+          ],
+          "half_width": 0.0026772151584081305,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.003982068926125876,
+          "power_08_at": [
+            0.9239820689261259,
+            0.9760179310738741
+          ],
+          "holds": true
+        }
+      }
+    },
+    "H1b/structured/swept_cw/B2": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.structured.swept_cw.models.B2",
+      "theta": 1.0,
+      "se_t": 0.0,
+      "k": 21,
+      "n_eff": null,
+      "predicted": "overconfident: c(0.95) < 0.90, a coverage deficit of at least 0.05 below nominal 0.95 (the 95 % upper end below 0.90)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": false,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "half_width": 0.0,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": null,
+          "power_08_at": null,
+          "holds": false
+        },
+        "falsification": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "half_width": 0.0,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": null,
+          "power_08_at": null,
+          "holds": false
+        }
+      },
+      "degenerate": "SE_t = 0: every replicate equal (docs/15 section 4.5 item 23); n_eff and MDE are not defined"
+    },
+    "H1b/structured/swept_cw/B3c": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.structured.swept_cw.models.B3c",
+      "theta": 0.9501274201173879,
+      "se_t": 0.0014884289231236292,
+      "k": 21,
+      "n_eff": 21388.852479045152,
+      "predicted": "overconfident: c(0.95) < 0.90, a coverage deficit of at least 0.05 below nominal 0.95 (the 95 % upper end below 0.90)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": false,
+          "interval": [
+            0.9467174904157664,
+            0.9529976809361609
+          ],
+          "half_width": 0.003140095260197262,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.004384804272444674,
+          "power_08_at": 0.8956151957275553,
+          "holds": false,
+          "beside_at_bound": {
+            "decides": "nothing",
+            "coverage": 0.9,
+            "se": 0.0020512921222093704,
+            "mde": 0.006042958667196408,
+            "reads": "SE at a true c(0.95) of 0.90 with the same n_eff, sqrt(c0 (1 - c0) / n_eff) (docs/5 section 4.2's SE form): an assumption, since n_eff can change with the coverage"
+          }
+        },
+        "falsification": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            0.9473473789174031,
+            0.9525233946483129
+          ],
+          "half_width": 0.0025880078654549332,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0038471164619577553,
+          "power_08_at": [
+            0.9238471164619578,
+            0.9761528835380422
+          ],
+          "holds": true
+        }
+      }
+    },
+    "H1b/structured/pulsed_noise/B1": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.structured.pulsed_noise.models.B1",
+      "theta": 0.9489174915631222,
+      "se_t": 0.0026838372369383324,
+      "k": 21,
+      "n_eff": 6729.5855595708335,
+      "predicted": "overconfident: c(0.95) < 0.90, a coverage deficit of at least 0.05 below nominal 0.95 (the 95 % upper end below 0.90)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": false,
+          "interval": [
+            0.9427839003090532,
+            0.954101843927465
+          ],
+          "half_width": 0.005658971809205882,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.007906390960460965,
+          "power_08_at": 0.892093609039539,
+          "holds": false,
+          "beside_at_bound": {
+            "decides": "nothing",
+            "coverage": 0.9,
+            "se": 0.0036570179765392664,
+            "mde": 0.010773311240340939,
+            "reads": "SE at a true c(0.95) of 0.90 with the same n_eff, sqrt(c0 (1 - c0) / n_eff) (docs/5 section 4.2's SE form): an assumption, since n_eff can change with the coverage"
+          }
+        },
+        "falsification": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            0.9439148745162778,
+            0.9532443543030686
+          ],
+          "half_width": 0.004664739893395442,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.006936867629374248,
+          "power_08_at": [
+            0.9269368676293743,
+            0.9730631323706257
+          ],
+          "holds": true
+        }
+      }
+    },
+    "H1b/structured/pulsed_noise/B2": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.structured.pulsed_noise.models.B2",
+      "theta": 1.0,
+      "se_t": 0.0,
+      "k": 21,
+      "n_eff": null,
+      "predicted": "overconfident: c(0.95) < 0.90, a coverage deficit of at least 0.05 below nominal 0.95 (the 95 % upper end below 0.90)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": false,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "half_width": 0.0,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": null,
+          "power_08_at": null,
+          "holds": false
+        },
+        "falsification": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "half_width": 0.0,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": null,
+          "power_08_at": null,
+          "holds": false
+        }
+      },
+      "degenerate": "SE_t = 0: every replicate equal (docs/15 section 4.5 item 23); n_eff and MDE are not defined"
+    },
+    "H1b/structured/pulsed_noise/B3c": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.structured.pulsed_noise.models.B3c",
+      "theta": 0.9529226062200994,
+      "se_t": 0.002513677208455643,
+      "k": 21,
+      "n_eff": 7099.880306171874,
+      "predicted": "overconfident: c(0.95) < 0.90, a coverage deficit of at least 0.05 below nominal 0.95 (the 95 % upper end below 0.90)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": false,
+          "interval": [
+            0.947209098395841,
+            0.9577971742225506
+          ],
+          "half_width": 0.00529403791335481,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.007405111787301394,
+          "power_08_at": 0.8925948882126986,
+          "holds": false,
+          "beside_at_bound": {
+            "decides": "nothing",
+            "coverage": 0.9,
+            "se": 0.003560374985617311,
+            "mde": 0.010488607958301033,
+            "reads": "SE at a true c(0.95) of 0.90 with the same n_eff, sqrt(c0 (1 - c0) / n_eff) (docs/5 section 4.2's SE form): an assumption, since n_eff can change with the coverage"
+          }
+        },
+        "falsification": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            0.9482584164167185,
+            0.9569891653635016
+          ],
+          "half_width": 0.004365374473391581,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.006497057950475271,
+          "power_08_at": [
+            0.9264970579504753,
+            0.9735029420495247
+          ],
+          "holds": true
+        }
+      }
+    },
+    "H1b/structured/pulsed_cw/B1": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.structured.pulsed_cw.models.B1",
+      "theta": 0.9484457741497639,
+      "se_t": 0.004704225819103515,
+      "k": 21,
+      "n_eff": 2209.532801390513,
+      "predicted": "overconfident: c(0.95) < 0.90, a coverage deficit of at least 0.05 below nominal 0.95 (the 95 % upper end below 0.90)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": false,
+          "interval": [
+            0.9370613996190192,
+            0.957205691309938
+          ],
+          "half_width": 0.010072145845459402,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.013858310027234233,
+          "power_08_at": 0.8861416899727658,
+          "holds": false,
+          "beside_at_bound": {
+            "decides": "nothing",
+            "coverage": 0.9,
+            "se": 0.006382209088986334,
+            "mde": 0.01880152773589854,
+            "reads": "SE at a true c(0.95) of 0.90 with the same n_eff, sqrt(c0 (1 - c0) / n_eff) (docs/5 section 4.2's SE form): an assumption, since n_eff can change with the coverage"
+          }
+        },
+        "falsification": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            0.939254750002086,
+            0.9557851677745887
+          ],
+          "half_width": 0.008265208886251318,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.012158931009926793,
+          "power_08_at": [
+            0.9321589310099269,
+            0.9678410689900732
+          ],
+          "holds": true
+        }
+      }
+    },
+    "H1b/structured/pulsed_cw/B2": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.structured.pulsed_cw.models.B2",
+      "theta": 1.0,
+      "se_t": 0.0,
+      "k": 21,
+      "n_eff": null,
+      "predicted": "overconfident: c(0.95) < 0.90, a coverage deficit of at least 0.05 below nominal 0.95 (the 95 % upper end below 0.90)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": false,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "half_width": 0.0,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": null,
+          "power_08_at": null,
+          "holds": false
+        },
+        "falsification": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "half_width": 0.0,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": null,
+          "power_08_at": null,
+          "holds": false
+        }
+      },
+      "degenerate": "SE_t = 0: every replicate equal (docs/15 section 4.5 item 23); n_eff and MDE are not defined"
+    },
+    "H1b/structured/pulsed_cw/B3c": {
+      "hypothesis": "H1b",
+      "statistic": "c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H1b.components.structured.pulsed_cw.models.B3c",
+      "theta": 0.9511126192433424,
+      "se_t": 0.004530501656277484,
+      "k": 21,
+      "n_eff": 2265.3542554623104,
+      "predicted": "overconfident: c(0.95) < 0.90, a coverage deficit of at least 0.05 below nominal 0.95 (the 95 % upper end below 0.90)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": false,
+          "interval": [
+            0.9403286785659845,
+            0.9596327256867165
+          ],
+          "half_width": 0.009652023560366041,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.013346531171319603,
+          "power_08_at": 0.8866534688286805,
+          "holds": false,
+          "beside_at_bound": {
+            "decides": "nothing",
+            "coverage": 0.9,
+            "se": 0.006303085401140647,
+            "mde": 0.018568435057351788,
+            "reads": "SE at a true c(0.95) of 0.90 with the same n_eff, sqrt(c0 (1 - c0) / n_eff) (docs/5 section 4.2's SE form): an assumption, since n_eff can change with the coverage"
+          }
+        },
+        "falsification": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.92,
+            0.98
+          ],
+          "closed": false,
+          "interval": [
+            0.9423793986092222,
+            0.9582439084340306
+          ],
+          "half_width": 0.007932254912404235,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.01170990917471193,
+          "power_08_at": [
+            0.931709909174712,
+            0.968290090825288
+          ],
+          "holds": true
+        }
+      }
+    },
+    "H3.1/noise": {
+      "hypothesis": "H3.1",
+      "statistic": "IW's c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.1.families.noise",
+      "theta": 0.9368862433862434,
+      "se_t": 0.0011134544912837427,
+      "k": 21,
+      "n_eff": 47694.241895040504,
+      "predicted": "calibrated: c(0.95) within +-0.02 of 0.95 (TOST at the 90 % interval)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.93,
+            0.97
+          ],
+          "closed": false,
+          "interval": [
+            0.9349689830321949,
+            0.9388097886762146
+          ],
+          "half_width": 0.0019204028220098368,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0028779265415434883,
+          "power_08_at": [
+            0.9328779265415436,
+            0.9671220734584565
+          ],
+          "holds": true
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.93,
+            0.97
+          ],
+          "closed": false,
+          "interval": [
+            0.9345679928387778,
+            0.9392132688666267
+          ],
+          "half_width": 0.0023226380139244607,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0032801566367762283,
+          "power_08_at": [
+            0.9267198433632238,
+            0.9732801566367763
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.1/slow_envelope": {
+      "hypothesis": "H3.1",
+      "statistic": "IW's c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.1.families.slow_envelope",
+      "theta": 0.9392371307481071,
+      "se_t": 0.0019738912580590704,
+      "k": 21,
+      "n_eff": 14647.620488728664,
+      "predicted": "calibrated: c(0.95) within +-0.02 of 0.95 (TOST at the 90 % interval)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.93,
+            0.97
+          ],
+          "closed": false,
+          "interval": [
+            0.9355126500601789,
+            0.9423908624926093
+          ],
+          "half_width": 0.003439106216215182,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.005101882552145764,
+          "power_08_at": [
+            0.9351018825521458,
+            0.9648981174478543
+          ],
+          "holds": true
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.93,
+            0.97
+          ],
+          "closed": false,
+          "interval": [
+            0.9346592599185923,
+            0.9430116895303283
+          ],
+          "half_width": 0.004176214805867995,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.005814941303018276,
+          "power_08_at": [
+            0.9241850586969818,
+            0.9758149413030183
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.1/pulsed_noise": {
+      "hypothesis": "H3.1",
+      "statistic": "IW's c(0.95)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.1.families.pulsed_noise",
+      "theta": 0.9379920634920635,
+      "se_t": 0.003263745028855461,
+      "k": 21,
+      "n_eff": 5460.268466056062,
+      "predicted": "calibrated: c(0.95) within +-0.02 of 0.95 (TOST at the 90 % interval)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.93,
+            0.97
+          ],
+          "closed": false,
+          "interval": [
+            0.9317802194508151,
+            0.9431745286385661
+          ],
+          "half_width": 0.005697154593875486,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.008435745256678092,
+          "power_08_at": [
+            0.9384357452566782,
+            0.9615642547433219
+          ],
+          "holds": true
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.93,
+            0.97
+          ],
+          "closed": false,
+          "interval": [
+            0.9303429198581915,
+            0.9441901417120468
+          ],
+          "half_width": 0.00692361092692767,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.009614757496557214,
+          "power_08_at": [
+            0.9203852425034429,
+            0.9796147574965572
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.1/cw/bias": {
+      "hypothesis": "H3.1",
+      "statistic": "bias",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.1.families.cw.bias",
+      "theta": -0.04720848673182198,
+      "se_t": 0.021165947348494606,
+      "k": 21,
+      "predicted": "calibrated in variance: the Jensen-corrected bias of log(sigma-hat^2 / sigma^2_oracle) inside (-0.157, +0.203)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            -0.15708837784166918,
+            0.203685435005267
+          ],
+          "closed": false,
+          "interval": [
+            -0.07338115706490625,
+            0.10535597839392208
+          ],
+          "half_width": 0.08936856772941416,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.054707257573602855,
+          "power_08_at": [
+            -0.10238112026806633,
+            0.14897817743166414
+          ],
+          "holds": true
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            -0.15708837784166918,
+            0.203685435005267
+          ],
+          "closed": false,
+          "interval": [
+            -0.07789082819836568,
+            0.12076541508723573
+          ],
+          "half_width": 0.0993281216428007,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.06235335454866694,
+          "power_08_at": [
+            -0.21944173239033612,
+            0.26603878955393395
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.1/cw/eiv_slope": {
+      "hypothesis": "H3.1",
+      "statistic": "eiv_slope",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.1.families.cw.eiv_slope",
+      "theta": 1.1275233988655737,
+      "se_t": 0.0263277057194357,
+      "k": 21,
+      "predicted": "calibrated in variance: the EIV slope inside [0.8, 1.25]",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.8,
+            1.25
+          ],
+          "closed": true,
+          "interval": [
+            1.0184100868101365,
+            1.15131408467307
+          ],
+          "half_width": 0.0664519989314668,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.06804876504701435,
+          "power_08_at": [
+            0.8680487650470143,
+            1.1819512349529857
+          ],
+          "holds": true
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.8,
+            1.25
+          ],
+          "closed": true,
+          "interval": [
+            1.0134962869276363,
+            1.1552610245758406
+          ],
+          "half_width": 0.07088236882410215,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.07755952247956896,
+          "power_08_at": [
+            0.7224404775204311,
+            1.3275595224795689
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.1/swept_cw/bias": {
+      "hypothesis": "H3.1",
+      "statistic": "bias",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.1.families.swept_cw.bias",
+      "theta": -0.06334867922621824,
+      "se_t": 0.01027615865213799,
+      "k": 21,
+      "predicted": "calibrated in variance: the Jensen-corrected bias of log(sigma-hat^2 / sigma^2_oracle) inside (-0.157, +0.203)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            -0.15708837784166918,
+            0.203685435005267
+          ],
+          "closed": false,
+          "interval": [
+            -0.08035272978491584,
+            -0.044808350071246845
+          ],
+          "half_width": 0.017772189856834496,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.026560609312377633,
+          "power_08_at": [
+            -0.13052776852929154,
+            0.17712482569288937
+          ],
+          "holds": true
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            -0.15708837784166918,
+            0.203685435005267
+          ],
+          "closed": false,
+          "interval": [
+            -0.08379144811879911,
+            -0.040756401541633014
+          ],
+          "half_width": 0.02151752328858305,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.03027282234455166,
+          "power_08_at": [
+            -0.18736120018622085,
+            0.23395825734981868
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.1/swept_cw/eiv_slope": {
+      "hypothesis": "H3.1",
+      "statistic": "eiv_slope",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.1.families.swept_cw.eiv_slope",
+      "theta": 0.6107669797741156,
+      "se_t": 0.032736889603604914,
+      "k": 21,
+      "predicted": "calibrated in variance: the EIV slope inside [0.8, 1.25]",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.8,
+            1.25
+          ],
+          "closed": true,
+          "interval": [
+            0.5559955829015539,
+            0.669082397740462
+          ],
+          "half_width": 0.05654340741945402,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.08461447164236632,
+          "power_08_at": [
+            0.8846144716423664,
+            1.1653855283576338
+          ],
+          "holds": false
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.8,
+            1.25
+          ],
+          "closed": true,
+          "interval": [
+            0.5448191151302778,
+            0.6816684758934655
+          ],
+          "half_width": 0.06842468038159383,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.09644051601684282,
+          "power_08_at": [
+            0.7035594839831573,
+            1.346440516016843
+          ],
+          "holds": true
+        }
+      }
+    },
+    "H3.1/slow_cw_2/bias": {
+      "hypothesis": "H3.1",
+      "statistic": "bias",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.1.families.slow_cw_2.bias",
+      "theta": -0.020164151109954287,
+      "se_t": 0.062073648607236555,
+      "k": 21,
+      "predicted": "calibrated in variance: the Jensen-corrected bias of log(sigma-hat^2 / sigma^2_oracle) inside (-0.157, +0.203)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            -0.15708837784166918,
+            0.203685435005267
+          ],
+          "closed": false,
+          "interval": [
+            -0.07766449106784375,
+            0.24754997302660137
+          ],
+          "half_width": 0.16260723204722255,
+          "t_1_minus_alpha_1": 1.7247182429207866,
+          "t_power": 0.8599644397323866,
+          "mde": 0.1604406846042226,
+          "power_08_at": [
+            0.0033523067625534086,
+            0.04324475040104442
+          ],
+          "holds": false
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            -0.15708837784166918,
+            0.203685435005267
+          ],
+          "closed": false,
+          "interval": [
+            -0.08718929579461127,
+            0.2598547222196407
+          ],
+          "half_width": 0.17352200900712597,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.18286449247978828,
+          "power_08_at": [
+            -0.3399528703214575,
+            0.3865499274850553
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.2/noise/B1": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B1)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.noise.comparisons.B1",
+      "theta": 0.0024764377539428476,
+      "se_t": 0.00045055298243248357,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B1) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.001619587580207746,
+            0.0035300735611204625
+          ],
+          "half_width": 0.0009552429904563582,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0013272965955180862,
+          "power_08_at": 0.018672703404481916,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.001619587580207746,
+            0.0035300735611204625
+          ],
+          "half_width": 0.0009552429904563582,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0013272965955180862,
+          "power_08_at": 0.021327296595518085,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/noise/B2": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B2)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.noise.comparisons.B2",
+      "theta": -1.9077744680272752,
+      "se_t": 0.004610501959356275,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B2) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            -1.9170613939486607,
+            -1.897787995705558
+          ],
+          "half_width": 0.009636699121551406,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.013582206295127727,
+          "power_08_at": 0.006417793704872273,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            -1.9170613939486607,
+            -1.897787995705558
+          ],
+          "half_width": 0.009636699121551406,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.013582206295127727,
+          "power_08_at": 0.03358220629512773,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/noise/B3": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.noise.comparisons.B3",
+      "theta": -0.0011718705743777268,
+      "se_t": 0.0005202909442025113,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B3) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            -0.0023821421426685036,
+            -0.00017892851552958828
+          ],
+          "half_width": 0.0011016068135694577,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0015327396018788287,
+          "power_08_at": 0.01846726039812117,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            -0.0023821421426685036,
+            -0.00017892851552958828
+          ],
+          "half_width": 0.0011016068135694577,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0015327396018788287,
+          "power_08_at": 0.02153273960187883,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/noise/B3c": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3c)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.noise.comparisons.B3c",
+      "theta": 0.003802889289656831,
+      "se_t": 0.0005138482785936019,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B3c) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.0028070712542192424,
+            0.004971902687159397
+          ],
+          "half_width": 0.0010824157164700775,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.001513759973594938,
+          "power_08_at": 0.018486240026405063,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.0028070712542192424,
+            0.004971902687159397
+          ],
+          "half_width": 0.0010824157164700775,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.001513759973594938,
+          "power_08_at": 0.021513759973594938,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/noise/B5": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B5)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.noise.comparisons.B5",
+      "theta": 0.004706013913855388,
+      "se_t": 0.0005459689820578609,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B5) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.0036099206171745033,
+            0.005893205644738697
+          ],
+          "half_width": 0.0011416425137820967,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0016083852496803,
+          "power_08_at": 0.0183916147503197,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.0036099206171745033,
+            0.005893205644738697
+          ],
+          "half_width": 0.0011416425137820967,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0016083852496803,
+          "power_08_at": 0.0216083852496803,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/cw/B1": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B1)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.cw.comparisons.B1",
+      "theta": -1.1659696573007567,
+      "se_t": 0.03145259832514265,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B1) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.2325476413648706,
+            -1.1012879086163339
+          ],
+          "half_width": 0.06562986637426838,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.09265708652459219,
+          "power_08_at": -0.09265708652459219,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.2325476413648706,
+            -1.1012879086163339
+          ],
+          "half_width": 0.06562986637426838,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.09265708652459219,
+          "power_08_at": 0.09265708652459219,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/cw/B2": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B2)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.cw.comparisons.B2",
+      "theta": -1.5033042461314428,
+      "se_t": 0.006519377139982673,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B2) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.5162794105926816,
+            -1.4889793135617349
+          ],
+          "half_width": 0.013650048515473356,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.019205614922533854,
+          "power_08_at": -0.019205614922533854,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.5162794105926816,
+            -1.4889793135617349
+          ],
+          "half_width": 0.013650048515473356,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.019205614922533854,
+          "power_08_at": 0.019205614922533854,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/cw/B3": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.cw.comparisons.B3",
+      "theta": -1.3419106665937055,
+      "se_t": 0.035459596883988406,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B3) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.417036037808971,
+            -1.2690483939807562
+          ],
+          "half_width": 0.07399382191410742,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.10446141532225772,
+          "power_08_at": -0.10446141532225772,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.417036037808971,
+            -1.2690483939807562
+          ],
+          "half_width": 0.07399382191410742,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.10446141532225772,
+          "power_08_at": 0.10446141532225772,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/cw/B3c": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3c)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.cw.comparisons.B3c",
+      "theta": -1.1396591589523426,
+      "se_t": 0.030944681060535703,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B3c) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.2051508363622019,
+            -1.076011709108844
+          ],
+          "half_width": 0.06456956362667898,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.09116079889049873,
+          "power_08_at": -0.09116079889049873,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.2051508363622019,
+            -1.076011709108844
+          ],
+          "half_width": 0.06456956362667898,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.09116079889049873,
+          "power_08_at": 0.09116079889049873,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/cw/B5": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B5)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.cw.comparisons.B5",
+      "theta": -0.9282361784363694,
+      "se_t": 0.02714958460050898,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B5) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.9873043524336177,
+            -0.8737556382929185
+          ],
+          "half_width": 0.05677435707034961,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.07998071839505766,
+          "power_08_at": -0.07998071839505766,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.9873043524336177,
+            -0.8737556382929185
+          ],
+          "half_width": 0.05677435707034961,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.07998071839505766,
+          "power_08_at": 0.07998071839505766,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/swept_cw/B1": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B1)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.swept_cw.comparisons.B1",
+      "theta": -0.0057634634210918315,
+      "se_t": 0.0009846365195172496,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B1) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.007778254946958461,
+            -0.003668008475855266
+          ],
+          "half_width": 0.0020551232355515976,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.002900668181402763,
+          "power_08_at": -0.002900668181402763,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.007778254946958461,
+            -0.003668008475855266
+          ],
+          "half_width": 0.0020551232355515976,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.002900668181402763,
+          "power_08_at": 0.002900668181402763,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/swept_cw/B2": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B2)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.swept_cw.comparisons.B2",
+      "theta": -1.9342836738864437,
+      "se_t": 0.00612077304753769,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B2) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.9460344160956173,
+            -1.9201707997731674
+          ],
+          "half_width": 0.012931808161224967,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.018031356010728552,
+          "power_08_at": -0.018031356010728552,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.9460344160956173,
+            -1.9201707997731674
+          ],
+          "half_width": 0.012931808161224967,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.018031356010728552,
+          "power_08_at": 0.018031356010728552,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/swept_cw/B3": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.swept_cw.comparisons.B3",
+      "theta": -0.009026790622586153,
+      "se_t": 0.0009535020109300919,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B3) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.011341372357624273,
+            -0.007254370914034439
+          ],
+          "half_width": 0.002043500721794917,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0028089481643078684,
+          "power_08_at": -0.0028089481643078684,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.011341372357624273,
+            -0.007254370914034439
+          ],
+          "half_width": 0.002043500721794917,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0028089481643078684,
+          "power_08_at": 0.0028089481643078684,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/swept_cw/B3c": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3c)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.swept_cw.comparisons.B3c",
+      "theta": -0.005697233667130771,
+      "se_t": 0.0010716923022597968,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B3c) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.00779439786663803,
+            -0.0032910826413923094
+          ],
+          "half_width": 0.0022516576126228602,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0031571282395084937,
+          "power_08_at": -0.0031571282395084937,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.00779439786663803,
+            -0.0032910826413923094
+          ],
+          "half_width": 0.0022516576126228602,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0031571282395084937,
+          "power_08_at": 0.0031571282395084937,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/swept_cw/B5": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B5)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.swept_cw.comparisons.B5",
+      "theta": -0.005188677841603095,
+      "se_t": 0.001073181995964455,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B5) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.0073263491773854685,
+            -0.0028329857808851947
+          ],
+          "half_width": 0.002246681698250137,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.003161516769736132,
+          "power_08_at": -0.003161516769736132,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.0073263491773854685,
+            -0.0028329857808851947
+          ],
+          "half_width": 0.002246681698250137,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.003161516769736132,
+          "power_08_at": 0.003161516769736132,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/slow/B1": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B1)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.slow.comparisons.B1",
+      "theta": -0.3996681482557206,
+      "se_t": 0.006601554290928433,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B1) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.4125897090409405,
+            -0.3848512337837419
+          ],
+          "half_width": 0.01386923762859929,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.019447702883179034,
+          "power_08_at": -0.019447702883179034,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.4125897090409405,
+            -0.3848512337837419
+          ],
+          "half_width": 0.01386923762859929,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.019447702883179034,
+          "power_08_at": 0.019447702883179034,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/slow/B2": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B2)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.slow.comparisons.B2",
+      "theta": -1.610276561476569,
+      "se_t": 0.005433154581315572,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B2) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.6215029509193302,
+            -1.5988330547415686
+          ],
+          "half_width": 0.011334948088880803,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.016005681595469848,
+          "power_08_at": -0.016005681595469848,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.6215029509193302,
+            -1.5988330547415686
+          ],
+          "half_width": 0.011334948088880803,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.016005681595469848,
+          "power_08_at": 0.016005681595469848,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/slow/B3": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.slow.comparisons.B3",
+      "theta": -0.4890404044487675,
+      "se_t": 0.007878881527546603,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B3) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.5044038826460243,
+            -0.4712668091241318
+          ],
+          "half_width": 0.016568536760946245,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.02321061681035491,
+          "power_08_at": -0.02321061681035491,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.5044038826460243,
+            -0.4712668091241318
+          ],
+          "half_width": 0.016568536760946245,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.02321061681035491,
+          "power_08_at": 0.02321061681035491,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/slow/B3c": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3c)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.slow.comparisons.B3c",
+      "theta": -0.3959668012890931,
+      "se_t": 0.006573777066915248,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B3c) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.4088015717806908,
+            -0.38116250247688327
+          ],
+          "half_width": 0.013819534651903775,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.019365873184335195,
+          "power_08_at": -0.019365873184335195,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.4088015717806908,
+            -0.38116250247688327
+          ],
+          "half_width": 0.013819534651903775,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.019365873184335195,
+          "power_08_at": 0.019365873184335195,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/slow/B5": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B5)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.slow.comparisons.B5",
+      "theta": -0.37358519985498184,
+      "se_t": 0.006259874586536299,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B5) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.38595227994385084,
+            -0.3597033208124845
+          ],
+          "half_width": 0.013124479565683161,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.01844113911358893,
+          "power_08_at": -0.01844113911358893,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.38595227994385084,
+            -0.3597033208124845
+          ],
+          "half_width": 0.013124479565683161,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.01844113911358893,
+          "power_08_at": 0.01844113911358893,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/pulsed_noise/B1": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B1)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_noise.comparisons.B1",
+      "theta": 0.0034321000675406966,
+      "se_t": 0.0010928853122858877,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B1) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.0014979959363177922,
+            0.006366233545901167
+          ],
+          "half_width": 0.002434118804791687,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0032195613187537882,
+          "power_08_at": 0.016780438681246214,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.0014979959363177922,
+            0.006366233545901167
+          ],
+          "half_width": 0.002434118804791687,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0032195613187537882,
+          "power_08_at": 0.023219561318753787,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/pulsed_noise/B2": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B2)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_noise.comparisons.B2",
+      "theta": -1.935950683663781,
+      "se_t": 0.012844251413790912,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B2) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            -1.961442593842537,
+            -1.9076307807225041
+          ],
+          "half_width": 0.026905906560016457,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.037838238427503355,
+          "power_08_at": -0.017838238427503355,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            -1.961442593842537,
+            -1.9076307807225041
+          ],
+          "half_width": 0.026905906560016457,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.037838238427503355,
+          "power_08_at": 0.05783823842750335,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/pulsed_noise/B3": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_noise.comparisons.B3",
+      "theta": -0.0007172969640902427,
+      "se_t": 0.0008842958915304206,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B3) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            -0.0028958221300014104,
+            0.000912948187001357
+          ],
+          "half_width": 0.0019043851585013837,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.002605071927217446,
+          "power_08_at": 0.017394928072782555,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            -0.0028958221300014104,
+            0.000912948187001357
+          ],
+          "half_width": 0.0019043851585013837,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.002605071927217446,
+          "power_08_at": 0.022605071927217446,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/pulsed_noise/B3c": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3c)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_noise.comparisons.B3c",
+      "theta": 0.003462675289492142,
+      "se_t": 0.0012323947196982855,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B3c) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.001242920323894042,
+            0.006641455319680993
+          ],
+          "half_width": 0.0026992674978934756,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0036305459725485714,
+          "power_08_at": 0.01636945402745143,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.001242920323894042,
+            0.006641455319680993
+          ],
+          "half_width": 0.0026992674978934756,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0036305459725485714,
+          "power_08_at": 0.023630545972548572,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/pulsed_noise/B5": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B5)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_noise.comparisons.B5",
+      "theta": 0.004305933638843462,
+      "se_t": 0.0016538986194102865,
+      "k": 21,
+      "predicted": "non-inferior: LS(IW) - LS(B5) below 0.02 nats (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.001195871322545458,
+            0.008243273575307878
+          ],
+          "half_width": 0.00352370112638121,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.004872266065188669,
+          "power_08_at": 0.015127733934811332,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.02,
+          "closed": false,
+          "interval": [
+            0.001195871322545458,
+            0.008243273575307878
+          ],
+          "half_width": 0.00352370112638121,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.004872266065188669,
+          "power_08_at": 0.02487226606518867,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/pulsed_cw/B1": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B1)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_cw.comparisons.B1",
+      "theta": 0.0030214871394228676,
+      "se_t": 0.001008753853459319,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B1) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            0.0011057489196457412,
+            0.005385588787442346
+          ],
+          "half_width": 0.002139919933898302,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.002971716108022755,
+          "power_08_at": -0.002971716108022755,
+          "holds": false
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            0.0011057489196457412,
+            0.005385588787442346
+          ],
+          "half_width": 0.002139919933898302,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.002971716108022755,
+          "power_08_at": 0.002971716108022755,
+          "holds": true
+        }
+      }
+    },
+    "H3.2/pulsed_cw/B2": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B2)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_cw.comparisons.B2",
+      "theta": -1.9543079857138315,
+      "se_t": 0.009457394501308676,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B2) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.9720677853690287,
+            -1.9317428585640228
+          ],
+          "half_width": 0.02016246340250294,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.02786080219974914,
+          "power_08_at": -0.02786080219974914,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -1.9720677853690287,
+            -1.9317428585640228
+          ],
+          "half_width": 0.02016246340250294,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.02786080219974914,
+          "power_08_at": 0.02786080219974914,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/pulsed_cw/B3": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_cw.comparisons.B3",
+      "theta": -0.00019002816596346093,
+      "se_t": 0.0007894511969769426,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B3) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.0025515247002938168,
+            0.0011555378646869673
+          ],
+          "half_width": 0.001853531282490392,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.002325666296598524,
+          "power_08_at": -0.002325666296598524,
+          "holds": false
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            -0.0025515247002938168,
+            0.0011555378646869673
+          ],
+          "half_width": 0.001853531282490392,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.002325666296598524,
+          "power_08_at": 0.002325666296598524,
+          "holds": false
+        }
+      }
+    },
+    "H3.2/pulsed_cw/B3c": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B3c)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_cw.comparisons.B3c",
+      "theta": 0.0029411174806663995,
+      "se_t": 0.0010591927447225586,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B3c) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            0.0009306833565942848,
+            0.005425516728038861
+          ],
+          "half_width": 0.0022474166857222883,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0031203054443844046,
+          "power_08_at": -0.0031203054443844046,
+          "holds": false
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            0.0009306833565942848,
+            0.005425516728038861
+          ],
+          "half_width": 0.0022474166857222883,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0031203054443844046,
+          "power_08_at": 0.0031203054443844046,
+          "holds": true
+        }
+      }
+    },
+    "H3.2/pulsed_cw/B5": {
+      "hypothesis": "H3.2",
+      "statistic": "LS(IW) - LS(B5)",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.2.classes.pulsed_cw.comparisons.B5",
+      "theta": 0.0032172815514155103,
+      "se_t": 0.0011369864166836062,
+      "k": 21,
+      "predicted": "superior: LS(IW) - LS(B5) below 0 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            0.0010609458058488575,
+            0.005887527145036915
+          ],
+          "half_width": 0.002413290669594029,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0033494799920464487,
+          "power_08_at": -0.0033494799920464487,
+          "holds": false
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.0,
+          "closed": false,
+          "interval": [
+            0.0010609458058488575,
+            0.005887527145036915
+          ],
+          "half_width": 0.002413290669594029,
+          "t_1_minus_alpha_1": 2.085963447265864,
+          "t_power": 0.8599644397323866,
+          "mde": 0.0033494799920464487,
+          "power_08_at": 0.0033494799920464487,
+          "holds": true
+        }
+      }
+    },
+    "H3.3/noise": {
+      "hypothesis": "H3.3",
+      "statistic": "phi / phi_pred",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.3.classes.noise",
+      "theta": 0.8773685516681523,
+      "se_t": 0.013628675924957154,
+      "k": 5,
+      "predicted": "phi / phi_pred inside [0.9, 1.1] (P5's prediction, 1)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "closed": true,
+          "interval": [
+            0.843967461808316,
+            0.9034483956581035
+          ],
+          "half_width": 0.029740466924893738,
+          "t_1_minus_alpha_1": 2.1318467863266495,
+          "t_power": 0.9409645772351816,
+          "mde": 0.04187835025250989,
+          "power_08_at": [
+            0.9418783502525099,
+            1.0581216497474901
+          ],
+          "holds": false
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "closed": true,
+          "interval": [
+            0.83188090100122,
+            0.9105669969907279
+          ],
+          "half_width": 0.03934304799475391,
+          "t_1_minus_alpha_1": 2.7764451051977934,
+          "t_power": 0.9409645772351816,
+          "mde": 0.0506633718421769,
+          "power_08_at": [
+            0.8493366281578231,
+            1.150663371842177
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.3/cw": {
+      "hypothesis": "H3.3",
+      "statistic": "phi / phi_pred",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.3.classes.cw",
+      "theta": 0.8075496046751373,
+      "se_t": 0.05223416900185701,
+      "k": 5,
+      "predicted": "phi / phi_pred inside [0.9, 1.1] (P5's prediction, 1)",
+      "parts": {
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "closed": true,
+          "interval": [
+            0.7350669285559173,
+            1.0767270551507258
+          ],
+          "half_width": 0.17083006329740424,
+          "t_1_minus_alpha_1": 2.7764451051977934,
+          "t_power": 0.9409645772351816,
+          "mde": 0.19417580560134362,
+          "power_08_at": [
+            0.7058241943986564,
+            1.2941758056013437
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.3/swept_cw": {
+      "hypothesis": "H3.3",
+      "statistic": "phi / phi_pred",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.3.classes.swept_cw",
+      "theta": 0.9252527283257824,
+      "se_t": 0.028406579450593123,
+      "k": 5,
+      "predicted": "phi / phi_pred inside [0.9, 1.1] (P5's prediction, 1)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "closed": true,
+          "interval": [
+            0.8688414629815339,
+            0.9910628334825655
+          ],
+          "half_width": 0.06111068525051583,
+          "t_1_minus_alpha_1": 2.1318467863266495,
+          "t_power": 0.9409645772351816,
+          "mde": 0.08728806013570455,
+          "power_08_at": [
+            0.9872880601357046,
+            1.0127119398642956
+          ],
+          "holds": false
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "closed": true,
+          "interval": [
+            0.8529394543123097,
+            1.0130365299268849
+          ],
+          "half_width": 0.0800485378072876,
+          "t_1_minus_alpha_1": 2.7764451051977934,
+          "t_power": 0.9409645772351816,
+          "mde": 0.10559889349443645,
+          "power_08_at": [
+            0.7944011065055636,
+            1.2055988934944366
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.3/slow_cw_2": {
+      "hypothesis": "H3.3",
+      "statistic": "phi / phi_pred",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.3.classes.slow_cw_2",
+      "theta": 0.966213486259873,
+      "se_t": 0.09339197074102915,
+      "k": 5,
+      "predicted": "phi / phi_pred inside [0.9, 1.1] (P5's prediction, 1)",
+      "parts": {
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "closed": true,
+          "interval": [
+            0.8559044448415803,
+            1.3361240458001598
+          ],
+          "half_width": 0.2401098004792897,
+          "t_1_minus_alpha_1": 2.7764451051977934,
+          "t_power": 0.9409645772351816,
+          "mde": 0.34717621629419887,
+          "power_08_at": [
+            0.5528237837058012,
+            1.447176216294199
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.3/pulsed_noise": {
+      "hypothesis": "H3.3",
+      "statistic": "phi / phi_pred",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.3.classes.pulsed_noise",
+      "theta": 0.9100000384450921,
+      "se_t": 0.11222616308227998,
+      "k": 5,
+      "predicted": "phi / phi_pred inside [0.9, 1.1] (P5's prediction, 1)",
+      "parts": {
+        "support": {
+          "form": "inside",
+          "level": 0.9,
+          "alpha_1": 0.05,
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "closed": true,
+          "interval": [
+            0.7186903893520311,
+            1.2846807855873867
+          ],
+          "half_width": 0.2829951981176778,
+          "t_1_minus_alpha_1": 2.1318467863266495,
+          "t_power": 0.9409645772351816,
+          "mde": 0.34484982920817314,
+          "power_08_at": null,
+          "holds": false
+        },
+        "falsification": {
+          "form": "outside",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "closed": true,
+          "interval": [
+            0.6706892004883778,
+            2.052745966013201
+          ],
+          "half_width": 0.6910283827624115,
+          "t_1_minus_alpha_1": 2.7764451051977934,
+          "t_power": 0.9409645772351816,
+          "mde": 0.4171906252643697,
+          "power_08_at": [
+            0.48280937473563035,
+            1.5171906252643699
+          ],
+          "holds": false
+        }
+      }
+    },
+    "H3.4": {
+      "hypothesis": "H3.4",
+      "statistic": "mean sigma-hat_IW / mean sigma_B3 on the clean twins",
+      "source": "review/results/s45_setb_score.json: hypotheses.H3.H3.4",
+      "theta": 0.9930825211857004,
+      "se_t": 0.0067311086518576,
+      "k": 5,
+      "predicted": "sharp: the ratio below 1.5 (95 % upper end)",
+      "parts": {
+        "support": {
+          "form": "below",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 1.5,
+          "closed": false,
+          "interval": [
+            0.9762518624847715,
+            1.0144919683451876
+          ],
+          "half_width": 0.019120052930208076,
+          "t_1_minus_alpha_1": 2.7764451051977934,
+          "t_power": 0.9409645772351816,
+          "mde": 0.025022288475923814,
+          "power_08_at": 1.474977711524076,
+          "holds": true
+        },
+        "falsification": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 1.5,
+          "closed": false,
+          "interval": [
+            0.9762518624847715,
+            1.0144919683451876
+          ],
+          "half_width": 0.019120052930208076,
+          "t_1_minus_alpha_1": 2.7764451051977934,
+          "t_power": 0.9409645772351816,
+          "mde": 0.025022288475923814,
+          "power_08_at": 1.525022288475924,
+          "holds": false
+        }
+      }
+    },
+    "H4": {
+      "hypothesis": "H4",
+      "statistic": "the mean window AUC of the four pairs",
+      "source": "review/results/s45_setb_score.json: hypotheses.H4.interval",
+      "theta": 0.764817794909123,
+      "se_t": 0.0034197342073645663,
+      "k": 10,
+      "predicted": "AUC at least 0.9 (95 % lower end); falsified below 0.75 (the point)",
+      "parts": {
+        "support": {
+          "form": "above",
+          "level": 0.95,
+          "alpha_1": 0.025,
+          "limit": 0.9,
+          "closed": true,
+          "interval": [
+            0.758035773185712,
+            0.7741062427980746
+          ],
+          "half_width": 0.00803523480618129,
+          "t_1_minus_alpha_1": 2.262157162798205,
+          "t_power": 0.8834038596855346,
+          "mde": 0.010756982629940307,
+          "power_08_at": 0.9107569826299403,
+          "holds": false
+        },
+        "falsification": {
+          "form": "point_below",
+          "level": null,
+          "alpha_1": null,
+          "limit": 0.75,
+          "closed": false,
+          "interval": null,
+          "half_width": null,
+          "t_1_minus_alpha_1": null,
+          "t_power": 0.8834038596855346,
+          "mde": 0.00302100639788451,
+          "power_08_at": 0.7469789936021155,
+          "holds": false
+        }
+      }
+    }
+  },
+  "h1b_structured_by_class": {
+    "swept_cw": {
+      "models_with_spread": [
+        "B1",
+        "B3c"
+      ],
+      "no_spread": [
+        "B2"
+      ],
+      "n_eff": [
+        21388.852479045152,
+        21621.886228979834
+      ],
+      "mde_support": [
+        0.004384804272444674,
+        0.004538618212654891
+      ],
+      "mde_support_at_bound": [
+        0.006010305914159417,
+        0.006042958667196408
+      ],
+      "predicted_deficit": 0.05
+    },
+    "pulsed_noise": {
+      "models_with_spread": [
+        "B1",
+        "B3c"
+      ],
+      "no_spread": [
+        "B2"
+      ],
+      "n_eff": [
+        6729.5855595708335,
+        7099.880306171874
+      ],
+      "mde_support": [
+        0.007405111787301394,
+        0.007906390960460965
+      ],
+      "mde_support_at_bound": [
+        0.010488607958301033,
+        0.010773311240340939
+      ],
+      "predicted_deficit": 0.05
+    },
+    "pulsed_cw": {
+      "models_with_spread": [
+        "B1",
+        "B3c"
+      ],
+      "no_spread": [
+        "B2"
+      ],
+      "n_eff": [
+        2209.532801390513,
+        2265.3542554623104
+      ],
+      "mde_support": [
+        0.013346531171319603,
+        0.013858310027234233
+      ],
+      "mde_support_at_bound": [
+        0.018568435057351788,
+        0.01880152773589854
+      ],
+      "predicted_deficit": 0.05
+    }
+  },
+  "h5a": {
+    "source": "review/results/s45_setb_score.json: hypotheses.H5a.pairs and hypotheses.H5a.comparators.<Bk>.md",
+    "pairs": {
+      "scored": 20496,
+      "fault_free": 20496,
+      "faults": 0,
+      "slip": 0,
+      "increment_only": 0
+    },
+    "fault_pairs": 0,
+    "comparators": {
+      "B1": {
+        "n_fault": 0,
+        "defined": false,
+        "p": 1.0,
+        "reading": "undefined: no fault pair (\u00a74.5 item 5)",
+        "equal_md": true
+      },
+      "B2": {
+        "n_fault": 0,
+        "defined": false,
+        "p": 1.0,
+        "reading": "undefined: no fault pair (\u00a74.5 item 5)",
+        "equal_md": true
+      },
+      "B3c": {
+        "n_fault": 0,
+        "defined": false,
+        "p": 1.0,
+        "reading": "undefined: no fault pair (\u00a74.5 item 5)",
+        "equal_md": true
+      }
+    },
+    "statement": "Set B's 20496 scored epoch pairs hold 0 fault pairs (no slip), so H5a's missed-detection clause has no data: IW's and each C/N0 comparator's missed-detection rates are 0/0, undefined (docs/15 section 4.5 item 5, p = 1), and the condition that IW's rate exceed C/N0's by at most 0.02 (95 % upper end) is never read. No sensitivity can be given for it."
+  },
+  "p6_prime": {
+    "label": [
+      "conditional, exploratory; front-end premise unresolved",
+      "design committed locally; no third-party timestamp",
+      "an exploratory reading of H9 after scoring (docs/10 section 2.4b, D-62 ruling 3); decides nothing"
+    ],
+    "sources": {
+      "predicted": "review/results/s48_e3_design_inputs.json: cells[*].per_ghost_log10_r[\"bn15-t1@70\"]",
+      "read": "review/results/s50_e3.json: per_ghost[g].cells"
+    },
+    "ghost_cells": 24,
+    "retained": 20,
+    "excluded": {
+      "cells": [
+        "swept_cw-1M-0p1ms@70",
+        "swept_cw-1M-2ms@70"
+      ],
+      "why": "paper section 4.6 and appendix A.6.5: jammer capture and errors beyond P6\u2032's 1 rad (exploratory, after scoring)",
+      "read_minus_predicted": [
+        4.235932245287753,
+        10.83246703007999
+      ],
+      "rows": [
+        {
+          "cell": "swept_cw-1M-0p1ms@70",
+          "ghost": 0,
+          "predicted": -0.9070120385125282,
+          "read": 8.182464150267341,
+          "abs_error_p6": 9.08947618877987,
+          "abs_error_zero": 8.182464150267341
+        },
+        {
+          "cell": "swept_cw-1M-0p1ms@70",
+          "ghost": 1,
+          "predicted": -0.7374458904203408,
+          "read": 10.095021139659648,
+          "abs_error_p6": 10.83246703007999,
+          "abs_error_zero": 10.095021139659648
+        },
+        {
+          "cell": "swept_cw-1M-2ms@70",
+          "ghost": 0,
+          "predicted": 0.8443433121180686,
+          "read": 5.080275557405821,
+          "abs_error_p6": 4.235932245287753,
+          "abs_error_zero": 5.080275557405821
+        },
+        {
+          "cell": "swept_cw-1M-2ms@70",
+          "ghost": 1,
+          "predicted": -0.21033208396300843,
+          "read": 5.963566585562096,
+          "abs_error_p6": 6.173898669525104,
+          "abs_error_zero": 5.963566585562096
+        }
+      ]
+    },
+    "check": {
+      "paper_max_abs_difference": 0.261,
+      "at": {
+        "cell": "swept_cw-10M-0p1ms@70",
+        "ghost": 0
+      },
+      "reproduced": 0.2609088519414564
+    },
+    "p6_prime": {
+      "mean_abs_error": 0.08523470286843883,
+      "max_abs_error": 0.2609088519414564,
+      "at": {
+        "cell": "swept_cw-10M-0p1ms@70",
+        "ghost": 0
+      }
+    },
+    "zero": {
+      "mean_abs_error": 0.15617323062962982,
+      "max_abs_error": 0.6572325436480959,
+      "at": {
+        "cell": "swept_cw-10M-2ms@70",
+        "ghost": 0
+      }
+    },
+    "zero_closer": {
+      "count": 7,
+      "of": 20,
+      "ties": 0,
+      "cells": [
+        {
+          "cell": "swept_cw-10M-0p1ms@70",
+          "ghost": 0
+        },
+        {
+          "cell": "chirp-10M-10us@70",
+          "ghost": 0
+        },
+        {
+          "cell": "chirp-10M-20us@70",
+          "ghost": 0
+        },
+        {
+          "cell": "chirp-10M-50us@70",
+          "ghost": 0
+        },
+        {
+          "cell": "chirp-20M-10us@70",
+          "ghost": 0
+        },
+        {
+          "cell": "chirp-20M-20us@70",
+          "ghost": 0
+        },
+        {
+          "cell": "chirp-20M-50us@70",
+          "ghost": 0
+        }
+      ]
+    },
+    "rows": [
+      {
+        "cell": "swept_cw-1M-10ms@70",
+        "ghost": 0,
+        "predicted": 0.2638648372360011,
+        "read": 0.2530340960531736,
+        "abs_error_p6": 0.010830741182827508,
+        "abs_error_zero": 0.2530340960531736
+      },
+      {
+        "cell": "swept_cw-1M-10ms@70",
+        "ghost": 1,
+        "predicted": -0.2789831479487002,
+        "read": -0.21599051581287473,
+        "abs_error_p6": 0.06299263213582548,
+        "abs_error_zero": 0.21599051581287473
+      },
+      {
+        "cell": "swept_cw-10M-0p1ms@70",
+        "ghost": 0,
+        "predicted": -0.3350199036966795,
+        "read": -0.07411105175522309,
+        "abs_error_p6": 0.2609088519414564,
+        "abs_error_zero": 0.07411105175522309
+      },
+      {
+        "cell": "swept_cw-10M-0p1ms@70",
+        "ghost": 1,
+        "predicted": -0.31483460843346384,
+        "read": -0.1872949581538658,
+        "abs_error_p6": 0.12753965027959804,
+        "abs_error_zero": 0.1872949581538658
+      },
+      {
+        "cell": "swept_cw-10M-2ms@70",
+        "ghost": 0,
+        "predicted": 0.7496114055293187,
+        "read": 0.6572325436480959,
+        "abs_error_p6": 0.0923788618812228,
+        "abs_error_zero": 0.6572325436480959
+      },
+      {
+        "cell": "swept_cw-10M-2ms@70",
+        "ghost": 1,
+        "predicted": -0.05497037214273608,
+        "read": -0.11863863367365471,
+        "abs_error_p6": 0.06366826153091862,
+        "abs_error_zero": 0.11863863367365471
+      },
+      {
+        "cell": "swept_cw-10M-10ms@70",
+        "ghost": 0,
+        "predicted": 0.13221180625172382,
+        "read": 0.13645562082083085,
+        "abs_error_p6": 0.004243814569107024,
+        "abs_error_zero": 0.13645562082083085
+      },
+      {
+        "cell": "swept_cw-10M-10ms@70",
+        "ghost": 1,
+        "predicted": -0.08748154899650919,
+        "read": -0.10139344380085559,
+        "abs_error_p6": 0.013911894804346403,
+        "abs_error_zero": 0.10139344380085559
+      },
+      {
+        "cell": "chirp-10M-10us@70",
+        "ghost": 0,
+        "predicted": -0.19717736943401934,
+        "read": -0.08109279340270727,
+        "abs_error_p6": 0.11608457603131207,
+        "abs_error_zero": 0.08109279340270727
+      },
+      {
+        "cell": "chirp-10M-10us@70",
+        "ghost": 1,
+        "predicted": -0.20378812861602932,
+        "read": -0.20348077523918692,
+        "abs_error_p6": 0.00030735337684240083,
+        "abs_error_zero": 0.20348077523918692
+      },
+      {
+        "cell": "chirp-10M-20us@70",
+        "ghost": 0,
+        "predicted": -0.25908901589045824,
+        "read": -0.06039975097330737,
+        "abs_error_p6": 0.1986892649171509,
+        "abs_error_zero": 0.06039975097330737
+      },
+      {
+        "cell": "chirp-10M-20us@70",
+        "ghost": 1,
+        "predicted": -0.3047779714235752,
+        "read": -0.18162477708639463,
+        "abs_error_p6": 0.12315319433718058,
+        "abs_error_zero": 0.18162477708639463
+      },
+      {
+        "cell": "chirp-10M-50us@70",
+        "ghost": 0,
+        "predicted": -0.32121036504131484,
+        "read": -0.07705360774971545,
+        "abs_error_p6": 0.24415675729159939,
+        "abs_error_zero": 0.07705360774971545
+      },
+      {
+        "cell": "chirp-10M-50us@70",
+        "ghost": 1,
+        "predicted": -0.31537376134959183,
+        "read": -0.21831717682193208,
+        "abs_error_p6": 0.09705658452765975,
+        "abs_error_zero": 0.21831717682193208
+      },
+      {
+        "cell": "chirp-20M-10us@70",
+        "ghost": 0,
+        "predicted": -0.14971392699914957,
+        "read": -0.059434509052308675,
+        "abs_error_p6": 0.09027941794684088,
+        "abs_error_zero": 0.059434509052308675
+      },
+      {
+        "cell": "chirp-20M-10us@70",
+        "ghost": 1,
+        "predicted": -0.12745306652326452,
+        "read": -0.13599953882982901,
+        "abs_error_p6": 0.008546472306564495,
+        "abs_error_zero": 0.13599953882982901
+      },
+      {
+        "cell": "chirp-20M-20us@70",
+        "ghost": 0,
+        "predicted": -0.14967728946979839,
+        "read": -0.04376196937651677,
+        "abs_error_p6": 0.10591532009328161,
+        "abs_error_zero": 0.04376196937651677
+      },
+      {
+        "cell": "chirp-20M-20us@70",
+        "ghost": 1,
+        "predicted": -0.13778322249162298,
+        "read": -0.12013791358240032,
+        "abs_error_p6": 0.017645308909222654,
+        "abs_error_zero": 0.12013791358240032
+      },
+      {
+        "cell": "chirp-20M-50us@70",
+        "ghost": 0,
+        "predicted": -0.11242311328155039,
+        "read": -0.05530413139665352,
+        "abs_error_p6": 0.05711898188489686,
+        "abs_error_zero": 0.05530413139665352
+      },
+      {
+        "cell": "chirp-20M-50us@70",
+        "ghost": 1,
+        "predicted": -0.15197292278399302,
+        "read": -0.14270680536307026,
+        "abs_error_p6": 0.00926611742092276,
+        "abs_error_zero": 0.14270680536307026
+      }
+    ]
+  },
+  "e1a": {
+    "label": "exploratory: analysed at G2 before the pre-registration (docs/15 section 2.1); context only",
+    "source": "results-private/E1a/b7a0a7f6d31a/result.json",
+    "run_id": "b7a0a7f6d31a",
+    "rule": "docs/5 section 4.2, audit or case study (rule for C1, F17): a class is audited only when the 95 % interval of c(0.95), at the observed coverage, is no wider than +-0.03; here read on the interval the run reports (ci95_c0.95, its bootstrap), half-width (hi - lo) / 2",
+    "label_in_result_reads": "gnssaudit.eval.dependence.audit_label: Wilson's half-width at the observed coverage and the tau_int n_eff, at most 0.03",
+    "n_eff_reads": "result.json's n_eff (tau_int-based); the interval's implied value only where it is absent",
+    "n_eff_implied_reads": "c (1 - c) / (half_width / z_0.975)^2, the n_eff the interval's width implies",
+    "headline": {
+      "c95": 0.827893175074184,
+      "ci95": [
+        0.7839267748286219,
+        0.8639733848713822
+      ],
+      "half_width": 0.04002330502138013,
+      "n_eff": 9405.959488519415,
+      "n_eff_implied_by_interval": 341.6981911159924,
+      "label_by_interval": "case study",
+      "label_in_result": "audited"
+    },
+    "rows": {
+      "B4-uncensored-only/all/all": {
+        "c95": 0.8278179069376784,
+        "ci95": [
+          0.778573557052986,
+          0.8640960222905719
+        ],
+        "half_width": 0.042761232618792944,
+        "n_eff": 9236.464362610506,
+        "n_eff_implied_by_interval": 299.44602364116713,
+        "label_by_interval": "case study",
+        "label_in_result": "audited"
+      },
+      "B4-censored-at-bound/clean/all": {
+        "c95": 0.8137954939341421,
+        "ci95": [
+          0.7661279518937804,
+          0.8549718798884655
+        ],
+        "half_width": 0.04442196399734255,
+        "n_eff": 8438.031264492261,
+        "n_eff_implied_by_interval": 294.9892147073555,
+        "label_by_interval": "case study",
+        "label_in_result": "audited"
+      },
+      "B1/[13,23) dBm/all": {
+        "c95": 0.852498017446471,
+        "ci95": [
+          0.8173406562050022,
+          0.8748481316128464
+        ],
+        "half_width": 0.02875373770392209,
+        "n_eff": 789.5133758642461,
+        "n_eff_implied_by_interval": 584.2501114726169,
+        "label_by_interval": "audited",
+        "label_in_result": "audited"
+      }
+    },
+    "label_changes": {
+      "count": 30,
+      "total": 90
+    }
+  }
+}

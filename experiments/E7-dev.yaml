@@ -1,0 +1,93 @@
+# E7-dev: E7's development data (P7, D-68; docs/superpowers/plans/2026-11-14-p7-e7-capture-confirmation.md, step 3).
+# The pilot sizes E7 and checks that shifting the sweep's centre moves its lock points as computed (e7.lock_points):
+# - shift: the 1 MHz, 0.1 ms swept CW of E3's capture at 70 dB-Hz, its centre f_hz moved so that each ghost sits at
+#   delta_0 = wrap(10 - f) and delta_1 = wrap(60 - f) Hz from its nearest 1 ms Costas lock point, on (-250, 250];
+# - level: the unshifted sweep at 60, 65 and 75 dB-Hz (70 is the shift block's f = 0 cell);
+# - geometry: the same span and level at a period of 0.1037 ms, whose despread lines share no 500 Hz grid;
+# - fast: a 10 MHz sweep at 8.62 us and a 1 MHz sweep at 10 us, at 70 dB-Hz;
+# K = 2 each, and two clean twins. Every twin is received under E7's four configurations: the baseline, Q20's
+# default-loop anchor, T = 20 ms, and the baseline under GNSS-SDR's stock carrier lock-fail limit (read beside); the
+# second receiver (Pocket SDR, gnssaudit.sdr.pocket) reads every twin beside the baseline and decides nothing.
+# Development data: never confirmatory, its own root (e7.DEV_ROOT_E7), segment A only (the runner refuses set B,
+# segment B and the pulsed families, with no D-20 escape). Every result is "conditional, exploratory; front-end premise
+# unresolved" (R-P4-0). The runner is src/gnssaudit/experiments/e7.py.
+#
+# The receiver, front end, timing and ghosts are E3-dev's (experiments/E3-dev.yaml): the patched image p2 with the D-34
+# deviations, decimation 4 through 129 taps, two C/A ghosts at 45 dB-Hz requested at E3's Dopplers, which run 3's
+# survey A places at PRN 32, 1510 Hz and PRN 31, -2440 Hz (survey_check.reference, as experiments/E3.yaml).
+id: E7-dev
+config_set: E7-dev
+segments:
+  A: {interval: fgi-jt2023-JT23_4.1.5_L1_E1-clean, item_type: ibyte, fs_hz: 30690000.0}
+template: 1C
+decim: 4
+fir_taps: 129
+frontend_bw_hz: 20000000.0  # the flat part of the LabSat 3W band (+-10 MHz, docs/7 section 2.3)
+quant: {max_level: 4, zero_level: false}  # FGI's 3-bit alphabet (docs/7 section 2.3)
+seed: 20261115  # e7.DEV_ROOT_E7: E7-dev's own root (E3-dev 20261113, E3 20261114, E7 20261116)
+receiver_patch: "p2:0001-acc-phase-float64+0002-log-every-integration+0003-l5-xb-period"
+max_channels: 9  # the 7 strongest real satellites and 2 ghosts
+min_locked_real: 4  # D-34: the ghosts must lock; a real channel that starts badly is excluded
+rx_attempts: 30  # D-34's amendment of 8 Nov 2026, as E3
+min_cn0_dbhz: 35.0
+survey_channels: 12
+warmup_s: 30.0
+pre_window_s: 20.0
+onset_s: 55.0
+ghosts: {cn0_db_hz: 45.0, doppler_hz: [1500.0, -2500.0]}  # no doppler_rate_hzps: rate 0, as E3's
+code_offsets: {k: 2, min_sep_chips: 2.0}  # K = 2: one code phase per ghost per realization
+# 75 is the highest level, so it sets the int16 scale of every unit, the 70 dB-Hz cells included (e2._segment_survey:
+# inject.int16_scale at the top level, unless the recording's peak caps it): about 1.85 dB below E3's, whose highest
+# level was 70 (the RMS of noise over 30.69 MHz plus the jammer, sqrt((fs + 10^7.5) / (fs + 10^7))). The 30 dB headroom
+# keeps the int16 rounding far below the noise at either scale.
+levels_db_hz: [60.0, 65.0, 70.0, 75.0]
+clean: {data: 2}
+families:  # swept CW, f0 = f_hz - span / 2 (inject.families._sweep_block); delta from e7.lock_points
+  sweep-1M-0p1ms-f+000: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: 0.0}  # delta 10, 60 (E3's)
+  sweep-1M-0p1ms-f+010: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: 10.0}  # 0, 50
+  sweep-1M-0p1ms-f-015: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: -15.0}  # 25, 75
+  sweep-1M-0p1ms-f-040: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: -40.0}  # 50, 100
+  sweep-1M-0p1ms-f-090: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: -90.0}  # 100, 150
+  sweep-1M-0p1ms-f-140: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: -140.0}  # 150, 200
+  sweep-1M-0p1ms-f-190: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: -190.0}  # 200, 250 (midway)
+  sweep-1M-0p1ms-f-240: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: -240.0}  # 250 (midway), -200
+  sweep-1M-0p1ms-f+040: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: 40.0}  # -30, 20
+  sweep-1M-0p1ms-f+060: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: 60.0}  # -50, 0
+  sweep-1M-0p1ms-f+090: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: 90.0}  # -80, -30
+  sweep-1M-0p1ms-f+160: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001, f_hz: 160.0}  # -150, -100
+  sweep-1M-0p1037ms: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001037, f_hz: 0.0}  # lines 0.96 Hz apart: no grid
+  sweep-10M-8p62us: {kind: swept_cw, span_hz: 10000000.0, period_s: 0.00000862, f_hz: 0.0}  # lines 2.32 Hz apart: no grid
+  sweep-1M-10us: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.00001, f_hz: 0.0}  # despread every 1 kHz: delta 10, 60
+blocks:
+  shift:
+    seed_block: 10
+    K: 2
+    cells: {sweep-1M-0p1ms-f+000: [70.0], sweep-1M-0p1ms-f+010: [70.0], sweep-1M-0p1ms-f-015: [70.0],
+            sweep-1M-0p1ms-f-040: [70.0], sweep-1M-0p1ms-f-090: [70.0], sweep-1M-0p1ms-f-140: [70.0],
+            sweep-1M-0p1ms-f-190: [70.0], sweep-1M-0p1ms-f-240: [70.0], sweep-1M-0p1ms-f+040: [70.0],
+            sweep-1M-0p1ms-f+060: [70.0], sweep-1M-0p1ms-f+090: [70.0], sweep-1M-0p1ms-f+160: [70.0]}
+  level:
+    seed_block: 11
+    K: 2
+    cells: {sweep-1M-0p1ms-f+000: [60.0, 65.0, 75.0]}
+  geometry:
+    seed_block: 12
+    K: 2
+    cells: {sweep-1M-0p1037ms: [70.0]}
+  fast:
+    seed_block: 13
+    K: 2
+    cells: {sweep-10M-8p62us: [70.0], sweep-1M-10us: [70.0]}
+configurations: [bn15-t1-a0.002, default-a0.002, bn15-t20-a0.002, bn15-t1-a0.002-stock]  # e7.E7_CONFIGS
+second_receiver: {kind: pocketsdr, pll_bw_hz: 15.0, configs: [bn15-t1-a0.002]}  # read beside the baseline
+survey_check:  # the run's survey must place the ghosts where run 3's survey A does (D-62), as E3's
+  reference:
+    A: {ghosts: [[32, 1510.0], [31, -2440.0]]}
+pipelines: 3
+workers_a: 6
+timeout_s: 3600
+abort_on_gate_failure: false  # a lock failure is the pilot's data, reported, never re-run
+confirmatory: false
+# D-34: the carrier-lock rule never drops a twin's channel, and the pull-in uses the FLL; the stock configuration sets
+# Tracking_1C.max_carrier_lock_fail back to 5000 for its own receives (e7.STOCK_LOCK)
+receiver_overrides: {Tracking_1C.max_carrier_lock_fail: "1000000", Tracking_1C.enable_fll_pull_in: "true"}

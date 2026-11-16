@@ -1,0 +1,123 @@
+# E4-pilot: Task 9's pilot of E4-cal and E5-cal (P3 task 9; R-P3-8). DEVELOPMENT DATA, NEVER ANALYSED: no IW, score,
+# coverage or Lambda is computed from it. It is E4-cal.yaml with exactly these changes (tests/unit/test_e4_pilot.py):
+# - one realization per cell: K = 1 in every block, the oracle block at realization 22 only (the K = 51 subset's
+#   kind), one clean twin per ghost layout;
+# - the development configuration set, config_set: dev, with seed 20261106, a root no confirmatory run draws from
+#   (e4.confirmatory_roots: set A's 20261029, set B's 20261104 and every confirmatory spec's), so no pilot unit
+#   reproduces a confirmatory draw (task-9-brief.md, rule 1; the controller's rulings of 7 Nov 2026);
+# - confirmatory: false (the development set is refused on every confirmatory path);
+# - id: E4-dev, the development set's own experiment (the controller's ruling after the review of 253fcb1), so its
+#   output is results/E4-dev/<run id>, never under E4.
+# The pilot itself ran before that ruling, on this file as committed at 253fcb1 (id E4; its run id 3fc42fe9e03c is
+# that spec's hash): /srv/gnss/results/dev/p3-t9-pilot/E4/3fc42fe9e03c, with GNSSAUDIT_RESULTS set to
+# /srv/gnss/results/dev/p3-t9-pilot. It ended in GateFailure (G-warmup-lock), so it wrote summary.json and no manifest.
+# Task 9c's re-pilot runs this file at the commit that adds rx_attempts, with GNSSAUDIT_RESULTS set to
+# /srv/gnss/results/dev/p3-t9c-pilot (results/E4-dev/<run id>).
+# Every other line below this header is E4-cal's as committed at e057047, plus rx_attempts, which both specs gain in
+# P3 task 9c; each changed line names E4-cal's value.
+#
+# E4-cal and E5-cal: E4 and E5 on the calibration split (P3; the rules are docs/12 section 1.3, "E4-cal and E5-cal
+# rules (P3), pre-registered 4 Nov 2026", R-P3-0 to R-P3-9 with their amendments, D-50 and D-51; owner decisions 2, 4,
+# 5 and 6 of 29 Oct 2026, D-49). Every result is "conditional, exploratory; front-end premise unresolved" (R-P3-0).
+# The runner is src/gnssaudit/experiments/e4.py (P3 task 8).
+#
+# Every block R-P3-1 and R-P3-7 name is here (tests/unit/test_e4.py mirrors the rules' text). Citations name the rule
+# and its bullet in docs/12 section 1.3, as "R-P3-1, The CW (decision 9)".
+# - Segment A with configuration set A (decision 2; R-P3-1's heading); segment B and set B are refused until D-20
+#   (R-P3-9). Set A's root is 20261029 (R-P3-1, Seeds) and set B's 20261104 (R-P3-1, Configuration set B).
+# - E2-v3's receiver, front end and timing: the default loop at 35 Hz with T = 1 ms, the patched image p2 and the D-34
+#   deviations, decimation 4 through 129 taps, warm-up 30 s, onset 55 s, scored from onset + 2 s (R-P3-1, The
+#   families as run).
+# - Two C/A ghosts at 45 dB-Hz on PRNs not in view (E2's survey), each realization with its own code phase
+#   (decision 6): per ghost, 51 offsets at least 2 chips apart, drawn as one set, realization r taking the r-th in
+#   every cell (R-P3-1, Realizations and code phases).
+# - The runner checks its own survey against run 3's survey A before any unit (survey_check; R-P3-1, The CW (decision
+#   9), amended 5 Nov 2026: "the survey is run 3's, and the runner checks its own against it").
+# - Truth kept (R-P3-2, Per cell; D-36): every scored ghost of every unit and of every clean twin it pairs with loses
+#   at most 1.0 s of its own-track truth after onset + 2 s, and C-1 (R-1's 1e-3 cycle) holds on the realizations with
+#   a clean twin. The slow class is judged on ghost 0.
+# A confirmatory run also refuses to start until s39's null and the rules are committed before it, and s39's JSON
+# must be the file the rules pin (R-P3-5; e4.S39_SHA256).
+id: E4-dev  # E4-cal: E4; the development set runs as its own experiment (e4.EXPERIMENT_IDS)
+config_set: dev  # E4-cal: A; the development set (e4.DEV_SET)
+segments:
+  A: {interval: fgi-jt2023-JT23_4.1.5_L1_E1-clean, item_type: ibyte, fs_hz: 30690000.0}
+template: 1C
+decim: 4
+fir_taps: 129
+frontend_bw_hz: 20000000.0  # the flat part of the LabSat 3W band (+-10 MHz, docs/7 section 2.3)
+quant: {max_level: 4, zero_level: false}  # FGI's 3-bit alphabet +-1..+-4 (docs/7 section 2.3)
+seed: 20261106  # the pilot's development root (E4-cal: 20261029, set A's root; R-P3-1, Seeds)
+receiver_patch: "p2:0001-acc-phase-float64+0002-log-every-integration+0003-l5-xb-period"
+max_channels: 9  # the 7 strongest real satellites and 2 ghosts
+min_locked_real: 4  # D-34: the ghosts must lock; a real channel that starts badly is excluded
+rx_attempts: 30  # D-34's amendment of 8 Nov 2026 (P3 task 9c; the controller's ruling under the owner's delegation):
+# a twin is received up to 30 times on its bytes, stopping at the first run that meets the lock policy
+min_cn0_dbhz: 35.0
+survey_channels: 12
+warmup_s: 30.0
+pre_window_s: 20.0
+onset_s: 55.0
+ghosts: {cn0_db_hz: 45.0, doppler_hz: [1500.0, -2500.0]}
+code_offsets: {k: 51, min_sep_chips: 2.0}  # R-P3-1, Realizations and code phases: one set of 51 per ghost
+levels_db_hz: [50.0, 55.0, 60.0, 65.0, 70.0]  # every level a block uses (run 3's levels, R-5); 70 sets the int16 scale
+families:
+  noise: {bw_hz: 2000000.0}  # R-P3-1, The families as run: E2-v3's
+  swept_cw: {span_hz: 1000000.0, period_s: 0.01}  # R-P3-1, The families as run
+  chirp: {span_hz: 10000000.0, period_s: 0.00001}  # R-P3-1, The families as run
+  cw: {kind: cw, f_hz: -483.0}  # R-P3-1, The CW (decision 9): wrap(f_g0 + 7 Hz); beats +7 Hz (PRN 32), -43 Hz (PRN 31)
+  slow_cw_0p1: {kind: cw, f_hz: -489.9}  # R-P3-1, The slow class: wrap(f_g0 + 0.1 Hz), the blind-band cell
+  slow_cw_2: {kind: cw, f_hz: -488.0}  # R-P3-1, The slow class: wrap(f_g0 + 2 Hz), the identifiable cell
+  slow_envelope: {kind: slow_noise, bw_hz: 2000000.0, env_sd_db: 3.0, env_fc_hz: 0.1, env_p: 2.0}  # The slow class
+  p1_screen: {kind: screen, screen_sigma_rad: 0.6, screen_fc_hz: 1.0, screen_p: 2.5}  # R-P3-7, The cells: P1
+  p2_screen: {kind: screen, screen_sigma_rad: 0.1, screen_fc_hz: 1.0, screen_p: 2.5}  # R-P3-7, The cells: P2
+  p3_clock: {kind: phase_noise, sigma_rad: 0.875, fc_hz: 1.0, alpha: 3.0, after_ghosts: 1.0}  # R-P3-7, The cells: P3
+  p4_clock: {kind: phase_noise, sigma_rad: 0.146, fc_hz: 1.0, alpha: 3.0, after_ghosts: 1.0}  # R-P3-7, The cells: P4
+mode_b: {tau_s: 0.01}  # E2-v3's AGC time constant (R-P3-1, The mode B arm)
+blocks:
+  main:  # R-P3-1, Main cells (K = 21), with D-51's amendment: noise and swept CW at {60, 65, 70}, the CW at {50, 55, 60}
+    seed_block: 10
+    K: 1  # E4-cal: 21
+    cells: {noise: [60.0, 65.0, 70.0], swept_cw: [60.0, 65.0, 70.0], cw: [50.0, 55.0, 60.0]}
+  chirp:  # R-P3-1, Main cells: the chirp at 70, a near-null control (decision 4); its own block (R-P3-1, Seeds)
+    seed_block: 11
+    K: 1  # E4-cal: 21
+    cells: {chirp: [70.0]}
+  oracle:  # R-P3-1, The K = 51 oracle subset: noise 70, nested in main's seed block, realizations 22 to 51 added
+    seed_block: 10
+    realizations: [22, 22]  # E4-cal: [22, 51]
+    cells: {noise: [70.0]}
+  mode_b:  # R-P3-1, The mode B arm, and D-51's amendment (the CW at 60): K = 5 on mode A's draws (main's seed block)
+    seed_block: 10
+    K: 1  # E4-cal: 5
+    mode: B
+    cells: {noise: [70.0], cw: [60.0], swept_cw: [70.0]}
+  slow:  # R-P3-1, The slow class: ghost 0 dataless and scored, ghost 1 with data and reported; K = 21; its own block
+    seed_block: 12
+    K: 1  # E4-cal: 21
+    ghosts: slow
+    scored_ghosts: [0]  # R-P3-2, Per cell
+    cells: {slow_cw_0p1: [50.0], slow_cw_2: [50.0], slow_envelope: [60.0]}  # The slow class: 50 dB-Hz; a mean 60
+  e5:  # R-P3-7, The cells: P1-P4 and N50, K = 10 each, realizations 1-10, the main layout; its own block (R-P3-1, Seeds)
+    # The matched negatives (R-P3-7): P1 and P3 pair with noise at 60 (E4's main noise-60 cell, realizations 1-21, and
+    # the slow envelope at a mean 60, ghost 0); P2 and P4 pair with N50, the noise cell below.
+    seed_block: 13
+    K: 1  # E4-cal: 10
+    cells: {p1_screen: null, p2_screen: null, p3_clock: null, p4_clock: null, noise: [50.0]}
+clean: {data: 1, slow: 1}  # E4-cal: {data: 5, slow: 5} (R-P3-1, Clean twins: realizations 1-5 in each layout)
+rules: {lost_truth_max_s: 1.0, c1_rms_max_cyc: 0.001}  # R-P3-2 (D-36) and C-1's bar (R-1)
+survey_check:  # R-P3-1, The CW (decision 9), amended 5 Nov 2026 (fix round 2; the controller's ruling)
+  cw_family: cw  # the CW criteria are checked at its f_J
+  doppler_tol_hz: 1.0  # choose_ghost's grid is 10 Hz, so any real change is at least 10 Hz (Judgment)
+  reference:
+    A:  # docs/12 section 1.3, Sources: Run 3's segment A survey, equal to its done.json; read on segment A only
+      path: /srv/gnss/results/E2/9650dc00e766/units/survey-A/survey.json  # its SHA-256 is checked when it is present
+      sha256: 3804b47b5cddfbec65a9fb1dfd8820bd2cd50e3bcec5fe81931913151da989dc
+      ghosts: [[32, 1510.0], [31, -2440.0]]  # PRN, Doppler (Hz): ghost 0, ghost 1
+pipelines: 3
+workers_a: 6
+workers_b: 6  # mode B on 6 cores (perf-inject, bitwise the same output; ruling R3a)
+timeout_s: 3600
+confirmatory: false  # E4-cal: true; development data (task-9-brief.md, rule 2)
+# D-34: the carrier-lock rule never drops a twin's channel, and the pull-in uses the FLL
+receiver_overrides: {Tracking_1C.max_carrier_lock_fail: "1000000", Tracking_1C.enable_fll_pull_in: "true"}

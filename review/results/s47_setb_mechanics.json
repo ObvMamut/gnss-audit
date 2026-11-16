@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "study": "s47_setb_mechanics",
+    "generated": "2026-11-11T16:36:54+0100",
+    "python": "3.14.8",
+    "platform": "Linux-6.18.58_1-x86_64-with-glibc2.41",
+    "numpy": "2.5.3",
+    "packages": [
+      "numpy==2.5.3",
+      "scipy==1.18.1"
+    ],
+    "provenance": {
+      "run_id": "632fbcf2cf02",
+      "run_dir": "/home/mamut/all/private/GNSS-results/E4/632fbcf2cf02",
+      "experiment": "E4",
+      "dev": false,
+      "confirmatory": true,
+      "git_verified": true,
+      "s39_checked": false,
+      "started_json_sha256": "ce8326e0a12b2ad2129667285ad0b12aab7890ed332a4469cd7c47006ab7b03b",
+      "summary_json_sha256": "975fd51c51f416f5cbeace8307eb54159937de4861e4cfd72806ce1191f8fa14",
+      "spec_sha256": "632fbcf2cf025968a952772c22f614f63f289da9e83b329563af73b42fc519a1",
+      "s39_sha256": "740462f1e727f99bd68d9ba76e5936858d1486526cabd3a024efd2047ed02697",
+      "s39_path": "review/results/s39_e4_k_check_null.json",
+      "rules_sha256": "490ad58acd77d106e57da85d123ff6982a6bb35a7f75523b2e62d66f4ae5272b",
+      "rules_path": "docs/12 Roadmap, Budget and Risks.md",
+      "code": {
+        "head": "ca019f83ae83acea611382a422dff56cd90ac814",
+        "paths": [
+          "review/s47_e6_cal.py",
+          "review/__init__.py",
+          "review/_setb_*.py",
+          "review/s45_setb_score.py",
+          "review/s46_setb_k_check_null.py",
+          "review/s02_window_and_p5.py",
+          "review/s08_gate_bias.py",
+          "review/s10_statistics.py",
+          "review/s28_twin_pair_quantisation.py",
+          "review/s30_k_rule_null.py",
+          "review/s32_g3_rerun_forecast.py",
+          "review/s33_front_end_prediction.py",
+          "review/s34_front_end_acceptance.py",
+          "review/s37_iw_default_loop.py",
+          "review/s38_e4_design_inputs.py",
+          "review/s39_e4_k_check_null.py",
+          "review/s40_e4_cal.py",
+          "review/s41_e5_cal.py",
+          "review/s42_segment_a_clean_structure.py",
+          "review/s43_e4_beside.py",
+          "review/s44_e4_attribution.py",
+          "review/_common.py",
+          "review/_e4_models.py",
+          "review/_e4_run.py",
+          "src/gnssaudit",
+          "pyproject.toml",
+          "uv.lock",
+          "registry/intervals.yaml",
+          "experiments/admit-fgi-jt2023-JT23_16.1.1-B.yaml"
+        ],
+        "dirty": []
+      },
+      "freeze": {
+        "d20_date": "2026-11-10",
+        "freeze_commit": "b6c687649b25d16216c190701a7674015d0d7141",
+        "d20_commit": "2ebe4a0106b02be8c9adc952e2a004d1cfcb040c",
+        "note_sha256": "b5410b6e16a1c05d55af39a401516dd76a35277b48df0957f017c3cbb8d973cf",
+        "manifest_sha256": "35f2d5168b42f6b0df1c8733dd29eb037a08f390beb939973bb5f0dbcbaa7044",
+        "e4_cal_run_id": "E4/632fbcf2cf02",
+        "e4_cal_analysis_commit": {
+          "s40": "74f9eea7151f51533c9c645c2e76e0fa5e6604c6",
+          "s41": "13dd26e803c468698f0c2ee03e5d6fb5fcb644f4",
+          "s43": "6a53b43d961d41a721cd4a90e4ec2bed34fdfe6d"
+        }
+      },
+      "iw": {
+        "key": "W2-gate5-fG4-off-off",
+        "window_s": 2.0,
+        "dyn": "gate",
+        "gate_z": 5.0,
+        "fg_mult": 4.0,
+        "amp": "off",
+        "common_mode": "off",
+        "causal": false
+      },
+      "iw_source": "s40 selection.chosen (R-P3-3's design study)"
+    }
+  },
+  "label": "conditional, exploratory; front-end premise unresolved",
+  "split": "calibration",
+  "rules": "docs/12 section 1.4: R-P4-0, R-P4-10, R-P4-11 and R-P4-12",
+  "decides": "nothing; a mechanics check, never analysed (docs/15 section 7.3, development data)",
+  "not_rehearsed": {
+    "H5a": "E6-cal reads it in full (R-P4-10)",
+    "the s46 pin": "E4-cal's started.json records no s46 (set B's own step)"
+  },
+  "steps": {
+    "B1": {
+      "completed": true,
+      "seconds": 0.4025323300002128,
+      "exception": null,
+      "not_run": null,
+      "shape": {
+        "keys": [
+          "band",
+          "c_i_m2hz",
+          "clean_twins",
+          "epochs",
+          "realizations"
+        ],
+        "triple_ok": null,
+        "serialises": true
+      }
+    },
+    "K check": {
+      "completed": false,
+      "seconds": 0.0023028609994071303,
+      "exception": {
+        "type": "RunRefused",
+        "message": "run 632fbcf2cf02: configuration set 'A', not set B's",
+        "refusal": true
+      },
+      "not_run": null,
+      "shape": null
+    },
+    "branch": {
+      "completed": true,
+      "seconds": 2.683300044736825e-05,
+      "exception": null,
+      "not_run": null,
+      "shape": {
+        "keys": [
+          "exploratory",
+          "k11_beside",
+          "oracle_exploratory",
+          "reason"
+        ],
+        "triple_ok": null,
+        "serialises": true,
+        "stand_in": true
+      }
+    },
+    "assessment": {
+      "completed": true,
+      "seconds": 51.08203724800023,
+      "exception": null,
+      "not_run": null,
+      "shape": {
+        "keys": [
+          "cw",
+          "noise",
+          "pulsed_cw",
+          "pulsed_noise",
+          "slow",
+          "swept_cw"
+        ],
+        "triple_ok": null,
+        "serialises": true
+      }
+    },
+    "H1b": {
+      "completed": true,
+      "seconds": 78.36761873999967,
+      "exception": null,
+      "not_run": null,
+      "shape": {
+        "keys": [
+          "beside",
+          "components",
+          "falsified",
+          "label",
+          "p",
+          "rule",
+          "rule_holds",
+          "setup"
+        ],
+        "triple_ok": true,
+        "serialises": true
+      }
+    },
+    "H3.1": {
+      "completed": true,
+      "seconds": 128.90375759200015,
+      "exception": null,
+      "not_run": null,
+      "shape": {
+        "keys": [
+          "b1",
+          "beside",
+          "c_i_m2hz",
+          "classes",
+          "components",
+          "configuration",
+          "decides",
+          "falsified",
+          "families",
+          "k_check",
+          "label",
+          "n_boot",
+          "p",
+          "readings",
+          "realizations",
+          "rule",
+          "rule_holds",
+          "seed",
+          "triple"
+        ],
+        "triple_ok": true,
+        "serialises": true
+      }
+    },
+    "H3.2": {
+      "completed": false,
+      "seconds": 1.3407000551524106e-05,
+      "exception": {
+        "type": "RunRefused",
+        "message": "run 632fbcf2cf02: configuration set 'A', not set B's",
+        "refusal": true
+      },
+      "not_run": null,
+      "shape": null
+    },
+    "H3.3": {
+      "completed": false,
+      "seconds": 5.109000085212756e-06,
+      "exception": {
+        "type": "RunRefused",
+        "message": "run 632fbcf2cf02: configuration set 'A', not set B's",
+        "refusal": true
+      },
+      "not_run": null,
+      "shape": null
+    },
+    "H3.4": {
+      "completed": true,
+      "seconds": 2.6453590210003313,
+      "exception": null,
+      "not_run": null,
+      "shape": {
+        "keys": [
+          "block_windows",
+          "by_layout",
+          "computed",
+          "configuration",
+          "decides",
+          "epochs",
+          "falsified",
+          "interval",
+          "interval_95",
+          "k",
+          "k_ref",
+          "label",
+          "max_ratio",
+          "mean_scale_b3_cyc",
+          "mean_scale_iw_cyc",
+          "n_boot",
+          "p",
+          "reading",
+          "readings",
+          "realizations",
+          "realizations_without_data",
+          "ref",
+          "rule",
+          "rule_holds",
+          "seed",
+          "strata_without_data",
+          "tau_int_s",
+          "theta",
+          "triple",
+          "units"
+        ],
+        "triple_ok": true,
+        "serialises": true
+      }
+    },
+    "H3": {
+      "completed": false,
+      "seconds": 0.0,
+      "exception": null,
+      "not_run": "needs H3.2",
+      "shape": null
+    },
+    "H4": {
+      "completed": true,
+      "seconds": 4.982661834999817,
+      "exception": null,
+      "not_run": null,
+      "shape": {
+        "keys": [
+          "auc",
+          "beside",
+          "cells",
+          "cells_missing",
+          "component",
+          "decides",
+          "design",
+          "docs15",
+          "falsified",
+          "interval",
+          "label",
+          "missing",
+          "not_scored",
+          "p",
+          "partial",
+          "reading_vs_e5_cal",
+          "reason",
+          "rule_holds"
+        ],
+        "triple_ok": true,
+        "serialises": true
+      }
+    },
+    "C4": {
+      "completed": false,
+      "seconds": 0.0,
+      "exception": null,
+      "not_run": "needs H3.2",
+      "shape": null
+    },
+    "Holm": {
+      "completed": false,
+      "seconds": 0.0,
+      "exception": null,
+      "not_run": "needs H3",
+      "shape": null
+    },
+    "H3.1 (other branch)": {
+      "completed": true,
+      "seconds": 131.9550954690003,
+      "exception": null,
+      "not_run": null,
+      "shape": {
+        "keys": [
+          "b1",
+          "beside",
+          "c_i_m2hz",
+          "classes",
+          "components",
+          "configuration",
+          "decides",
+          "falsified",
+          "families",
+          "k_check",
+          "label",
+          "n_boot",
+          "p",
+          "readings",
+          "realizations",
+          "rule",
+          "rule_holds",
+          "seed",
+          "triple"
+        ],
+        "triple_ok": true,
+        "serialises": true
+      }
+    },
+    "H3.3 (other branch)": {
+      "completed": false,
+      "seconds": 2.1695000214094762e-05,
+      "exception": {
+        "type": "RunRefused",
+        "message": "run 632fbcf2cf02: configuration set 'A', not set B's",
+        "refusal": true
+      },
+      "not_run": null,
+      "shape": null
+    },
+    "H3 (other branch)": {
+      "completed": false,
+      "seconds": 0.0,
+      "exception": null,
+      "not_run": "needs H3.2",
+      "shape": null
+    }
+  },
+  "defects": [],
+  "refused": [
+    "K check",
+    "H3.2",
+    "H3.3",
+    "H3.3 (other branch)"
+  ],
+  "not_run": {
+    "H3": "needs H3.2",
+    "C4": "needs H3.2",
+    "Holm": "needs H3",
+    "H3 (other branch)": "needs H3.2"
+  }
+}

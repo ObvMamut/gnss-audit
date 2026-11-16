@@ -1,0 +1,121 @@
+# E7's analysis record: written by `python -m review.s58_e7 --write-analysis`, never by hand.
+analysis_commit: e7d2ea40b6e63cae3618cb94d827adf613e571f3
+analysis_paths:
+- review/__init__.py
+- review/s58_e7.py
+- review/_e7_run.py
+- review/s54_e3_capture.py
+- review/s50_e3.py
+- review/_e3_run.py
+- review/_e3_ratio.py
+- review/_e3_cn0.py
+- review/_setb_stats.py
+- review/_setb_oracle.py
+- review/_e4_run.py
+- review/_common.py
+- review/s40_e4_cal.py
+- review/_e4_models.py
+- src/gnssaudit
+- pyproject.toml
+- uv.lock
+- registry/intervals.yaml
+analysis_files:
+  pyproject.toml: a4f247b4b9ef273f8c556d191876786be3c4126d2f6bdbb82d89c699db4aa257
+  registry/intervals.yaml: 96447d4e1d22b35d0d7a0f369046e970894baa1e6ca8804193ad85745e93ec42
+  review/__init__.py: 27a744c196fbec2dccbaa1d0038eaf4c40e83192e9b0460e0b3e946e14d53136
+  review/_common.py: 0529a45b82f19954c5d59ac5b03b59968dc1d64dbe9f802d23c4aba13572b09c
+  review/_e3_cn0.py: 1f9e003ba222bc864b919d92a1676df1839b3c6f2a0d5359ee6b550ae2c9409a
+  review/_e3_ratio.py: 1a4bdc47a8570d936def34db7ab2498093d8ed776989a8b085ae0f3bac0cfc58
+  review/_e3_run.py: cc34351ac715e0dc35ec3255041904b4c246840239081f31fb7609483ee19e5e
+  review/_e4_models.py: 6dea46245ca3838c9638d12d4caeb535d23e1bd0851e562642a27e7d7f89d47e
+  review/_e4_run.py: 32a30ea8977a671bdf71b81adf34fe9a0a405115b193ceecf8c2d6e7d1f268ea
+  review/_e7_run.py: 275070eef88c36907f3346021e26374b2b44a9db3d30c8919c37490b4ee8a077
+  review/_setb_oracle.py: 7fc5069c6bd29562293cc509d6b4112aeacaee9d5f53943f1c4f433c60ec222c
+  review/_setb_stats.py: fabe2db6be1879455126f63474bf0b9a108f8a9fba1a52a6cb135a48711844e7
+  review/s40_e4_cal.py: 9f903ae7c665bf2f6595084657b50f63365e016d1ca732435152587fd56a956e
+  review/s50_e3.py: b14c8f4f5e7bfb10912998a6d6192680220bab977d94a9744454023d1d942510
+  review/s54_e3_capture.py: 8c116818b52601e92dc94a80649cafc02143f81229d8c657c3e1d3c19237fb16
+  review/s58_e7.py: 19e98f84249fca6a033030240609ed51e2ca04f911c62379695e45eddfe8f32d
+  src/gnssaudit/__init__.py: 98651fe0ef262f19171182f4ede039c7a63b8d1441f3096252698c7a2e048a0d
+  src/gnssaudit/cli/__init__.py: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  src/gnssaudit/cli/main.py: 271f37e3006928f7e38f32f0c7a9576056dba666b138603d28d80e60618984ad
+  src/gnssaudit/eval/__init__.py: b741aaf9ab82e7e4ae06b3cf092e753213791e0a80225803dcbfc2ff5ed5958d
+  src/gnssaudit/eval/bootstrap.py: 9bd164a83fbc6fd404e154edc7f1485deaafc5d4466640719ca198f264a9b5be
+  src/gnssaudit/eval/dependence.py: 5598558b2ba1ea22106374391ad88dff20ac4f82ba30f788722a26a74d347b04
+  src/gnssaudit/eval/ghost_scoring.py: 3ccf26b63c1c2b3ac93e4bfddf7cbb9cf97ccb22e7270c460adff0f194a81a0c
+  src/gnssaudit/eval/multiplicity.py: 30955cbe533c02e0abccef33e4f05f7da6ef867fb25c1af4727ef9b80eb6f0d1
+  src/gnssaudit/eval/oracle_cal.py: c36c49266d01e974fe3ce992fb1731d31aee2d115134a20eb7b8658a796e3920
+  src/gnssaudit/eval/raim.py: 35297aca7d718db8df643642b2f8cc4132de76ecc5ba6b47337e653882cc3f46
+  src/gnssaudit/eval/route_d.py: 0aa0fccb79567d7d88031b31a8358f315959017ba57826f12f60056c2348f65c
+  src/gnssaudit/eval/scores.py: 12aaeb875aeb1c421f1f3b46906dad089ea982e51f8ffa09ef0b2982438960d4
+  src/gnssaudit/eval/tost.py: 9fba6d43a68ee618b54d377c9d4960f28cf080b7e16ebf9bdfec5e1f1fab7d21
+  src/gnssaudit/experiments/__init__.py: 5743f7fefb55d1e68c477a9ae544853677f7278fb2f770369be4515d93c7af2a
+  src/gnssaudit/experiments/admit.py: 4eb7b838f82b04be82c810f9729b1e5ec50993fb909ac1cc32d0eae01226fa38
+  src/gnssaudit/experiments/common.py: 54491bf8495a6110167845720bf15d8ebaf2945376a85e7679a79d5b495601da
+  src/gnssaudit/experiments/e0a.py: dc790161869a92aea3898149dfe05b12046c59df08a7c37452f139e9d3e21333
+  src/gnssaudit/experiments/e0b.py: 1a522651783b4820b769da667c542d9102898e2a5d5593587094776e43eaba2b
+  src/gnssaudit/experiments/e1a.py: 90cd028650fc46661d318b8b2cf0c02b2c675ad06aa651664a41261a5bc7ee31
+  src/gnssaudit/experiments/e1c.py: 3d9d082a8c2141af4496b476f8f46244c2170d240a44918e9aa2baae1d9c40ac
+  src/gnssaudit/experiments/e1c_acquire.py: 2988c91f05a61f7b1d4ba364927678ef7979353df12a37d7a70c22afda777cc8
+  src/gnssaudit/experiments/e1c_scout.py: 1f960f764a8878a6392716748ff7aad1723a3ca6b12da40959a1ed10944c5fb5
+  src/gnssaudit/experiments/e2.py: 11138cf1707ca380ecda9e3243ec823754f0c3de2f0b539e3f1a02ea29da0180
+  src/gnssaudit/experiments/e2_frontend.py: a2a9258c391dbb19b3513ad8c7e928c5d8e16af88b55670e82517a531a8a4482
+  src/gnssaudit/experiments/e2k.py: 260b82b0e21b2b877c5f8bf872c0f969206e5f19874fb4602e227f224999b3ee
+  src/gnssaudit/experiments/e2post.py: bc9d786028a472e305e8e57f68517468b95acb997ff7777e0533fc3e1adfb0f5
+  src/gnssaudit/experiments/e3.py: 3e0f112dcf11afd1b053e14f3397e4180b45d52c777dfd5dfa530ee8d6421c38
+  src/gnssaudit/experiments/e4.py: 8a0ff21a9341671729e8dbbd2d3cc71018c5b1264930e6b0cb6e038316ce07b1
+  src/gnssaudit/experiments/e7.py: a4ebe85c54b58d3cfd3bb6368da776700f262a1123df360d0d2d4873864b9d05
+  src/gnssaudit/experiments/twin.py: db342acf22d17a4071dbfbff49760623b24a1331bd372d15637d5965493643c1
+  src/gnssaudit/experiments/uge.py: c30d6e892f85d5aa8a85a711e0d98f330c2b97825f38693ed0a4f1584bca390a
+  src/gnssaudit/gates.py: 2dfd628e2e3c09cc4e6bc4687af8c9b622bc36313bf62dcc6e7071bd60a1378f
+  src/gnssaudit/geometry.py: 33e8acd4d0764588d5105c7cde1394c1aa743f1fd810f42c383b1ce329876982
+  src/gnssaudit/inject/__init__.py: eb48d7dff5fcb220351bfccd0812e87fc35da06b444f00cc4bf426fc3abe1b4a
+  src/gnssaudit/inject/calibrate.py: 8374eff06646bd13ade39343cad6482c1d1a7232fed8a04fdb10d59cbc7d2873
+  src/gnssaudit/inject/families.py: d5bd3f5245bc0719974c47adc58fccacfe4f8e91cb95a5b19469df5ca98b3888
+  src/gnssaudit/inject/pipeline.py: 000385dc0c4f49a0b5afb3b2ef9fcc33139f86c541b4d3fc46ffee1aae3fd356
+  src/gnssaudit/inject/realif.py: 7ac8ebb9661958eb884b969ce933f09e7a223f1ba70e8e6121dd3922c304a438
+  src/gnssaudit/inject/sink.py: c302abd89e932a6a41f7067a627ba3c9d8a6c49f6530c7049218c111e043d542
+  src/gnssaudit/inject/source.py: 820dc8e497a5adcede15399969cacf7601df8668b8f81198356ecaecfd5db1e5
+  src/gnssaudit/io/__init__.py: 30403b719cf3b37dcaae56e6838a2a078b64958ada4f51100ef7803611ceade6
+  src/gnssaudit/io/fairdata.py: 7c807e4be69b53061d5d5702ca8878db2019c85d1cd13b987d2f3201ddec7f92
+  src/gnssaudit/io/fetch.py: b888bb8589b273c299b5ca76c454b5d8c2e281de1662a41669731d532a7cbab1
+  src/gnssaudit/io/gnsssdr.py: 6ee000471c7d821895ec057b99d05ff5448852d695d27a4be767b04ea83aac58
+  src/gnssaudit/io/hatanaka.py: 469f95dedf73840d838f5626fcb2321d85a201b29c72529fb934d9a3d7da3b68
+  src/gnssaudit/io/kp.py: a37fe390a0e11429800267afc019a64353bee8dfa147c55c42b64192f569c1f6
+  src/gnssaudit/io/rgp.py: 3638672cef0e0a9f36b9766272b21d8442ae0e518d0cbc864499f0fbc0f6ff3d
+  src/gnssaudit/io/rinex.py: 9551bf19eff6e3911797ca9a4c7212feb0e383ad2249644d09fd373d1848e920
+  src/gnssaudit/io/schemas.py: a2db87634f7c2ed47b8457c9805a4b96647fe9153cd1a7e15579e8221eb13d21
+  src/gnssaudit/io/ubx.py: 52aca58316657b0297d7cbe788bb9675cf202b7ea8f1f6a25d19b51bcf7ff206
+  src/gnssaudit/io/uge.py: d5bd89ef79e62a98d72f1f67232088308bc1a009a6cfe1d928fe5b28435f34d9
+  src/gnssaudit/paths.py: 42c94ef294076281cbc46882cbbeaa784c91b2934d510a468f32ae6925f3fb4d
+  src/gnssaudit/provenance.py: cd83a6c5c52b16e9bb612ff0e7160f63a205227835c819a8da1c67a94bf6f182
+  src/gnssaudit/registry.py: 12226da02e1af042b0e051b05d6e41494633ee481321414dc9271c6d9d383062
+  src/gnssaudit/screen.py: 218806f74c08f446d82c14af83f778c0bc03d6c778ac5101af70244241763e8b
+  src/gnssaudit/sdr/__init__.py: 637b34136bdea3c34865792a2d86725d4b8824a2963784a58341c50828e288d9
+  src/gnssaudit/sdr/config.py: c09f796a4c7da96d9b27e303cbc0e4a36f339a8f4316959d7c8c923989befd71
+  src/gnssaudit/sdr/images.py: 30e97377b793b20040bb2dab2c9c79c5728c9c2a438185d0da59ad7620970782
+  src/gnssaudit/sdr/keys.py: 600108aa6bb66884ebbd1c07670e51c6c88ec6997026c9e4f2d8a2b80c9fb835
+  src/gnssaudit/sdr/lock.py: da7be2a970f68c0f65373bd551a323420f6ae7311f19b4388d3b4969b18ecf29
+  src/gnssaudit/sdr/pocket.py: 9f54092706f8c3b5cf9c840c6b687740168f23a26e5ba78d2b8abd3e75021c56
+  src/gnssaudit/sdr/run.py: 08f430391193442dc2778a8addb14d6f3f2715990959b86861a2fbf9ef80599e
+  src/gnssaudit/signals.py: 1a090eee556043e4b84f9b295e1ef5c212f04f095ac911825c232a98edea9456
+  src/gnssaudit/sim/__init__.py: 99ec9bc03ae8f9c100e78aa569ca1de4744354e6bebcabbf3c1de65c0524ef3a
+  src/gnssaudit/sim/correlator.py: 8a6db03282882cdf3e0349af2b91995ef19427459f1d0c704139c84c2ef29d2f
+  src/gnssaudit/sim/despread.py: 9c8cb3760d14877917cf3cb988983906db7d23169b02eeb0d536240991cc58f4
+  src/gnssaudit/sim/recording.py: 3b919de22cb861b338c7b0ac762cb09b7daaae37a1124edc5fb8b8178253a531
+  src/gnssaudit/truth/__init__.py: abc61197bedb14293a97c64f29c5443197cf9a8e3a5ea8e622e1049675b83a54
+  src/gnssaudit/truth/arcs.py: 66d61dfe7f325085a979952f96c7c2af11a7db3d188f127b862f1d41f8e4708b
+  src/gnssaudit/truth/ghost.py: 3152a3e26596ac05e0415cd372768118550d2b4ef568c938cf4b74886b5b6e2e
+  src/gnssaudit/truth/oracle.py: 64b4f1abab319d160f995bb2bb0a08b5852f5a736d6d1cab0d2dcd2cddd486b6
+  src/gnssaudit/truth/route_d.py: a7e69960c6c5ffb90ded5b9cc4662d059770e40fe8e4242e51c80a9cf019e7cf
+  src/gnssaudit/truth/rxtime.py: 7151191d55c937b1c7ca710b6f0aebb2e394cafc65ebc52ea915d4095abee7cd
+  src/gnssaudit/truth/twin.py: 1f84a5e0386e97852ba694aa527aac4a71b2ad83517db2ab4ff16cfe2864218c
+  src/gnssaudit/truth/vce.py: 077614aa5ba8d8360457e3b1a110abd6267aa76ba7732ec02a3abde0dc1fb448
+  src/gnssaudit/uq/__init__.py: 18d5895abfa9225d9d0739786a523a4d406fd842af707b96199a50036fe8400f
+  src/gnssaudit/uq/baselines.py: 0e6b7cab57da54e7c99a36ef23cf9b5ba60bd78673327efac2947c28fbb648be
+  src/gnssaudit/uq/circularity.py: 4feb222d1aaa9f1613d63256400517dff3c1ed9426793454b4b8dc9c8bb2fb88
+  src/gnssaudit/uq/iw.py: b8673bd871448e42d3193919c125ecfbccaeae6ffcf680837eca4d93cf805a12
+  src/gnssaudit/uq/loop.py: b80ca08ba74187f7f16d4a145ad82320a5c0b35c56304063f329db97f0794a16
+  src/gnssaudit/uq/p9.py: 8b20e4ac0642a1ca7a385d3ef03cf32ae3458eed34be8f971d69d00443c5dc13
+  src/gnssaudit/uq/prompts.py: 875f43687980ec99dda739c73bded69d7611a59601903b68a25336ae91bd312d
+  uv.lock: 82afa514718ea7fc9d5514eb48f562bf8f9e0a78206393c33d2059059f888faa

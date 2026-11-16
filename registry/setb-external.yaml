@@ -1,0 +1,9 @@
+# H2's test for the dated re-run of set B's Holm (docs/15 section 4.5 item 19): written from review/results/s50_e3.json (SHA-256 4183fd11d9f263cc53f7277986a0d42ce2eff14665d18290c84e709dc128814b) by review.s50_e3.external_record, never by hand.
+date: '2026-11-14'
+label: conditional, exploratory; front-end premise unresolved; design committed locally;
+  no third-party timestamp
+tests:
+  H2:
+    rule_holds: true
+    falsified: false
+    p: 3.3677059455146823e-09

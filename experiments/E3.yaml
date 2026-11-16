@@ -1,0 +1,94 @@
+# E3: mechanisms of the mismatch, H2's confirmatory run (P4 task 8; R-P4-1 to R-P4-9 in docs/12 section 1.4; docs/15
+# section 2.4; D-62). Written at E3's design commit, before E3's started.json and before any E3 unit.
+# The grid: swept CW (periods 0.1, 2 and 10 ms x spans 1 and 10 MHz) and the chirp (periods 10, 20 and 50 us x spans 10
+# and 20 MHz), 12 structured cells read as one grid, and band-limited noise of 2 and 10 MHz, all at 70 dB-Hz (R-P4-4
+# on the pilot, review/results/s49_e3_pilot.json), K = 10; M3's CW on ghost 0's strongest and weakest code lines at
+# seven beats over +-20 Hz, at 55 dB-Hz (s51), K = 5. Every twin is received under the six D-39 configurations and
+# Q20's default-loop anchor. Confirmatory on the local design branch (D-62, ruling 4): every result is "conditional,
+# exploratory; front-end premise unresolved" (R-P4-0) and "design committed locally; no third-party timestamp".
+#
+# The receiver, front end, timing and ghosts are E4-cal's and the pilot's (experiments/E3-dev.yaml; Q12).
+id: E3
+config_set: E3
+design_ref: p4  # the local branch E3's design commits are on (D-62, ruling 4; e3.check_design)
+segments:
+  A: {interval: fgi-jt2023-JT23_4.1.5_L1_E1-clean, item_type: ibyte, fs_hz: 30690000.0}
+template: 1C
+decim: 4
+fir_taps: 129
+frontend_bw_hz: 20000000.0
+quant: {max_level: 4, zero_level: false}
+seed: 20261114  # E3's own root (R-P4-1): the day after E3-dev's 20261113; no other spec draws it (e3.check_spec)
+receiver_patch: "p2:0001-acc-phase-float64+0002-log-every-integration+0003-l5-xb-period"
+max_channels: 9
+min_locked_real: 4
+rx_attempts: 30
+min_cn0_dbhz: 35.0
+survey_channels: 12
+warmup_s: 30.0
+pre_window_s: 20.0
+onset_s: 55.0
+ghosts: {cn0_db_hz: 45.0, doppler_hz: [1500.0, -2500.0]}
+code_offsets: {k: 10, min_sep_chips: 2.0}  # one code phase per ghost per realization (Q11 (a))
+levels_db_hz: [55.0, 70.0]  # M3's level and the grid's; the highest sets the int16 scale
+clean: {data: 5}
+families:  # R-P4-2 (D-62, ruling 1)
+  swept_cw-1M-0p1ms: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.0001}
+  swept_cw-1M-2ms: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.002}
+  swept_cw-1M-10ms: {kind: swept_cw, span_hz: 1000000.0, period_s: 0.01}
+  swept_cw-10M-0p1ms: {kind: swept_cw, span_hz: 10000000.0, period_s: 0.0001}
+  swept_cw-10M-2ms: {kind: swept_cw, span_hz: 10000000.0, period_s: 0.002}
+  swept_cw-10M-10ms: {kind: swept_cw, span_hz: 10000000.0, period_s: 0.01}
+  chirp-10M-10us: {kind: chirp, span_hz: 10000000.0, period_s: 0.00001}
+  chirp-10M-20us: {kind: chirp, span_hz: 10000000.0, period_s: 0.00002}
+  chirp-10M-50us: {kind: chirp, span_hz: 10000000.0, period_s: 0.00005}
+  chirp-20M-10us: {kind: chirp, span_hz: 20000000.0, period_s: 0.00001}
+  chirp-20M-20us: {kind: chirp, span_hz: 20000000.0, period_s: 0.00002}
+  chirp-20M-50us: {kind: chirp, span_hz: 20000000.0, period_s: 0.00005}
+  noise-2M: {kind: noise, bw_hz: 2000000.0}  # Q15
+  noise-10M: {kind: noise, bw_hz: 10000000.0}
+  # M3 (R-P4-8; review/results/s51_m3_design.json): the CW at f_D + 1000 k + b, ghost 0 (PRN 32, f_D 1510 Hz)
+  m3-on-bm20: {kind: cw, f_hz: 16490.0}
+  m3-on-bm10: {kind: cw, f_hz: 16500.0}
+  m3-on-bm5: {kind: cw, f_hz: 16505.0}
+  m3-on-b0: {kind: cw, f_hz: 16510.0}
+  m3-on-bp5: {kind: cw, f_hz: 16515.0}
+  m3-on-bp10: {kind: cw, f_hz: 16520.0}
+  m3-on-bp20: {kind: cw, f_hz: 16530.0}
+  m3-off-bm20: {kind: cw, f_hz: 10490.0}
+  m3-off-bm10: {kind: cw, f_hz: 10500.0}
+  m3-off-bm5: {kind: cw, f_hz: 10505.0}
+  m3-off-b0: {kind: cw, f_hz: 10510.0}
+  m3-off-bp5: {kind: cw, f_hz: 10515.0}
+  m3-off-bp10: {kind: cw, f_hz: 10520.0}
+  m3-off-bp20: {kind: cw, f_hz: 10530.0}
+m3:  # R-P4-8; the keys quoted: YAML 1.1 reads a bare on or off as a boolean
+  "on": [m3-on-bm20, m3-on-bm10, m3-on-bm5, m3-on-b0, m3-on-bp5, m3-on-bp10, m3-on-bp20]
+  "off": [m3-off-bm20, m3-off-bm10, m3-off-bm5, m3-off-b0, m3-off-bp5, m3-off-bp10, m3-off-bp20]
+blocks:
+  main:
+    seed_block: 10
+    K: 10
+    cells: {swept_cw-1M-0p1ms: [70.0], swept_cw-1M-2ms: [70.0], swept_cw-1M-10ms: [70.0], swept_cw-10M-0p1ms: [70.0],
+            swept_cw-10M-2ms: [70.0], swept_cw-10M-10ms: [70.0], chirp-10M-10us: [70.0], chirp-10M-20us: [70.0],
+            chirp-10M-50us: [70.0], chirp-20M-10us: [70.0], chirp-20M-20us: [70.0], chirp-20M-50us: [70.0],
+            noise-2M: [70.0], noise-10M: [70.0]}
+  m3:
+    seed_block: 11
+    K: 5
+    cells: {m3-on-bm20: [55.0], m3-on-bm10: [55.0], m3-on-bm5: [55.0], m3-on-b0: [55.0], m3-on-bp5: [55.0],
+            m3-on-bp10: [55.0], m3-on-bp20: [55.0], m3-off-bm20: [55.0], m3-off-bm10: [55.0], m3-off-bm5: [55.0],
+            m3-off-b0: [55.0], m3-off-bp5: [55.0], m3-off-bp10: [55.0], m3-off-bp20: [55.0]}
+configurations:  # R-P4-3
+  loops: [bn15-t1, bn15-t20, bn5-t20]
+  alphas: [0.002, 0.05]
+  anchor: true
+survey_check:
+  reference:
+    A: {ghosts: [[32, 1510.0], [31, -2440.0]]}
+pipelines: 3  # R-P4-5: the pilot's three; the runner's storage estimate fits above the reserve
+workers_a: 6
+timeout_s: 3600
+abort_on_gate_failure: false  # a gate failure is reported, never re-run (R-P4-11)
+confirmatory: true
+receiver_overrides: {Tracking_1C.max_carrier_lock_fail: "1000000", Tracking_1C.enable_fll_pull_in: "true"}
