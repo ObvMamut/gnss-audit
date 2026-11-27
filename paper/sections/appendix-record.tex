@@ -1,0 +1,55 @@
+\section{The Full Record}
+\label{app:record}
+
+\Cref{tab:record} lists every experiment specification in the repository (\texttt{experiments/}). For each it gives
+the run that holds its summary (\texttt{run-summaries/}), the studies that score or read it (\texttt{review/}), and its
+outcome. A run's identity is the first 12 hexadecimal digits of the SHA-256 of its parsed specification. The studies
+outside these chains are theory, simulation and binary identification (s01--s27), summarised in
+\cref{sec:theory,sec:models}.
+
+\begin{table*}[!t]
+  \centering
+  \caption{Experiments, runs, studies and outcomes}
+  \label{tab:record}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+    \toprule
+    Specification(s) & Run & Studies & Outcome \\
+    \midrule
+    \texttt{admit-*} & (ids in \texttt{intervals.yaml}) & --- & segments A, B and L5 admitted \\
+    \texttt{E0a}, \texttt{E1a}, \texttt{E1c-scout} & not in release & s56 (needs E1a) & E1a's result private (UGE data, GPL-3.0) \\
+    \texttt{E0b-fgi-A}, \texttt{E0b-spoofrepo-L5} & \texttt{E0b/fee767ba3538}, \texttt{E0b/46b76d4b47d9} & --- & all 52 and 42 gates pass; loop identified \\
+    \texttt{E2-A}, \texttt{E2post-A} & run 1, not in release & --- & --- \\
+    \texttt{E2-v2} (run 2) & \texttt{E2/6214cf52489f} & s29, s32, s33 & 18 gates pass; mode B accepted at no level for any family \\
+    \texttt{E2K} & \texttt{E2K/0443516ca48c} & s30, s31 & $K = 51$; G-warmup-lock fails; G3 fails (first) \\
+    \texttt{E2-v3} (run 3) & \texttt{E2/9650dc00e766} & s34--s36, s38, s42 & 20 gates pass; front-end prediction rejected; G3 fails (second) \\
+    \texttt{E4-pilot} & --- & --- & development only \\
+    \texttt{E4-cal} (set A) & \texttt{E4/632fbcf2cf02} & s40, s41, s43, s44, s47, s55 & G4 passes (both rules); $\Lambda$ kept; 3 units excluded post data \\
+    \texttt{E4-heldout} (set B) & \texttt{aa3a2726d355} (scores only) & s45, s46, s53 & H1b inconclusive; H3 falsified; H4 inconclusive; H5a falsified; Holm $p = 1$ \\
+    \texttt{E3-dev}, \texttt{E3-dev-m3} & --- & s48, s49, s51, s52 & pilot: level \SI{70}{\dBHz}; M3 at \SI{55}{\dBHz} keeps lock \\
+    \texttt{E3} & \texttt{E3/8e38fa9eaa18} & s50, s53, s54, s56 & H2 supported ($p = 3.4\times10^{-9}$; Holm re-run $2.4\times10^{-8}$) \\
+    \texttt{E7-dev}, \texttt{E7} & \texttt{E7/75f8534d44be} & s57, s58 & capture reading refuted (C2 fails) \\
+    \bottomrule
+  \end{tabular}
+  % src: run-summaries/E0b/fee767ba3538/manifest.json : counts.gates_failed = 0 (52 gates) ; run-summaries/E0b/46b76d4b47d9/manifest.json : counts.gates_failed = 0 (42 gates)
+  % src: run-summaries/E2/6214cf52489f/summary.json : decisions.j_max_db_hz.* = null ; run-summaries/E2K/0443516ca48c/summary.json : decisions.k = 51 ; g3_clauses.gates.e2k.failed = ["G-warmup-lock[A]"]
+  % src: run-summaries/E2/9650dc00e766/summary.json : g3_clauses.gates.count = 20 ; g3_clauses.passed = false ; review/results/s34_front_end_acceptance.json : segments.A.accepted = false ; segments.B.accepted = false
+  % src: review/results/s40_e4_cal.json : g4.verdicts.g4 = "pass" ; review/results/s41_e5_cal.json : endpoint.drop_rule.dropped = false
+  % src: review/results/s45_setb_score.json : provenance.run.run_id = "aa3a2726d355" ; decisions.* ; review/results/s49_e3_pilot.json : level_rule.level_db_hz = 70.0 ; review/results/s52_m3_lock.json : level_db_hz = 55.0 ; verdict = "keeps"
+  % src: review/results/s50_e3.json : outcome = "supported" ; review/results/s53_holm_rerun.json : rerun.decisions.H2.p_holm ; review/results/s58_e7.json : outcome.outcome = "refuted"
+\end{table*}
+
+\emph{Studies by topic.}
+\begin{itemize}
+\item theory and simulation: s01--s16, s26, s27;
+\item binary identification on GNSS-SDR: s17--s25;
+\item truth and G3: s28--s36;
+\item calibration: s37--s44, s47, s55;
+\item set B: s45, s46, s53;
+\item reporting across experiments, after scoring: s56;
+\item E3: s48--s52, s54;
+\item E7: s57, s58.
+\end{itemize}
+Each writes one JSON file under \texttt{review/results/} with its provenance. The pinned scorers of set B, E3 and E7
+(s45, s50, s58) refuse to run unless the analysis files match the commit recorded for them.

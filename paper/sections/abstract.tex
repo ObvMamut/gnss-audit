@@ -1,0 +1,24 @@
+\begin{abstract}
+Carrier-phase weighting usually derives the phase variance from the reported carrier-to-noise density ratio (\CNo).
+We ask whether that variance, and the variance a receiver reports, stay calibrated under radio-frequency interference.
+A two-filter law shows how \CNo{} can stay flat while the phase error grows: the despread interference falls
+inside the loop's bandwidth but varies too slowly for the \CNo{} estimator to count it as noise. The law matched
+closed-loop simulation within 0.033 in $\log_{10}$ over 56 cells. We built truth from public jamming recordings by
+injecting digital interference into clean prefixes, receiving each twice with a patched GNSS-SDR v0.0.22, and adding
+synthetic satellites of known phase. The gate on the front-end model behind this truth failed twice, so every
+truth-based result is conditional and exploratory; the scope is one receiver, GPS L1 C/A and one campaign. An
+in-phase-witness variance estimator was calibrated, frozen and tested on a held-out recording under pre-registered
+hypotheses. That \CNo{} models fail under structured interference was inconclusive: in the tested classes two \CNo{}
+baselines were near nominal coverage, but outside them CW and slow interference cut their coverage to 0.68--0.78. That
+the witness is calibrated and beats the baselines was falsified, by a small margin and under a post-freeze amendment.
+Witness-weighted TDCP-RAIM was falsified only because the receiver's own variance raised no false alarms. The
+circularity diagnostic was inconclusive, and after Holm's correction every $p$ is 1. In a separate experiment on the
+calibration recording the mechanism hypothesis was supported: under a \SI{1}{MHz} swept CW the mismatch reached
+$10^{8}$--$10^{10}$, which the law's data-bit form had not predicted, while noise stayed calibrated. A reading of that ridge as carrier
+capture was refuted by a pre-registered test. Code, specifications and scored results are public; the pre-registration's
+text is not.
+\end{abstract}
+
+\begin{IEEEkeywords}
+GNSS, carrier phase, interference, jamming, uncertainty quantification, \CNo{} estimation, GNSS-SDR, pre-registration
+\end{IEEEkeywords}

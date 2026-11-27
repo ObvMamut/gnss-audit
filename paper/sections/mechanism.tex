@@ -1,0 +1,174 @@
+\section{Mechanism: E3, a Capture Reading, and E7}
+\label{sec:mechanism}
+
+\subsection{E3 and H2}
+
+Set B left the mechanism hypothesis H2 untested. E3 was designed to test it, with its own committed design and
+scorer. Its results carry two labels, \emph{\labelA} and \emph{\labelB}.
+% src: review/results/s50_e3.json : labels[0] = "conditional, exploratory; front-end premise unresolved" ; labels[1] = "design committed locally; no third-party timestamp"
+H2 makes three claims about E3's grid:
+\begin{itemize}
+\item \emph{existence:} a ridge of overconfidence exists among the structured disturbances, meaning the lower end of
+the ridge maximum of $\log_{10} r$ is at least 0.5;
+\item \emph{noise:} band-limited noise stays calibrated, with $\log_{10} r$ within $\pm0.15$ by two one-sided tests;
+\item \emph{mechanism:} at least one intervention changes the ridge's height: a change to the receiver's loop or its
+\CNo{} estimate, or moving a CW between the ghost's code lines.
+\end{itemize}
+% src: review/s50_e3.py : line 53 (RIDGE_BAR, FLAT, BAND, ALPHA = 0.5, 0.15, (0.8, 1.25), 0.05) ; line 54 (GHOST_BONFERRONI = 2) ; line 55 (N_INTERVENTIONS = 5)
+Here $r = \sigma^2_{\mathrm{oracle}}/\sigma^2_{\mathrm{th}}$, with $\sigma^2_{\mathrm{th}}$ from \eqref{eq:thermal} at
+the reported \CNo.
+
+E3 ran on segment A. The grid held swept CW (periods 0.1, 2 and \SI{10}{ms}, spans 1 and \SI{10}{MHz}), the chirp
+(periods 10, 20 and \SI{50}{\micro s}, spans 10 and \SI{20}{MHz}) and band-limited noise of 2 and \SI{10}{MHz}, all at
+\SI{70}{\dBHz}, with $K = 10$.
+% src: experiments/E3.yaml : comment, lines 3-6 ; run-summaries/E3/8e38fa9eaa18/manifest.json : spec.blocks.main.K = 10 ; review/results/s49_e3_pilot.json : level_rule.level_db_hz = 70.0
+That level is the bound E2K measured against a true-analog front end. It lies above the only ghost ceiling E2K found,
+\SI{60}{\dBHz} for noise, and swept CW had no ceiling at all (\cref{sec:g3}).
+% src: run-summaries/E2K/0443516ca48c/summary.json : decisions.j_max_ta_db_hz = {chirp: 70.0, noise: 70.0, swept_cw: 70.0} ; decisions.ceiling_db_hz = {noise: 60.0, swept_cw: null, chirp: null}
+Every twin was received under seven configurations: three loops ($\Bneff = \SI{15}{Hz}$ at $T = \SI{1}{ms}$ and at
+\SI{20}{ms}, and $\Bneff = \SI{5}{Hz}$ at \SI{20}{ms}), each with two \CNo{} smoother constants $\alpha$, plus the
+default loop as an anchor. The baseline was $\Bneff = \SI{15}{Hz}$, $T =
+\SI{1}{ms}$, $\alpha = 0.002$. The run had 215 units and 1505 receives, and all seven gates passed.
+% src: run-summaries/E3/8e38fa9eaa18/manifest.json : spec.configurations.loops = ["bn15-t1", "bn15-t20", "bn5-t20"] ; spec.configurations.alphas = [0.002, 0.05] ; spec.configurations.anchor = true ; counts.units = 215 ; counts.receives = 1505 ; counts.gates_failed = 0
+% src: run-summaries/E3/8e38fa9eaa18/summary.json : receivers.bn15-t1-a0.002.bn_eff_hz = 14.99997358163101 ; receivers.bn5-t20-a0.002.bn_eff_hz = 5.000058661665084
+
+The ridge exists (\cref{fig:ridge}). In the swept CW of \SI{1}{MHz} span and \SI{0.1}{ms} period, $\log_{10} r$
+reached 8.18 on one ghost and 10.10 on the other.
+% src: review/results/s50_e3.json : per_ghost[0].cells.swept_cw-1M-0p1ms@70 = 8.182464150267341 ; per_ghost[1].cells.swept_cw-1M-0p1ms@70 = 10.095021139659648
+At the \SI{2}{ms} period of the same sweep it was 5.08 and 5.96. Elsewhere only one cell reached the 0.5 bar: ghost 0's
+\SI{10}{MHz}, \SI{2}{ms} sweep, at $+0.66$. The other swept-CW cells lay between $-0.22$ and $+0.25$, and every chirp
+cell lay between $-0.22$ and $-0.04$. Band-limited noise
+stayed flat, at 0.065 and 0.059 at \SI{2}{MHz} and at 0.008 and 0.002 at \SI{10}{MHz}.
+% src: review/results/s50_e3.json : per_ghost[0].cells.swept_cw-1M-2ms@70 = 5.080275557405821 ; per_ghost[1].cells.swept_cw-1M-2ms@70 = 5.963566585562096 ; per_ghost[0].cells.swept_cw-10M-2ms@70 = 0.6572325436480959 ; computed: min/max over the other per_ghost[*].cells.swept_cw-{1M-10ms,10M-*}@70 = -0.2160/+0.2512 and over per_ghost[*].cells.chirp-*@70 = -0.2183/-0.0438 (figure f10-17 prints the same cell values)
+% src: review/results/s50_e3.json : per_ghost[0].cells.noise-2M@70 = 0.06544903378416671 ; per_ghost[1].cells.noise-2M@70 = 0.058504510077791456 ; per_ghost[0].cells.noise-10M@70 = 0.008043453057491975 ; per_ghost[1].cells.noise-10M@70 = 0.0024299171197067846
+Each intervention is read as a ratio of ridge heights, after over before, where the height is the 95th percentile of
+$\log_{10} r$ over a set of cells (\cref{fig:interventions}):
+\begin{itemize}
+\item \emph{M1-T}, integrating over \SI{20}{ms} instead of \SI{1}{ms}, cut the height over the 12 structured cells
+to 0.13 and 0.016 of its baseline value;
+\item \emph{M2-NWPR}, re-estimating \CNo{} offline with NWPR~\cite{vanDierendonck} instead of the reported value, cut
+it to 0.62 and 0.42;
+\item \emph{M1-$\alpha$}, the smoother constant, changed it by 1\,\% or less. On ghost 0 that change is detectable,
+but it lies inside the insensitivity band $[0.8, 1.25]$;
+\item \emph{M3}, read on ghost 0 at \SI{55}{\dBHz} over seven Doppler steps of a CW within $\pm\SI{20}{Hz}$, compares a
+CW on the strongest of the code's lines within $\pm\SI{20}{kHz}$ of the carrier with the same CW on a line with almost
+no power. The height on the strong line
+was 11.1 times the other (\SI{90}{\%} interval [8.4, 13.6]).
+\end{itemize}
+% src: review/results/s50_e3.json : per_ghost[0].interventions.M1-T.ratio = 0.13033675019135596 ; per_ghost[1].interventions.M1-T.ratio = 0.01567088437024577 ; per_ghost[0].interventions.M2-NWPR.ratio = 0.622062014617882 ; per_ghost[1].interventions.M2-NWPR.ratio = 0.4184192341651933
+% src: review/results/s51_m3_design.json : lines.on = 15 ; lines.off = 9 ; rule.beats_hz = [-20, -10, -5, 0, 5, 10, 20] ; choice.level_db_hz = 55.0 ; review/s51_m3_design.py : docstring ("off-line" is the line with almost no power)
+% src: review/results/s50_e3.json : per_ghost[0].interventions.M3.ratio = 11.113398483736136 ; .interval_90 = [8.425536124917418, 13.579192842809924] ; per_ghost[0].interventions.M1-alpha.ratio = 0.9899161273503306 ; per_ghost[1].interventions.M1-alpha.ratio = 0.9936582578578161
+H2's reading before Holm is \emph{supported}, with $p = 3.37\times10^{-9}$.
+% src: review/results/s50_e3.json : outcome = "supported" ; triple.p = 3.3677059455146823e-09 ; per_ghost[1].p = per_ghost[1].noise.p = 1.6838529727573411e-09 ; review/s50_e3.py : triple (p = min(1, 2 min_g p_g)) ; combine (p = max of the clauses' p)
+That $p$ is set by the noise clause, not by the ridge: it is twice ghost 1's $p$, which is the $p$ of its two one-sided
+tests that noise stays within $\pm0.15$. H2's outcome of record comes from a dated re-run of set B's Holm procedure with H2's result added. That re-run
+gives $p_{\mathrm{Holm}} = 2.4\times10^{-8}$ and \emph{supported}. It sits beside set B's record, which still reads
+``not tested'', and does not replace it.
+% src: review/results/s53_holm_rerun.json : rerun.decisions.H2.p_holm = 2.3573941618602777e-08 ; rerun.decisions.H2.outcome = "supported" ; changed.H2.record = "not tested" ; date = "2026-11-14" ; labels[2]
+% src: registry/setb-external.yaml : date = "2026-11-14" ; tests.H2.p = 3.3677059455146823e-09
+A sensitivity reading that drops the two \SI{1}{MHz} swept-CW cells with the shortest periods still gives
+\emph{supported} ($p = 9.1\times10^{-5}$). On that reduced grid, though, ghost 0's ridge rests on its one
+\SI{10}{MHz} cell (maximum 0.66, lower end 0.62), and ghost 1's no longer exists.
+% src: review/results/s54_e3_capture.json : sensitivity.reduced_grid.dropped = ["swept_cw-1M-0p1ms", "swept_cw-1M-2ms"] ; .triple.p = 9.132644683690114e-05 ; .outcome = "supported" ; .per_ghost[1].existence.holds = false ; .per_ghost[0].existence.maximum = 0.6572325436480959 ; .per_ghost[0].existence.interval_97_5.lo = 0.6242066515359997
+The ridge's support therefore rests on a few cells. Its largest values are not a stationary variance ratio either. An
+exploratory reading after scoring moved the end of the scoring window: in the \SI{1}{MHz}, \SI{0.1}{ms} cell,
+$\log_{10} r$ grew from 5.24 to 8.18 on ghost 0, and from 8.30 to 10.10 on ghost 1, as the window's end moved from
+\SI{70}{s} to the twin's end at \SI{120}{s}.
+% src: review/results/s54_e3_capture.json : window_end.cells.swept_cw-1M-0p1ms/ghost0.ends.70 = 5.239792206046281 ; .full = 8.182464150267341 ; .last_epoch_s = 119.94 ; window_end.cells.swept_cw-1M-0p1ms/ghost1.ends.70 = 8.300768101339031 ; .full = 10.095021139659648 ; label ("exploratory, after scoring; decides nothing ...")
+An exploratory comparison after scoring set P6$'$ against E3's
+cells. It left out the four ghost-cells of the two \SI{1}{MHz} ridge cells, where P6$'$ predicted $\log_{10} r$ below
+zero and missed by 4 to 11. The record gives two reasons: errors there exceed P6$'$'s linear range of \SI{1}{rad}, and
+the capture reading below, which E7 then refuted. Over the 20 retained ghost-cells, P6$'$ had a mean absolute error of
+0.085 in $\log_{10} r$, against 0.156 for predicting zero, and zero was the closer prediction in 7 of the 20. P6$'$
+does not predict the ridge.
+% src: review/results/s56_reporting.json : p6_prime.label[2] ("an exploratory reading ... after scoring; decides nothing") ; p6_prime.excluded.cells = ["swept_cw-1M-0p1ms@70", "swept_cw-1M-2ms@70"] (both ghosts) ; p6_prime.excluded.why ("jammer capture and errors beyond P6′'s 1 rad (exploratory, after scoring)") ; p6_prime.excluded.rows[*].predicted < 0 ; .abs_error_p6 = 9.09, 10.83, 4.24, 6.17
+% src: review/results/s56_reporting.json : p6_prime.retained = 20 ; p6_prime.p6_prime.mean_abs_error = 0.08523470286843883 ; p6_prime.zero.mean_abs_error = 0.15617323062962982 ; p6_prime.zero_closer.count = 7 ; p6_prime.zero_closer.of = 20
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{f10-17_e3_ridge_maps.png}
+  \caption{E3: $\log_{10} r$ per cell at the baseline ($\Bneff = \SI{15}{Hz}$, $T = \SI{1}{ms}$, $\alpha = 0.002$),
+  \SI{70}{\dBHz}, for both ghosts. The outlined cell holds the ridge's maximum. Band-limited noise stays near 0. H2's
+  reading before Holm: supported, $p = 3.37\times10^{-9}$. H2's own outcome is the dated re-run of Holm's procedure
+  beside set B's record. \labelA; \labelB.}
+  \label{fig:ridge}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{f10-18_e3_interventions.png}
+  \caption{E3: each intervention's effect on the ridge height (the 95th percentile of $\log_{10} r$ over the 12
+  structured cells; for M3, over its own Doppler steps on and off the strong code line), as the ratio after/before, per
+  ghost. Thin bars: \SI{99}{\%} intervals (Bonferroni over five
+  interventions). Thick bars: \SI{90}{\%}. Shaded: the insensitivity band $[0.8, 1.25]$. The unsmoothed offline \CNo{}
+  (hollow) is read beside and decides nothing. \labelA; \labelB.}
+  \label{fig:interventions}
+\end{figure*}
+
+\subsection{A capture reading, and its pre-registered test}
+
+What was the ridge? After scoring, an exploratory look at the \SI{1}{MHz}, \SI{0.1}{ms} cell offered an
+explanation. The swept CW's despread lines lie every \SI{1}{kHz}. A \SI{1}{ms} Costas loop can therefore lock wherever
+every line turns by a whole number of half cycles per record, which happens every \SI{500}{Hz}. In all 10 realizations,
+ghost 0's carrier ended on such a lock point, \SI{10}{Hz} from the ghost's own Doppler. Ghost 1's carrier did so in 8
+of 10.
+% src: review/results/s54_e3_capture.json : receives.summary.swept_cw-1M-0p1ms/bn15-t1-a0.002/ghost0.captured = 10 ; .realizations = 10 ; line_structure.families.swept_cw-1M-0p1ms.ghosts[0].lock_point.hz = 1500.0 ; .offset_hz = -10.0 ; receives.summary.swept_cw-1M-0p1ms/bn15-t1-a0.002/ghost1.captured = 8 ; .../ghost1.realizations = 10
+For ghost 0, the median reported \CNo{} after onset was \SI{37.8}{\dBHz} while the channel still tracked the ghost,
+with a lock statistic of 0.75. Once captured, it was \SI{43.7}{\dBHz} and 0.95.
+% src: review/results/s54_e3_capture.json : receives.summary.swept_cw-1M-0p1ms/bn15-t1-a0.002/ghost0.cn0_captured = 43.69498825073242 ; .cn0_on_ghost = 37.83613967895508 ; .lock_on_ghost = 0.74624964594841 ; .lock_captured = 0.9479371607303619 ; line_structure.families.swept_cw-1M-0p1ms.despread_spacing_hz = 1000.0 ; label = "exploratory, after scoring; decides nothing ..."
+A receiver tracking the jammer rather than the satellite would explain the enormous $r$, with \CNo{} and lock both
+looking healthy. No capture occurred anywhere in the calibration split (0 of 750 channels).
+% src: review/results/s55_e4cal_track.json : receives.channels = 750 ; computed: every receives.summary.<group>.captured = 0 (48 groups) ; label = "exploratory, after scoring; decides nothing"
+
+E7 tested this reading before accepting it. Its design and scorer were committed before its data, and it drew new
+realizations on segment A.
+% src: review/results/s58_e7.json : labels = ["conditional, exploratory; front-end premise unresolved", "design committed locally; no third-party timestamp", "new realizations on the development segment"]
+E7 moved the sweep's centre so that each ghost sat at a chosen distance $\delta$ from its nearest lock point. It also
+varied the level, used a period of \SI{0.1037}{ms} whose lines share no \SI{500}{Hz} grid, and added fast sweeps.
+% src: experiments/E7.yaml : comment, lines 5-10 (blocks shift, level, geometry, fast)
+The run had 165 units and 660 receives. Pocket SDR~\cite{pocketSdr} read every twin beside the baseline, and all gates
+passed.
+% src: run-summaries/E7/75f8534d44be/manifest.json : counts.units = 165 ; counts.receives = 660 ; counts.second_receives = 165 ; counts.gates_failed = 0
+Four questions decide (\cref{fig:e7}). Capture is confirmed only if all four hold. The reading is refuted if C1 or C2
+fails.
+% src: review/results/s58_e7.json : outcome.rule
+\begin{itemize}
+\item \emph{C1, where.} The captured carrier ends within $\pm\SI{0.5}{Hz}$ of a lock point in 156 of 173 receives
+(0.902, bar 0.9). Receives whose ghost sits within \SI{2}{Hz} of a lock point are set aside from C1 to C3. C1 holds.
+% src: review/results/s58_e7.json : questions.C1.within = 156 ; questions.C1.n = 173 ; questions.C1.share = 0.9017341040462428 ; thresholds.c1_tol_hz = 0.5 ; thresholds.on_lock_hz = 2.0 ; thresholds.c1_min_share = 0.9 ; questions.C1.status = "holds"
+\item \emph{C3, distance.} Capture falls with $|\delta|$: the maximum-likelihood logistic slope is $-0.0194$ per Hz,
+with $p = 10^{-4}$ from 9999 permutations clustered by unit.
+The capture fraction is 1.00 at 2 to \SI{15}{Hz} and 0.49 at 100 to \SI{250}{Hz}. It holds.
+% src: review/results/s58_e7.json : questions.C3.slope = -0.01937514642572431 ; thresholds.c3_permutations = 9999 ; questions.C3.p = 0.0001 ; questions.C3.bands[0].fraction = 1.0 ; questions.C3.bands[3].fraction = 0.4875 ; questions.C3.status = "holds"
+\item \emph{C4, geometry.} Without a lock grid there is no capture: 0 of 30, with a one-sided \SI{95}{\%}
+Clopper--Pearson upper bound~\cite{clopperPearson} of 0.095 against a bar of 0.2. It holds.
+% src: review/results/s58_e7.json : questions.C4.captured = 0 ; questions.C4.n = 30 ; questions.C4.upper = 0.09503385285530411 ; thresholds.c4_conf = 0.95 ; thresholds.c4_max = 0.2 ; questions.C4.status = "holds"
+\item \emph{C2, the code.} This question fails. The reading predicted that a captured channel loses the code: its
+replica stops at zero code Doppler and ends more than two chips from the ghost. 172 of 173 captured receives did so. It also predicted that a jammed channel that is \emph{not} captured keeps the code
+within one chip. Only 78 of 127 did (0.614, bar 0.9), and in the shift block only 13 of 60.
+% src: review/results/s58_e7.json : questions.C2.captured.passing = 172 ; .captured.n = 173 ; thresholds.c2_min_end_chips = 2.0 ; thresholds.c2_max_held_chips = 1.0 ; questions.C2.held.passing = 78 ; .held.n = 127 ; .held.share = 0.6141732283464567 ; thresholds.c2_min_share = 0.9 ; questions.C2.held_beside.by_block.shift.passing = 13 ; .shift.n = 60 ; questions.C2.status = "does not hold"
+\end{itemize}
+E7's outcome is \emph{refuted}.
+% src: review/results/s58_e7.json : outcome.outcome = "refuted" ; outcome.failed = ["C2"]
+The reading is refuted because C2 fails, and under the outcome rule the three questions that held confirm no part of
+it. They held narrowly or on little data: C1 at 0.902 against a bar of 0.9, and C4 on 0 of 30 receives at a single
+alternative period. E3's ridge therefore remains unexplained. The readings beside, which decide nothing, add the
+following:
+\begin{itemize}
+\item captured channels reported a median \SI{1.54}{dB} \emph{more} \CNo{} than their clean twins;
+\item $T = \SI{20}{ms}$ produced no capture;
+\item capture appeared at \SI{75}{\dBHz} (10 of 10) but not at 60 or \SI{65}{\dBHz} (0 of 10 each);
+\item Pocket SDR was captured on 8 of 330 ghost channels, all at a lock point.
+\end{itemize}
+% src: review/results/s58_e7.json : beside.C5.configs.bn15-t1-a0.002.cn0_minus_clean_median_db = 1.5419502258300781 ; beside.C6.groups.{clean,fast,geometry,level,shift}.captured = 0 ; beside.C7.levels.60.captured = 0 ; .60.evaluated = 10 ; .65.captured = 0 ; .65.evaluated = 10 ; .75.captured = 10 ; .75.evaluated = 10 ; beside.C10.captured = 8 ; beside.C10.receives = 330 ; beside.C10.captured_at_a_lock_point = 8
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{f10-20_e7_capture_questions.png}
+  \caption{E7's four deciding questions at the baseline. (a)~C3: captured fraction against the ghost's distance
+  $|\delta|$ to its nearest lock point of the shifted comb. (b)~C1: the captured carrier relative to its nearest lock
+  point. (c)~C2: code behaviour of captured receives (left) and of jammed receives that were not captured (right).
+  (d)~C4: capture without a lock grid. Outcome: refuted, because C2 does not hold. \labelA; \labelB; new realizations
+  on the development segment.}
+  \label{fig:e7}
+\end{figure*}

@@ -1,0 +1,53 @@
+\section{Derivation of P6 and P6$'$}
+\label{app:p6}
+
+\emph{Loop.} Normalise the signal amplitude to $A = 1$. In the replica frame the prompt of block $k$ is
+$P_k = e^{j(\theta_k - \psi_k)} + \eta_k e^{-j\psi_k}$, where $\theta$ is the true phase and $\psi$ the replica phase
+the correlator averages over the block. For small errors, its quadrature part is the linearised discriminator
+$d_k = u_k - \psi_k$, with input $u_k = \theta_k + n_k$, and its in-phase part is $1 + m_k$. The loop filter and the
+NCO form a linear time-invariant system from $u$ to the reported phase $\varphi$, with response $H_\varphi$, and from
+$u$ to $d$, with response $H_d$. Under GNSS-SDR's timing the replica ramps with the previous frequency, so
+$\psi_k = \varphi_k + \kappa T f_{k-1}$ with $\kappa = 1/2$. Hence $H_d \neq 1 - H_\varphi$ in general; the textbook
+loop has $\kappa = 0$, which gives $H_d = 1 - H_\varphi$. The interference part of the reported-phase error is
+$e_i = H_\varphi n$, whose variance is \eqref{eq:sigi}. The effective bandwidth
+$\Bneff = \tfrac12\int_{-1/2T}^{1/2T}|H_\varphi(f)|^2\,df$ is the noise gain of $H_\varphi$ expressed as a one-sided
+bandwidth. White quadrature noise of variance $1/(2T\,\CNo)$ per block then gives a phase variance of $\Bneff/\CNo$.
+
+\emph{Estimator.} M2M4 forms $M_2 = \langle|P|^2\rangle$ and $M_4 = \langle|P|^4\rangle$ over a buffer of $N$ prompts,
+then $\hat P_s = \sqrt{2M_2^2 - M_4}$, $\hat P_n = M_2 - \hat P_s$ and $\widehat{\CNo} = \hat P_s/(\hat P_n T)$. A
+component that is constant over the buffer is indistinguishable from signal, so only the variance \emph{within} the
+buffer is counted as noise. For a stationary process $x$ with spectrum $S_x$, the expected within-buffer variance of $N$
+consecutive samples is $\int (1 - |B_N(f)|^2) S_x(f)\,df$, where
+$|B_N(f)|^2 = |N^{-1}\sum_{k=0}^{N-1} e^{-j2\pi f k T}|^2 = \sin^2(\pi f N T)/[N^2\sin^2(\pi f T)]$. The interference enters the in-phase part as $m$ and the quadrature part
+as $H_d n$. If the two are uncorrelated (a circular disturbance, $S_m = S_n$, has no in-phase–quadrature coherence at
+non-zero beat), their within-buffer variances add, which gives \eqref{eq:ni}. The thermal term $N_w = 1/(T\,\CNo)$
+passes unchanged, and the estimator's finite-buffer bias at the true \CNo{} enters as a factor $b$, measured on clean
+runs. Substituting $\widehat{\CNo}$ into \eqref{eq:thermal} and adding the clean phase variance
+$\sigma^2_{\mathrm{clean}} = \Bneff/\CNo$ gives \eqref{eq:p6}.
+
+\emph{Limits.} Let $C = \CNo$ (linear), $B = \Bneff$, and let $s$ be the disturbance's per-quadrature power.
+\begin{itemize}
+\item \emph{Slow beat.} $H_\varphi \to 1$, $H_d \to 0$ and $|B_N|^2 \to 1$, so $\sigma^2_i \to s$, $N_i \to 0$ and
+$\widehat{\CNo} \to bC$. Then
+\begin{equation}
+  r_{\mathrm{slow}} = b\Bigl(1 + \frac{C s}{B}\Bigr)\frac{2CTb}{2CTb + 1},
+\end{equation}
+which grows as $Cs/B$. The disturbance is measured against the thermal phase variance $B/C$, and the \CNo{} the receiver
+reports cannot see it.
+\item \emph{Fast beat.} $H_\varphi \to 0$, $|H_d| \to 1$ and $|B_N|^2 \to 0$, so $\sigma^2_i \to 0$ and
+$N_i \to 2s$. Then
+\begin{equation}
+  r_{\mathrm{fast}} = \frac{2CTb^2}{(2CTs + 1)(2CTb + 2CTs + 1)},
+\end{equation}
+which falls below $b$ as $s$ grows: the reported \CNo{} drops for a disturbance the loop rejects.
+\end{itemize}
+Both expressions follow from \eqref{eq:thermal}--\eqref{eq:p6} in these limits.
+
+\emph{P6$'$.} With a data bit or secondary-code chip $D_k \in \{\pm1\}$ wiped off before the discriminator and the
+buffer, the Costas discriminator gives $\arctan(Q/I) \approx \varepsilon + D n$ and $|P|^2 \approx 1 + 2Dm$. The loop
+and the estimator therefore both see $D_k\eta_k$. If $D$ is independent of $\eta$, the spectrum of $D\eta$ is the
+circular convolution $S_\eta \circledast S_D$. For random bits held for $N_b$ blocks,
+$S_D(f) = N_b|B_{N_b}(f)|^2$, which has unit variance. A periodic code of $L$ chips with normalised DFT coefficients
+$c_j$ ($\sum|c_j|^2 = 1$) instead moves a beat $f_b$ to lines at $f_b + j/(LT)$ with powers $|c_j|^2$. Because
+\eqref{eq:sigi} and \eqref{eq:ni} are linear in the spectrum, P6$'$ sums the contributions of these lines. A pilot
+without a code has $D \equiv 1$, and P6$'$ reduces to P6.

@@ -1,0 +1,100 @@
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{C}{arrier}-phase processing weights each measurement by an uncertainty, and that uncertainty usually
+comes from the carrier-to-noise density ratio \CNo. The thermal-jitter law of the phase-locked loop~\cite{kaplanHegarty}
+and the SIGMA-$\varepsilon$ family of weight models~\cite{sigmaEps,sigmaEpsb,sigmaDelta} both map \CNo{} to a
+phase variance. Receivers also report carrier-phase uncertainty of their own, either derived from \CNo{} (GNSS-SDR's
+variance) or as a receiver-specific estimate (u-blox's \texttt{cpStdev}~\cite{ubloxM8b}). These mappings rest on an assumption: whatever
+degrades the phase also lowers the reported \CNo. Radio-frequency interference is exactly where that assumption is in
+doubt. A \CNo{} estimator sees interference through its own averaging~\cite{betzCN0,groves,falletti}, and the loop sees
+it through its closed-loop response. The two need not agree.
+
+Answering the question needs phase truth under interference, and real recordings have none. A recording of a jammed
+sky gives the receiver's output but not the error in it. A simulator gives the error but not a real front end, real
+satellites or real receiver code. This paper builds truth from public jamming recordings. It \emph{injects} known
+digital interference into clean prefixes of the recordings and receives each prefix twice, once clean and once
+jammed, through the same patched receiver. It also injects synthetic ``ghost'' satellites whose phase is known
+exactly. Ghost truth is exact for the disturbance that was injected; twin truth holds within the tolerance of an
+identity gate. Whether either is faithful to a real front end is a premise that we tested and could not resolve, and
+every truth-based result carries that label.
+
+Our contributions are:
+\begin{enumerate}
+\item A closed-form \emph{two-filter law} and its extension to data bits and secondary codes. We call them P6 and P6$'$,
+the names the project's records and figures use. The law predicts the
+mismatch $r$ between the true phase variance and the variance the reported \CNo{} implies, and explains how \CNo{} can
+stay flat while the phase error grows by orders of magnitude (\cref{sec:theory}).
+\item \emph{Twin-run and ghost truth} on public recordings with GNSS-SDR v0.0.22~\cite{gnssSdr}. It comes with integrity
+gates and write-once runs identified by the hash of their specification. Its own front-end gate failed twice, and two
+attempts to establish the front-end model did not succeed (\cref{sec:truth}).
+\item An \emph{in-phase-witness} estimator of the phase-error variance, calibrated on one segment, frozen, and tested on
+a held-out segment under pre-registered hypotheses (\cref{sec:models,sec:calibration,sec:setb}).
+\item A \emph{mechanism study} that finds a ridge of overconfidence under swept CW, larger than P6$'$ predicted. An
+exploratory reading of the ridge as carrier capture by the jammer's line comb was then \emph{refuted} by a
+pre-registered test, which leaves the ridge unexplained (\cref{sec:mechanism}).
+\end{enumerate}
+
+\emph{Experiments and hypotheses.} The work ran as a sequence of experiments, each fixed by a specification whose hash
+names its run. We keep the project's names for them, because the records and figures use them. E0b identified the
+receiver's tracking loops on clean data. E2 (three runs) and its addendum E2K built the truth and tested its front-end
+premise. E4 calibrated the in-phase witness on \emph{set A}, a set of interference configurations injected into
+\emph{segment A} of one recording, froze it, and tested it on the held-out \emph{set B}, injected into \emph{segment B}
+of another recording from the same campaign. E3 tested the mechanism of the mismatch, and E7 tested a reading of E3's
+result. \Cref{tab:hyp} states the seven pre-registered hypotheses in plain words; the project tested them as one
+family under Holm's correction.
+% src: experiments/E0b-fgi-A.yaml, E2-v2.yaml, E2K.yaml, E4-cal.yaml, E4-heldout.yaml, E3.yaml, E7.yaml : header comments ; registry/intervals.yaml : segments A (JT23_4.1.5) and B (JT23_16.1.1)
+
+\begin{table}[!t]
+  \centering
+  \caption{The pre-registered hypotheses, in plain words}
+  \label{tab:hyp}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.56\columnwidth}>{\raggedright\arraybackslash}p{0.30\columnwidth}@{}}
+    \toprule
+    & Claim & Tested in: outcome \\
+    \midrule
+    H1a & An audit of u-blox's reported phase uncertainty (cpStdev) and of \CNo{}-based models under real jamming &
+    data kept apart (GPL-3.0); not tested in the record \\
+    H1a$'$ & Its statement is in development notes this release does not hold & not tested \\
+    H1b & \CNo{}-based variance models are calibrated in noise but over-confident under structured interference & set B:
+    inconclusive \\
+    H2 & Structured interference produces a ridge of over-confidence while band-limited noise stays calibrated, and
+    changing the loop, the \CNo{} estimate or a CW's place among the code lines moves the ridge & E3, segment A:
+    supported, beside the record \\
+    H3 & The in-phase witness is calibrated, scores better than every deployable baseline, and is as sharp as the
+    thermal model on clean data & set B: falsified \\
+    H4 & The circularity diagnostic $\Lambda$ (\cref{sec:models}) detects non-circular disturbances & set B:
+    inconclusive \\
+    H5a & Time-differenced carrier-phase RAIM weighted by the witness keeps a nominal false-alarm rate and raises fewer
+    false alarms than with \CNo{}-based weights & set B: falsified \\
+    \midrule
+    E7 & A reading of E3's ridge as carrier capture, judged by four questions C1--C4; outside the Holm family & E7:
+    refuted \\
+    \bottomrule
+  \end{tabular}
+  % src: src/gnssaudit/experiments/e1a.py : docstring ("the audit of u-blox cpStdev and C/N0-based models under real jamming, UGE 1.6.4 (hypothesis H1a)") ; review/_setb_decide.py : FAMILY = ("H1a", "H1a′", "H1b", "H2", "H3", "H4", "H5a")
+  % src: review/results/s45_setb_score.json : decisions.{H1a,H1a′,H2}.outcome = "not tested" ; decisions.H1b.outcome = "inconclusive" ; decisions.H3.outcome = "falsified" ; decisions.H4.outcome = "inconclusive" ; decisions.H5a.outcome = "falsified" ; hypotheses.*.rule
+  % src: review/results/s50_e3.json : outcome = "supported" ; review/results/s53_holm_rerun.json : rerun.decisions.H2 ; review/results/s58_e7.json : outcome.outcome = "refuted"
+\end{table}
+
+The outcomes are mostly negative, and we report them as recorded.
+\begin{itemize}
+\item H1b was \emph{inconclusive} on the held-out set. In the tested classes two \CNo{} baselines were near nominal coverage and the
+receiver's own variance over-covered. Read beside the test, CW and slow interference cut the two baselines' coverage
+to 0.68--0.78 on the held-out recording, as they had on the calibration recording.
+\item H3 was \emph{falsified}. The witness scored marginally worse in pulsed
+CW, a decision that is exploratory under a post-freeze amendment. On the calibration split its gain was matched by a
+discriminator-only estimator built the same way, so it is credited to loop-aware estimation. The in-phase arm's own
+part is not shown: it won only in the slow class, at the band edge of the discriminator-only estimator.
+\item H4 was \emph{inconclusive}.
+\item H5a was \emph{falsified}, because the receiver's own
+variance, the most conservative comparator, raised no false alarms. The witness's false-alarm rate was nominal. No fault
+occurred, so detection was not tested.
+\end{itemize}
+After Holm's correction over seven hypotheses, every $p$ in the held-out record is 1, and H1a, H1a$'$ and H2 are
+``not tested'' there. H2 was \emph{supported} in its own experiment, E3, on the calibration recording, \emph{\labelB}, through
+a dated re-run of Holm's procedure that sits beside the held-out record. The theory, the code, every experiment
+specification and the scored results are public, as are the summaries of every run except the held-out one, whose
+scores and pinned scorer are released instead. The committed records reproduce every figure here.

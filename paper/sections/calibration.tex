@@ -1,0 +1,108 @@
+\section{Calibration Split and Freeze}
+\label{sec:calibration}
+
+\emph{Design.} The calibration split ran on segment A as 378 units: 368 jammed units across the disturbance classes,
+jamming levels and realizations of configuration set A, and 10 clean twins. Ninety of the jammed units also have a clean
+twin; the rest are scored on ghost truth alone.
+% src: computed: run-summaries/E4/632fbcf2cf02/summary.json : units has 378 entries
+Its rules were pre-registered in the project's local notes. The version the run pinned was committed at 02:12~UTC on
+9~November~2026, two and a half hours before the run started.
+% src: experiments/E4-cal.yaml : header comment, lines 1-3 ("pre-registered 4 Nov 2026")
+Its identity gate held in all 669 per-channel checks of the paired units, but its warm-up-lock gate failed on
+three units: one realization of the slow class whose scored ghost never locked during the warm-up.
+% src: run-summaries/E4/632fbcf2cf02/started.json : started_utc = "2026-11-09T04:43:47+00:00"
+% src: run-summaries/E4/632fbcf2cf02/summary.json : gates.G-identity[A].pairs = 669 ; gates.G-identity[A].failed = 0 ; gates.G-warmup-lock[A].passed = false ; gates.G-warmup-lock[A].units_failed (3 units, realization r13)
+As pre-registered, that failure would have left the split unscored.
+% src: review/results/s40_e4_cal.json : deviation.preregistered_verdict = "not scored: G-warmup-lock[A]"
+We excluded the three units after the first analysis output, which reported the gate failure. The record states
+that the exclusion was decided on 10~November~2026 before any score was read. It is a post-data deviation, and every
+result of the split carries it.
+% src: review/results/s40_e4_cal.json : deviation.label = "post-data exclusion of one realization whose scored ghost never locked at the warm-up, decided by the owner on 10 Nov 2026 before any score was read (D-57)"
+
+\emph{G4.} The gate on the witness compares $\LS(\IW) - \LS(\mathrm{B}k)$ per class against each deployable baseline,
+through the upper end $U_k$ of a \SI{95}{\%} crossed-bootstrap interval. Two versions of the rule exist.
+\begin{itemize}
+\item The \emph{amended} rule, which decides, was fixed on 4~November~2026, before data but after a simulated forecast
+had shown that it would pass. Noise must be non-inferior ($U_k < 0.02$ nats against each deployable baseline: B1, B2,
+B3, B3c and B5), and a strict majority of the structured classes must be won ($U_k < 0$). The 0.02-nat margin is not
+tight: it admits a Gaussian predictive too narrow by $r = 0.874$, whose \SI{95}{\%} interval covers 0.913 of the
+errors in a white-noise class.
+% src: review/results/s45_setb_score.json : c4.attribution.text ("the amended rule was chosen after a simulated forecast showed it would pass: amended before data on 4 Nov 2026 ... G4's non-inferiority margin of 0.02 nats admits a Gaussian predictive too narrow by r = 0.874, whose 95 % interval covers 0.913 of the errors in a white-noise class")
+\item The \emph{original} rule, reported beside, requires a strict majority of all classes to be won against the same baselines.
+\end{itemize}
+% src: review/results/s40_e4_cal.json : g4.verdicts.amended.rule_label = "amended before data on 4 Nov 2026 (owner, D-51), after a simulated forecast (s37 q7_g4_forecast)" ; rules.ni_margin_nats = 0.02
+G4 passed under both (\cref{fig:g4}).
+% src: review/results/s40_e4_cal.json : g4.verdicts.g4 = "pass" ; g4.verdicts.amended.passes = true ; g4.verdicts.original.passes = true
+Against B1, the upper ends were $+0.0021$ nats for noise, inside the margin, and $-0.675$, $-0.022$ and $-0.184$ for CW,
+swept CW and the slow class.
+% src: review/results/s40_e4_cal.json : g4.verdicts.upper_table.classes.noise.B1 = 0.0021164394726678596 ; .cw.B1 = -0.6747706795114513 ; .swept_cw.B1 = -0.022374608806755444 ; .slow.B1 = -0.18415806488819847
+Of the configurations searched, 12 were tied with the best, meaning their score was within one standard error of it.
+The simplest of these was selected and frozen:
+$W = \SI{2}{s}$, gate $z_g = 5$, low-pass at $4\Bneff$, no common-mode or amplitude step.
+% src: computed: review/results/s40_e4_cal.json : selection.tied has 13 entries (rule: review/s40_e4_cal.py, S(c) - S(best) <= se[c], simplest tied chosen) ; selection.chosen.key = "W2-gate5-fG4-off-off" ; selection.best = "W2-gate3-fG2-off-off"
+On this split, B1's constant was $C_i = \SI{0.0299}{m^2\,Hz}$.
+% src: review/results/s40_e4_cal.json : b1.c_i_m2hz = 0.029933695234672552
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{f10-9_g4_upper_ends.png}
+  \caption{G4 on the calibration split. For each class and baseline, the panels show the pooled mean
+  $\LS(\IW) - \LS(\mathrm{B}k)$ (below 0 favours the witness), its \SI{95}{\%} crossed-bootstrap interval, and the
+  interval's upper end $U_k$ (bar). G4 passes under the amended rule, which decides (noise non-inferior within
+  \SI{0.02}{nats}; structured classes won), and under the original rule, reported beside. B6 (hollow) is idealised and
+  enters the original rule only. Each $y$ axis is symmetric-log, linear within $\pm0.02$ nats. \labelA; post-data
+  exclusion of one realization whose scored ghost never locked during the warm-up, decided on 10~November~2026 before
+  any score was read.}
+  \label{fig:g4}
+\end{figure*}
+
+\emph{Readings beside G4.} These decide nothing. The witness's coverage was 0.938, 0.959, 0.944 and 0.945 for noise,
+CW, swept CW and the slow class.
+% src: review/results/s43_e4_beside.json : tost.classes.noise.c95 = 0.9376148582600196 ; .cw.c95 = 0.9586412512218964 ; .swept_cw.c95 = 0.9442888563049854 ; .slow.c95 = 0.9451290322580645
+The \CNo{} baselines B1, B3 and B3c covered only 0.75 to 0.77 in CW and 0.83 to 0.85 in the slow class, while the
+receiver's own variance, B2, covered every epoch.
+% src: review/results/s43_e4_beside.json : h1b.classes.cw.baselines.B1.c95 = 0.7616 ; h1b.classes.slow.baselines.B1.c95 = 0.8378 ; h1b.classes.{cw,slow}.baselines.B2.c95 = 1.0
+% src: review/results/s43_e4_beside.json : h1b.classes.cw.baselines.B3.c95 = 0.7523216031280547 ; .B3c.c95 = 0.7739736070381231 ; h1b.classes.slow.baselines.B3.c95 = 0.8281290322580646 ; .B3c.c95 = 0.8506774193548388
+The most informative reading came from an attribution study. Substituted for the witness, the discriminator-only
+estimator $V_d$ also passes G4 under both rules. Added as a baseline, it makes the witness \emph{fail} G4 under both.
+% src: review/results/s44_e4_attribution.json : verdicts_beside.disc_only_in_iw_slot.original = true ; .amended = true ; verdicts_beside.g4_with_disc_only.original = false ; .amended = false
+The gain over the \CNo{} baselines is therefore credited to estimating the error through the loop's own responses, and
+the in-phase arm's own part is not shown. The exception is the slow class, where the witness beat $V_d$
+($\LS$ difference $-0.055$ $[-0.060, -0.049]$); there, though, the slow \SI{2}{Hz} CW lies at $V_d$'s band edge, so the
+difference also reflects $V_d$'s regulariser.
+% src: review/results/s44_e4_attribution.json : classes.slow.disc_only.vs_iw.mean = -0.05460337647178409 ; .lo = -0.05992608353460811 ; .upper = -0.049184553198625705 ; .beside ("decides nothing") ; classes.slow.disc_only.caveat ("E4's slow 2 Hz CW lies at disc_only's band edge ... the slow class's IW - disc_only is about the regulariser's constants as well as the loop")
+
+\emph{$\Lambda$ and H5a on the split.} $\Lambda$ separated large phase-only disturbances from noise: the window AUC was
+0.999 for a \SI{0.6}{rad} phase screen and 0.976 for a \SI{0.875}{rad} common-mode oscillator phase. It did not
+separate small ones: 0.563 at \SI{0.1}{rad} and 0.535 at \SI{0.146}{rad}.
+% src: review/results/s41_e5_cal.json : endpoint.pairs.P1-N60.auc = 0.999106421647819 ; P3-N60.auc = 0.9759095651588584 ; P2-N50.auc = 0.5626981869240345 ; P4-N50.auc = 0.5354146168320889
+The mean, 0.768 [0.749, 0.786], was at or above the 0.75 bar, so $\Lambda$ was kept. The rule reads the point estimate;
+the interval includes 0.75.
+% src: review/results/s41_e5_cal.json : endpoint.drop_rule.rule ("Lambda is dropped from the method claims if the mean is below 0.75") ; .reason ("the mean window AUC 0.7683 is at or above 0.75") ; .dropped = false
+% src: review/results/s41_e5_cal.json : endpoint.mean.value = 0.7682821976407002 ; endpoint.mean.ci95 = [0.7485531726508189, 0.7857505986355539] ; endpoint.drop_rule.threshold = 0.75 ; endpoint.drop_rule.dropped = false
+H5a's code, run on the split as an exploratory reading, already pointed the way the held-out test would go. Over 12\,834
+fault-free epoch pairs, the witness gave 19 false alarms, against 556 for B1, 517 for B3c and 0 for B2.
+% src: review/results/s47_e6_cal.json : all.pairs.scored = 12834 ; all.pairs.faults = 0 ; all.comparators.B1.r_fa.n_iw = 19 ; all.comparators.B1.r_fa.n_cn0 = 556 ; all.comparators.B3c.r_fa.n_cn0 = 517 ; all.comparators.B2.r_fa.n_cn0 = 0 ; all.decision.falsified = true ; split = "calibration"
+
+\emph{The freeze.} The pre-registration record was drafted on 8~November and frozen at 22:47:52~UTC on
+10~November~2026.
+% src: registry/preregistration.yaml : drafted = 2026-11-08 ; at_freeze.frozen_utc = "2026-11-10T22:47:52+00:00"
+It pins:
+\begin{itemize}
+\item the witness configuration;
+\item the calibration split's analysis commits and result files, by SHA-256;
+\item the receiver image and patch set;
+\item the held-out manifest of seeds and draws, by SHA-256.
+\end{itemize}
+% src: registry/preregistration.yaml : at_freeze.iw_defaults ; at_freeze.analysis_commit ; at_freeze.e4_cal_results ; at_freeze.container ; heldout_manifest.sha256
+The record dates three changes made before the freeze.
+\begin{itemize}
+\item On 9~November, during the calibration run and before its data were read, keys were moved for a bookkeeping
+reason: a file cannot hold the hash of the commit that contains it.
+\item On 10~November, after the calibration split's first analysis output, a reserve rule for set B was added. It
+redraws any unit whose ghost fails warm-up lock, which answers the failure above.
+\item Later the same day, a decision extended that rule to any ghost, scored or not, before set B ran.
+\end{itemize}
+% src: registry/preregistration.yaml : comment, lines 11-17 (the 9 Nov amendment "during E4-cal and before any of its data were read"; the 10 Nov reserve rule "written after E4-cal's first analysis output (s40, ca1457c, 01:29:21 UTC) and before the freeze")
+The pre-registration was committed to the project's own repository. It has no third-party timestamp, and the notes it
+cites are not part of this release (\cref{sec:limits}).

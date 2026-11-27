@@ -1,0 +1,41 @@
+\section{Background and Related Work}
+\label{sec:background}
+
+\emph{\CNo-based phase variance.} The standard model of a PLL's thermal phase jitter, \eqref{eq:thermal} below, gives the
+variance from \CNo, the loop's noise bandwidth and the integration time, with a squaring-loss term for a Costas
+discriminator~\cite{kaplanHegarty,costas}. Digital loops depart from their analogue designs as $B_nT$ grows, so the
+bandwidth that enters this model is an effective one~\cite{stephensThomas}. Geodetic weight models express the same
+dependence empirically. SIGMA-$\varepsilon$ makes the variance proportional to $10^{-\CNo/10}$~\cite{sigmaEps}, and it
+was later extended~\cite{sigmaEpsb} and complemented by SIGMA-$\Delta$ for diffraction~\cite{sigmaDelta}.
+Elevation-dependent models~\cite{eulerGoad} and residual-adaptive variance estimation~\cite{mehra,mohamedSchwarz} are the
+common alternatives. Carrier-phase degradation that thermal noise does not explain is familiar from ionospheric
+scintillation, whose effect on accuracy and lock has to be assessed after the receiver's tracking loops~\cite{conker}.
+
+\emph{Estimating \CNo.} Receivers estimate \CNo{} from the prompt correlator over short buffers. The usual choices are the
+moment-based M2M4 estimator~\cite{pauluzziBeaulieu} and the narrowband–wideband power ratio (NWPR)~\cite{vanDierendonck}.
+Their bias and variance depend on the buffer length and the true \CNo~\cite{falletti}. Interference changes what they
+measure. When it is not white, a receiver's \CNo{} estimate can be biased~\cite{betzCN0}, and signal-to-noise
+measurement in high-interference environments needs care of its own~\cite{groves}. Recent work computes interference's
+impact on a specific receiver from its own front-end characteristics, and checks the computation on 210 recorded
+interference scenarios~\cite{heublein}.
+
+\emph{Interference.} Narrowband and CW interference, and their effect on code and carrier tracking, have long been
+analysed~\cite{ward1994,balaei,borioCW}. Civil jammers typically sweep a tone in frequency~\cite{mitch}; in-car jammers
+have been surveyed and modelled~\cite{kraus}; and their impact on consumer receivers and the ways to detect them have
+been reviewed~\cite{borioProcIEEE,dovisBook}. Geodetic receivers' carrier-phase solutions degrade under chirp
+jamming~\cite{bazec}. Detection and
+monitoring ask whether interference is present. Our question is narrower: given that it is, is the phase uncertainty the
+receiver would use still right?
+
+\emph{Truth.} Carrier-phase noise is usually assessed with two receivers on zero or short baselines under a clean
+sky~\cite{amiriSimkooei}, which also give its precision and its correlations~\cite{bona}. Under interference, simulators give exact truth but no real front end. Recordings give a
+real front end but no truth; recorded real-world interference has been replayed into standardised receiver
+tests~\cite{bhuiyanTest}. Time-differenced carrier phase at a known position~\cite{vanGraas,freda} gives the error
+increment but mixes it with the clock and the geometry. The twin runs used here keep a real recording, a real receiver
+binary and real satellites, and add exactly known disturbances and ghosts. They inherit one gap from the recording, its
+quantised front end, which \cref{sec:truth} could not close.
+
+\emph{Pre-registration.} Fixing hypotheses, decision rules and analysis code before the data that test them is standard
+practice in fields with a replication problem~\cite{nosek,munafo}, and it is still uncommon in GNSS measurement. We
+pre-registered the held-out test and both mechanism experiments, and we report every deviation and change that the records date. The
+pre-registration was committed locally, without a third-party timestamp, and we say so wherever it matters.

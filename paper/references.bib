@@ -1,0 +1,661 @@
+% references.bib -- verified bibliography for the gnss-audit preprint (IEEEtran).
+% Built 2026-11-16. Every entry below was checked against the record named in its
+% "% verified:" line. Fields that no authoritative record confirmed were left out;
+% caveats are in the CAVEAT lines. Holm (1979), the Euler spelling and the three extras were settled afterwards against
+% OpenAlex (api.openalex.org, no key), as their "% verified:" lines say.
+
+% ---------------------------------------------------------------- receivers, loops, C/N0
+
+% verified: https://us.artechhouse.com/Understanding-GPSGNSS-Principles-and-Applications-Third-Edition-P1871.aspx + https://api.crossref.org/works/10.1017/aer.2019.98 (review record: "Edited by E. D. Kaplan and C. J. Hegarty", ISBN) ; supports: kaplanHegarty (PLL thermal-noise jitter formula; third-order loop design) ; read: catalogue record
+@book{kaplanHegarty,
+  editor    = {Kaplan, Elliott D. and Hegarty, Christopher J.},
+  title     = {Understanding {GPS/GNSS}: Principles and Applications},
+  edition   = {3rd},
+  publisher = {Artech House},
+  year      = {2017},
+  isbn      = {978-1-63081-058-0}
+}
+
+% verified: https://api.crossref.org/works/10.1109/7.366295 ; supports: stephensThomas (effective noise bandwidth of a digital loop departs from the configured one as B_nT grows) ; read: catalogue record
+@article{stephensThomas,
+  author  = {Stephens, S. A. and Thomas, J. B.},
+  title   = {Controlled-root formulation for digital phase-locked loops},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  volume  = {31},
+  number  = {1},
+  pages   = {78--95},
+  year    = {1995},
+  doi     = {10.1109/7.366295}
+}
+
+% verified: https://api.crossref.org/works/10.1109/JRPROC.1956.275063 ; supports: costas (the Costas loop) ; read: catalogue record
+@article{costas,
+  author  = {Costas, John},
+  title   = {Synchronous communications},
+  journal = {Proceedings of the {IRE}},
+  volume  = {44},
+  number  = {12},
+  pages   = {1713--1718},
+  year    = {1956},
+  doi     = {10.1109/jrproc.1956.275063}
+}
+
+% verified: https://api.crossref.org/works/10.1109/26.871393 ; supports: pauluzziBeaulieu (the M2M4 estimator) ; read: catalogue record
+@article{pauluzziBeaulieu,
+  author  = {Pauluzzi, D. R. and Beaulieu, N. C.},
+  title   = {A comparison of {SNR} estimation techniques for the {AWGN} channel},
+  journal = {IEEE Transactions on Communications},
+  volume  = {48},
+  number  = {10},
+  pages   = {1681--1691},
+  year    = {2000},
+  doi     = {10.1109/26.871393}
+}
+
+% verified: https://api.crossref.org/works/10.1109/TAES.2011.5705684 ; supports: falletti (GNSS C/N0 estimators and their bias) ; read: catalogue record
+@article{falletti,
+  author  = {Falletti, Emanuela and Pini, Marco and {Lo Presti}, Letizia},
+  title   = {Low complexity carrier-to-noise ratio estimators for {GNSS} digital receivers},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  volume  = {47},
+  number  = {1},
+  pages   = {420--437},
+  year    = {2011},
+  doi     = {10.1109/taes.2011.5705684}
+}
+
+% verified: https://api.crossref.org/works/10.2514/5.9781600866388.0329.0407 + https://api.crossref.org/works/10.2514/4.866388 (editors, ISBN) ; supports: vanDierendonck (the NWPR C/N0 estimator) ; read: catalogue record
+% CAVEAT: the chapter's author is NOT in the Crossref record and the AIAA page refused automated access, so no author field is given.
+@incollection{vanDierendonck,
+  title     = {{GPS} receivers},
+  booktitle = {Global Positioning System: Theory and Applications, Volume {I}},
+  editor    = {{Spilker Jr.}, James J. and Axelrad, Penina and Parkinson, Bradford W. and Enge, Per},
+  publisher = {American Institute of Aeronautics and Astronautics},
+  address   = {Washington, DC},
+  pages     = {329--407},
+  year      = {1996},
+  isbn      = {978-1-56347-106-3},
+  doi       = {10.2514/5.9781600866388.0329.0407}
+}
+
+% verified: https://api.crossref.org/works/10.1002/j.2161-4296.2005.tb01734.x ; supports: groves (C/N0 measurement under interference) ; read: catalogue record
+@article{groves,
+  author  = {Groves, Paul D.},
+  title   = {{GPS} signal-to-noise measurement in weak signal and high-interference environments},
+  journal = {Navigation},
+  volume  = {52},
+  number  = {2},
+  pages   = {83--94},
+  year    = {2005},
+  doi     = {10.1002/j.2161-4296.2005.tb01734.x}
+}
+
+% ---------------------------------------------------------------- C/N0- and elevation-based weighting
+
+% verified: https://api.crossref.org/works/10.1007/PL00012765 + https://link.springer.com/article/10.1007/PL00012765 ; supports: sigmaEps (C/N0-based phase variance weighting) ; read: abstract
+@article{sigmaEps,
+  author  = {Hartinger, H. and Brunner, F. K.},
+  title   = {Variances of {GPS} phase observations: The {SIGMA}-$\varepsilon$ model},
+  journal = {GPS Solutions},
+  volume  = {2},
+  number  = {4},
+  pages   = {35--43},
+  year    = {1999},
+  doi     = {10.1007/pl00012765}
+}
+
+% verified: https://api.crossref.org/works/10.1186/BF03352281 + https://www.jstage.jst.go.jp/article/eps1998/52/10/52_10_777/_article/-char/en ; supports: sigmaEpsb (C/N0-based phase variance weighting, extended) ; read: abstract
+@article{sigmaEpsb,
+  author  = {Wieser, Andreas and Brunner, Fritz K.},
+  title   = {An extended weight model for {GPS} phase observations},
+  journal = {Earth, Planets and Space},
+  volume  = {52},
+  number  = {10},
+  pages   = {777--782},
+  year    = {2000},
+  doi     = {10.1186/bf03352281}
+}
+
+% verified: https://api.crossref.org/works/10.1007/s001900050242 + https://link.springer.com/article/10.1007/s001900050242 ; supports: sigmaDelta (C/N0-based phase variance weighting, template) ; read: abstract
+@article{sigmaDelta,
+  author  = {Brunner, F. K. and Hartinger, H. and Troyer, L.},
+  title   = {{GPS} signal diffraction modelling: The stochastic {SIGMA}-$\delta$ model},
+  journal = {Journal of Geodesy},
+  volume  = {73},
+  number  = {5},
+  pages   = {259--267},
+  year    = {1999},
+  doi     = {10.1007/s001900050242}
+}
+
+% verified: https://api.crossref.org/works/10.1007/BF00806368 + https://link.springer.com/article/10.1007/BF00806368 ; supports: eulerGoad (elevation-dependent weighting) ; read: abstract
+% CAVEAT: Crossref and the Springer landing page spell the first author "Eueler"; OpenAlex
+% (https://api.openalex.org/works/doi:10.1007/bf00806368) gives "Hans-Juergen Euler", which is used here.
+@article{eulerGoad,
+  author  = {Euler, Hans-Juergen and Goad, Clyde C.},
+  title   = {On optimal filtering of {GPS} dual frequency observations without using orbit information},
+  journal = {Bulletin G{\'e}od{\'e}sique},
+  volume  = {65},
+  number  = {2},
+  pages   = {130--143},
+  year    = {1991},
+  doi     = {10.1007/bf00806368}
+}
+
+% ---------------------------------------------------------------- interference and jammers
+
+% verified: https://www.ion.org/publications/abstract.cfm?articleID=195 ; supports: betzCN0 (interference biases the C/N0 that receivers report; spectral separation coefficient) ; read: abstract
+@inproceedings{betzCN0,
+  author    = {Betz, John W.},
+  title     = {Effect of partial-band interference on receiver estimation of {C/N$_0$}: Theory},
+  booktitle = {Proceedings of the 2001 National Technical Meeting of The Institute of Navigation},
+  address   = {Long Beach, CA},
+  month     = jan,
+  year      = {2001},
+  pages     = {817--828},
+  url       = {https://www.ion.org/publications/abstract.cfm?articleID=195}
+}
+
+% verified: https://api.crossref.org/works/10.1002/j.2161-4296.1994.tb01886.x ; supports: ward1994 (classic receiver interference effects) ; read: catalogue record
+@article{ward1994,
+  author  = {Ward, Phillip W.},
+  title   = {{GPS} receiver {RF} interference monitoring, mitigation, and analysis techniques},
+  journal = {Navigation},
+  volume  = {41},
+  number  = {4},
+  pages   = {367--392},
+  year    = {1994},
+  doi     = {10.1002/j.2161-4296.1994.tb01886.x}
+}
+
+% verified: https://api.crossref.org/works/10.1109/TAES.2009.5310308 ; supports: balaei (CW interference and C/N0) ; read: catalogue record
+@article{balaei,
+  author  = {Balaei, A. T. and Dempster, A. G. and {Lo Presti}, L.},
+  title   = {Characterization of the effects of {CW} and pulse {CW} interference on the {GPS} signal quality},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  volume  = {45},
+  number  = {4},
+  pages   = {1418--1431},
+  year    = {2009},
+  doi     = {10.1109/taes.2009.5310308}
+}
+
+% verified: https://www.ion.org/publications/abstract.cfm?articleID=9740 ; supports: mitch (swept/chirp civil jammers) ; read: abstract
+@inproceedings{mitch,
+  author    = {Mitch, Ryan H. and Dougherty, Ryan C. and Psiaki, Mark L. and Powell, Steven P. and O'Hanlon, Brady W. and Bhatti, Jahshan A. and Humphreys, Todd E.},
+  title     = {Signal characteristics of civil {GPS} jammers},
+  booktitle = {Proceedings of the 24th International Technical Meeting of the Satellite Division of The Institute of Navigation ({ION GNSS} 2011)},
+  address   = {Portland, OR},
+  month     = sep,
+  year      = {2011},
+  pages     = {1907--1919},
+  url       = {https://www.ion.org/publications/abstract.cfm?articleID=9740}
+}
+
+% verified: https://www.ion.org/publications/abstract.cfm?articleID=9605 ; supports: kraus (swept/chirp civil jammers) ; read: abstract
+@inproceedings{kraus,
+  author    = {Kraus, Thomas and Bauernfeind, Roland and Eissfeller, Bernd},
+  title     = {Survey of in-car jammers -- Analysis and modeling of the {RF} signals and {IF} samples (suitable for active signal cancelation)},
+  booktitle = {Proceedings of the 24th International Technical Meeting of the Satellite Division of The Institute of Navigation ({ION GNSS} 2011)},
+  address   = {Portland, OR},
+  month     = sep,
+  year      = {2011},
+  pages     = {430--435},
+  url       = {https://www.ion.org/publications/abstract.cfm?articleID=9605}
+}
+
+% verified: https://api.crossref.org/works/10.1109/JPROC.2016.2543266 ; supports: borioProcIEEE (jammer impact and detection) ; read: catalogue record
+@article{borioProcIEEE,
+  author  = {Borio, Daniele and Dovis, Fabio and Kuusniemi, Heidi and {Lo Presti}, Letizia},
+  title   = {Impact and detection of {GNSS} jammers on consumer grade satellite navigation receivers},
+  journal = {Proceedings of the {IEEE}},
+  volume  = {104},
+  number  = {6},
+  pages   = {1233--1245},
+  year    = {2016},
+  doi     = {10.1109/jproc.2016.2543266}
+}
+
+% verified: https://us.artechhouse.com/GNSS-Interference-Threats-Countermeasures-P1710.aspx + https://uk.artechhouse.com/GNSS-Interference-Threats-and-Countermeasures-P1704.aspx ; supports: dovisBook (interference monitoring overview) ; read: catalogue record
+@book{dovisBook,
+  author    = {Dovis, Fabio},
+  title     = {{GNSS} Interference Threats and Countermeasures},
+  publisher = {Artech House},
+  year      = {2015},
+  isbn      = {978-1-60807-810-3}
+}
+
+% verified: https://api.crossref.org/works/10.1109/TAES.2010.5417147 ; supports: borioCW (CW effects; optional) ; read: catalogue record
+@article{borioCW,
+  author  = {Borio, Daniele},
+  title   = {{GNSS} acquisition in the presence of continuous wave interference},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  volume  = {46},
+  number  = {1},
+  pages   = {47--60},
+  year    = {2010},
+  doi     = {10.1109/taes.2010.5417147}
+}
+
+% verified: https://api.crossref.org/works/10.1029/2000RS002604 ; supports: conker (phase-tracking jitter that C/N0 alone does not predict; scintillation analogue) ; read: abstract
+% CAVEAT: Radio Science article number is not in Crossref and the Wiley page refused automated access; pages omitted.
+@article{conker,
+  author  = {Conker, Robert S. and El-Arini, M. Bakry and Hegarty, Christopher J. and Hsiao, Thomas},
+  title   = {Modeling the effects of ionospheric scintillation on {GPS/Satellite-Based Augmentation System} availability},
+  journal = {Radio Science},
+  volume  = {38},
+  number  = {1},
+  year    = {2003},
+  doi     = {10.1029/2000rs002604}
+}
+
+% ---------------------------------------------------------------- truth sources, TDCP, RAIM, adaptive filtering
+
+% verified: https://api.crossref.org/works/10.1007/PL00012839 + https://link.springer.com/article/10.1007/PL00012839 ; supports: bona (zero-baseline noise assessment as a truth source) ; read: abstract
+@article{bona,
+  author  = {Bona, Peter},
+  title   = {Precision, cross correlation, and time correlation of {GPS} phase and code observations},
+  journal = {GPS Solutions},
+  volume  = {4},
+  number  = {2},
+  pages   = {3--13},
+  year    = {2000},
+  doi     = {10.1007/pl00012839}
+}
+
+% verified: https://api.crossref.org/works/10.1007/s10291-006-0026-8 + https://link.springer.com/article/10.1007/s10291-006-0026-8 (issue date January 2007) ; supports: amiriSimkooei (stochastic-model assessment) ; read: abstract
+@article{amiriSimkooei,
+  author  = {Amiri-Simkooei, A. R. and Tiberius, C. C. J. M.},
+  title   = {Assessing receiver noise using {GPS} short baseline time series},
+  journal = {GPS Solutions},
+  volume  = {11},
+  number  = {1},
+  pages   = {21--35},
+  year    = {2007},
+  doi     = {10.1007/s10291-006-0026-8}
+}
+
+% verified: https://api.crossref.org/works/10.1002/j.2161-4296.2004.tb00359.x ; supports: vanGraas (TDCP) ; read: catalogue record
+@article{vanGraas,
+  author  = {{van Graas}, Frank and Soloviev, Andrey},
+  title   = {Precise velocity estimation using a stand-alone {GPS} receiver},
+  journal = {Navigation},
+  volume  = {51},
+  number  = {4},
+  pages   = {283--292},
+  year    = {2004},
+  doi     = {10.1002/j.2161-4296.2004.tb00359.x}
+}
+
+% verified: https://api.crossref.org/works/10.1007/s10291-014-0425-1 ; supports: freda (TDCP) ; read: catalogue record
+@article{freda,
+  author  = {Freda, Pierluigi and Angrisano, Antonio and Gaglione, Salvatore and Troisi, Salvatore},
+  title   = {Time-differenced carrier phases technique for precise {GNSS} velocity estimation},
+  journal = {GPS Solutions},
+  volume  = {19},
+  number  = {2},
+  pages   = {335--341},
+  year    = {2015},
+  doi     = {10.1007/s10291-014-0425-1}
+}
+
+% verified: https://api.crossref.org/works/10.1002/j.2161-4296.1992.tb02278.x ; supports: brownRAIM (RAIM) ; read: catalogue record
+@article{brownRAIM,
+  author  = {Brown, R. Grover},
+  title   = {A baseline {GPS} {RAIM} scheme and a note on the equivalence of three {RAIM} methods},
+  journal = {Navigation},
+  volume  = {39},
+  number  = {3},
+  pages   = {301--316},
+  year    = {1992},
+  doi     = {10.1002/j.2161-4296.1992.tb02278.x}
+}
+
+% verified: https://api.crossref.org/works/10.1109/TAC.1970.1099422 ; supports: mehra (residual-adaptive variance estimation) ; read: catalogue record
+@article{mehra,
+  author  = {Mehra, R.},
+  title   = {On the identification of variances and adaptive {Kalman} filtering},
+  journal = {IEEE Transactions on Automatic Control},
+  volume  = {15},
+  number  = {2},
+  pages   = {175--184},
+  year    = {1970},
+  doi     = {10.1109/tac.1970.1099422}
+}
+
+% verified: https://api.crossref.org/works/10.1007/s001900050236 ; supports: mohamedSchwarz (residual-adaptive variance estimation in GNSS) ; read: catalogue record
+@article{mohamedSchwarz,
+  author  = {Mohamed, A. H. and Schwarz, K. P.},
+  title   = {Adaptive {Kalman} filtering for {INS/GPS}},
+  journal = {Journal of Geodesy},
+  volume  = {73},
+  number  = {4},
+  pages   = {193--203},
+  year    = {1999},
+  doi     = {10.1007/s001900050236}
+}
+
+% ---------------------------------------------------------------- nonlinear PLL theory
+
+% verified: https://api.crossref.org/works/10.1109/PROC.1963.2686 ; supports: viterbi (Tikhonov phase-error density; cycle-slip time) ; read: catalogue record
+@article{viterbi,
+  author  = {Viterbi, A. J.},
+  title   = {Phase-locked loop dynamics in the presence of noise by {Fokker-Planck} techniques},
+  journal = {Proceedings of the {IEEE}},
+  volume  = {51},
+  number  = {12},
+  pages   = {1737--1753},
+  year    = {1963},
+  doi     = {10.1109/proc.1963.2686}
+}
+
+% verified: https://api.crossref.org/works/10.1109/TIT.1973.1055069 (Crossref record of C. Cahn's 1973 IEEE T-IT review titled "Review of 'Synchronization Systems in Communication and Control' (Lindsey, W. C.; 1972)") ; supports: lindsey (Tikhonov phase-error density; cycle-slip time) ; read: catalogue record
+% CAVEAT: no publisher or DOI record for the book itself; the publisher is omitted (see report.md).
+@book{lindsey,
+  author = {Lindsey, W. C.},
+  title  = {Synchronization Systems in Communication and Control},
+  year   = {1972}
+}
+
+% ---------------------------------------------------------------- scoring, calibration, inference
+
+% verified: https://api.crossref.org/works/10.1198/016214506000001437 ; supports: gneitingRaftery (the log score and CRPS) ; read: catalogue record
+@article{gneitingRaftery,
+  author  = {Gneiting, Tilmann and Raftery, Adrian E.},
+  title   = {Strictly proper scoring rules, prediction, and estimation},
+  journal = {Journal of the American Statistical Association},
+  volume  = {102},
+  number  = {477},
+  pages   = {359--378},
+  year    = {2007},
+  doi     = {10.1198/016214506000001437}
+}
+
+% verified: https://api.crossref.org/works/10.1111/j.1467-9868.2007.00587.x ; supports: gneitingCalib (coverage and PIT calibration) ; read: abstract
+@article{gneitingCalib,
+  author  = {Gneiting, Tilmann and Balabdaoui, Fadoua and Raftery, Adrian E.},
+  title   = {Probabilistic forecasts, calibration and sharpness},
+  journal = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
+  volume  = {69},
+  number  = {2},
+  pages   = {243--268},
+  year    = {2007},
+  doi     = {10.1111/j.1467-9868.2007.00587.x}
+}
+
+% verified: https://api.openalex.org/works?search=simple%20sequentially%20rejective%20multiple%20test%20procedure (record: Holm, Sture; Scandinavian Journal of Statistics 6, 65-70, 1979) ; supports: holm (Holm's step-down procedure) ; read: catalogue record
+% CAVEAT: the record lists DOI 10.2307/4615733, but doi.org returns 404 for it (checked 2026-11-16), so no DOI is given; the issue number is not in the record.
+@article{holm,
+  author  = {Holm, Sture},
+  title   = {A simple sequentially rejective multiple test procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  pages   = {65--70},
+  year    = {1979}
+}
+
+% verified: https://api.crossref.org/works/10.1007/BF01068419 ; supports: schuirmann (TOST) ; read: catalogue record
+@article{schuirmann,
+  author  = {Schuirmann, Donald J.},
+  title   = {A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability},
+  journal = {Journal of Pharmacokinetics and Biopharmaceutics},
+  volume  = {15},
+  number  = {6},
+  pages   = {657--680},
+  year    = {1987},
+  doi     = {10.1007/bf01068419}
+}
+
+% verified: https://api.crossref.org/works/10.1111/j.2517-6161.1992.tb01876.x ; supports: hallBoot (the interval used: review/_setb_stats.py cites "Hall's (1992) skewness correction", g(x) = x + a x^2 + a^2 x^3/3 + b) ; read: abstract
+@article{hallBoot,
+  author  = {Hall, Peter},
+  title   = {On the removal of skewness by transformation},
+  journal = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
+  volume  = {54},
+  number  = {1},
+  pages   = {221--228},
+  year    = {1992},
+  doi     = {10.1111/j.2517-6161.1992.tb01876.x}
+}
+
+% verified: https://api.crossref.org/works/10.1214/07-AOAS122 ; supports: owenCrossed (the crossed bootstrap; src/gnssaudit/eval/bootstrap.py cites "the pigeonhole bootstrap, Owen 2007") ; read: abstract
+@article{owenCrossed,
+  author  = {Owen, Art B.},
+  title   = {The pigeonhole bootstrap},
+  journal = {The Annals of Applied Statistics},
+  volume  = {1},
+  number  = {2},
+  pages   = {386--411},
+  year    = {2007},
+  doi     = {10.1214/07-aoas122}
+}
+
+% verified: https://api.crossref.org/works/10.1093/biomet/26.4.404 ; supports: clopperPearson (exact binomial bound) ; read: catalogue record
+@article{clopperPearson,
+  author  = {Clopper, C. J. and Pearson, E. S.},
+  title   = {The use of confidence or fiducial limits illustrated in the case of the binomial},
+  journal = {Biometrika},
+  volume  = {26},
+  number  = {4},
+  pages   = {404--413},
+  year    = {1934},
+  doi     = {10.1093/biomet/26.4.404}
+}
+
+% verified: https://api.crossref.org/works/10.1214/aos/1193342380 ; supports: leCam (the two-point lower bound; review/s13_lecam_bound.py names "Le Cam's two-point bound" but cites no work) ; read: abstract
+@article{leCam,
+  author  = {LeCam, L.},
+  title   = {Convergence of estimates under dimensionality restrictions},
+  journal = {The Annals of Statistics},
+  volume  = {1},
+  number  = {1},
+  pages   = {38--53},
+  year    = {1973},
+  doi     = {10.1214/aos/1193342380}
+}
+
+% verified: https://api.crossref.org/works/10.1007/978-1-4612-1880-7_29 + https://api.crossref.org/works/10.1007/978-1-4612-1880-7 (editors) ; supports: leCam (the two-point lower bound, in its total-variation form) ; read: catalogue record
+@incollection{leCamb,
+  author    = {Yu, Bin},
+  title     = {Assouad, {Fano}, and {Le Cam}},
+  booktitle = {Festschrift for {Lucien Le Cam}},
+  editor    = {Pollard, David and Torgersen, Erik and Yang, Grace L.},
+  publisher = {Springer New York},
+  address   = {New York, NY},
+  pages     = {423--435},
+  year      = {1997},
+  doi       = {10.1007/978-1-4612-1880-7_29}
+}
+
+% verified: https://api.crossref.org/works/10.1073/pnas.1708274114 ; supports: nosek (pre-registration) ; read: abstract
+@article{nosek,
+  author  = {Nosek, Brian A. and Ebersole, Charles R. and DeHaven, Alexander C. and Mellor, David T.},
+  title   = {The preregistration revolution},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {115},
+  number  = {11},
+  pages   = {2600--2606},
+  year    = {2018},
+  doi     = {10.1073/pnas.1708274114}
+}
+
+% verified: https://api.crossref.org/works/10.1038/s41562-016-0021 + https://www.nature.com/articles/s41562-016-0021 ; supports: munafo (pre-registration) ; read: full text
+@article{munafo,
+  author  = {Munaf{\`o}, Marcus R. and Nosek, Brian A. and Bishop, Dorothy V. M. and Button, Katherine S. and Chambers, Christopher D. and {Percie du Sert}, Nathalie and Simonsohn, Uri and Wagenmakers, Eric-Jan and Ware, Jennifer J. and Ioannidis, John P. A.},
+  title   = {A manifesto for reproducible science},
+  journal = {Nature Human Behaviour},
+  volume  = {1},
+  number  = {1},
+  note    = {Art. no. 0021},
+  year    = {2017},
+  doi     = {10.1038/s41562-016-0021}
+}
+
+% ---------------------------------------------------------------- receivers used, data, standards
+
+% verified: https://www.ion.org/publications/abstract.cfm?articleID=9640 ; supports: gnssSdr (the receiver) ; read: abstract
+@inproceedings{gnssSdr,
+  author    = {Fernandez-Prades, Carles and Arribas, Javier and Closas, Pau and Aviles, Carlos and Esteve, Luis},
+  title     = {{GNSS-SDR}: An open source tool for researchers and developers},
+  booktitle = {Proceedings of the 24th International Technical Meeting of the Satellite Division of The Institute of Navigation ({ION GNSS} 2011)},
+  address   = {Portland, OR},
+  month     = sep,
+  year      = {2011},
+  pages     = {780--794},
+  url       = {https://www.ion.org/publications/abstract.cfm?articleID=9640}
+}
+
+% verified: https://zenodo.org/api/records/23182959 + https://doi.org/10.5281/zenodo.23182959 (DataCite via content negotiation) ; supports: gnssSdrSw (the exact version used, v0.0.22) ; read: catalogue record
+@misc{gnssSdrSw,
+  author       = {Fern{\'a}ndez-Prades, Carles and Arribas, Javier and Majoral, Marc and Guerrero, Xavier and Alagar, Marcus and Araujo, Gabriel and Arnold, Anthony and Avil{\'e}s, Carlos and Branzanti, Mara and Castillo-Ag{\"u}ero, V{\'i}ctor and Cebri{\'a}n-Juan, {\'A}lvaro and Cecilia-Luque, Andr{\'e}s and Esteve, Luis and Fabra, Fran and Favreau, Mathieu and Fehr, Daniel and {Ghionoiu Martinez}, Cesare and Gupta, Piyush and LaMountain, Gerald and Lenhart, Malte and Melton, Jim and Miralles, Damian and Molina, Marc and Mu{\~n}oz, Rodrigo and O'Driscoll, Cillian and P{\"a}{\"a}kk{\"o}nen, Into and Pereira, Pedro and {P{\'e}rez Riega}, Irene and Pubill, David and Ramos, Antonio and Shin, En and Schindehette, Josh and Silberman, Will and Tonetto, Leonardo and {van der Linden}, Stefan},
+  title        = {{GNSS-SDR}},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.23182959}},
+  year         = {2026},
+  doi          = {10.5281/zenodo.23182959},
+  note         = {{Zenodo}, software. Version v0.0.22 (released 2026-10-04), GPL-3.0-or-later. Accessed 2026-11-16}
+}
+
+% verified: https://api.github.com/repos/tomojitakasu/PocketSDR + https://api.github.com/repos/tomojitakasu/PocketSDR/commits/23c91c732365a3668d303656de95a36e7604b58a + README.md at that commit ; supports: pocketSdr (the second receiver) ; read: full text (README)
+@misc{pocketSdr,
+  author       = {Takasu, Tomoji},
+  title        = {{Pocket SDR}: An Open-Source {GNSS SDR}},
+  howpublished = {\url{https://github.com/tomojitakasu/PocketSDR}},
+  year         = {2026},
+  note         = {Software, ver. 0.22 (README), commit 23c91c732365a3668d303656de95a36e7604b58a of 2026-11-13. Accessed 2026-11-16}
+}
+
+% verified: https://doi.org/10.23729/fd-06d27736-45cb-3ca2-aff8-725d42c6caeb (DataCite record via content negotiation; resolves to https://etsin.fairdata.fi/dataset/2eee8cfd-db00-4e46-bd62-d7632c09c700) ; supports: fgiJammer (the recordings) ; read: catalogue record
+@misc{fgiJammer,
+  author       = {Liaquat, Muwahida and Bhuiyan, Mohammad Zahidul H. and Islam, Saiful},
+  title        = {{FGI Jammer Test 2023 Repository}},
+  howpublished = {\url{https://doi.org/10.23729/fd-06d27736-45cb-3ca2-aff8-725d42c6caeb}},
+  year         = {2025},
+  doi          = {10.23729/fd-06d27736-45cb-3ca2-aff8-725d42c6caeb},
+  note         = {Dataset, FGI Dept. of Navigation and positioning; CC BY 4.0. No version in the DOI record. Accessed 2026-11-16}
+}
+
+% verified: https://doi.org/10.23729/7a648509-2ca8-4a7d-8223-0b429182f857 (DataCite record via content negotiation; resolves to https://etsin.fairdata.fi/dataset/367379a8-7d78-4b08-91f0-8027ce7a621b) ; supports: fgiSpoof (the L5 recording) ; read: catalogue record
+@misc{fgiSpoof,
+  author       = {Islam, Saiful and Bhuiyan, Mohammad Zahidul H. and Liaquat, Muwahida and P{\"a}{\"a}kk{\"o}nen, Into and Kaasalainen, Sanna},
+  title        = {{FGI's GNSS Spoofing Dataset Repository (FGI-SpoofRepo)}},
+  howpublished = {\url{https://doi.org/10.23729/7a648509-2ca8-4a7d-8223-0b429182f857}},
+  year         = {2024},
+  doi          = {10.23729/7a648509-2ca8-4a7d-8223-0b429182f857},
+  note         = {Dataset, FGI Dept. of Navigation and positioning; licence URI CC BY 4.0. No version in the DOI record. Accessed 2026-11-16}
+}
+
+% verified: https://api.crossref.org/works/10.1007/s10291-024-01719-2 ; supports: fgiSpoof (the paper the dataset record asks users to cite) ; read: abstract
+@article{fgiSpoofb,
+  author  = {Islam, Saiful and Bhuiyan, Mohammad Zahidul H. and Liaquat, Muwahida and P{\"a}{\"a}kk{\"o}nen, Into and Kaasalainen, Sanna},
+  title   = {An open {GNSS} spoofing data repository: Characterization and impact analysis with {FGI-GSRx} open-source software-defined receiver},
+  journal = {GPS Solutions},
+  volume  = {28},
+  number  = {4},
+  note    = {Art. no. 176},
+  year    = {2024},
+  doi     = {10.1007/s10291-024-01719-2}
+}
+
+% verified: https://www.gps.gov/interface-control-documents-icds-interface-specifications-iss + https://www.gps.gov/sites/default/files/2025-07/IS-GPS-200N.pdf ; supports: isGps200 (the C/A signal) ; read: full text
+@techreport{isGps200,
+  title       = {{NAVSTAR GPS Space Segment/Navigation User Segment Interfaces}},
+  institution = {U.S. Space Force, Space Systems Command, Military Communications \& Positioning, Navigation, Timing Directorate},
+  type        = {Interface Specification},
+  number      = {IS-GPS-200N},
+  month       = aug,
+  year        = {2022},
+  url         = {https://www.gps.gov/sites/default/files/2025-07/IS-GPS-200N.pdf},
+  note        = {Revision N (document date 1 Aug. 2022; listed 22 Aug. 2022). IRN-IS-200N-003 (19 Jan. 2024) and IRN-IS-200N-004 (16 Jun. 2026) are listed beside it. Accessed 2026-11-16}
+}
+
+% verified: https://www.gps.gov/interface-control-documents-icds-interface-specifications-iss + https://www.gps.gov/sites/default/files/2025-07/IS-GPS-705J.pdf ; supports: isGps705 (the L5 signal; the code names IS-GPS-705J 3.3.2.2 and Table 3-Ia) ; read: full text
+@techreport{isGps705,
+  title       = {{Navstar GPS Space Segment/User Segment L5 Interfaces}},
+  institution = {U.S. Space Force, Space Systems Command, Military Communications \& Positioning, Navigation, Timing Directorate},
+  type        = {Interface Specification},
+  number      = {IS-GPS-705J},
+  month       = aug,
+  year        = {2022},
+  url         = {https://www.gps.gov/sites/default/files/2025-07/IS-GPS-705J.pdf},
+  note        = {Revision J (document date 1 Aug. 2022; listed 22 Aug. 2022). IRN-IS-705J-003 (19 Jan. 2024) and IRN-IS-705J-004 (16 Jun. 2026) are listed beside it. Accessed 2026-11-16}
+}
+
+% verified: https://www.gsc-europa.eu/news/os-sis-icd-update-just-released + https://www.gsc-europa.eu/sites/default/files/sites/all/files/Galileo_OS_SIS_ICD_v2.2.pdf ; supports: galileoOsIcd (E1 signal, secondary codes) ; read: full text
+@techreport{galileoOsIcd,
+  title       = {{Galileo Open Service Signal-in-Space Interface Control Document (OS SIS ICD)}},
+  institution = {European Union},
+  type        = {Interface Control Document},
+  number      = {Issue 2.2},
+  month       = nov,
+  year        = {2025},
+  url         = {https://www.gsc-europa.eu/sites/default/files/sites/all/files/Galileo_OS_SIS_ICD_v2.2.pdf},
+  note        = {Accessed 2026-11-16}
+}
+
+% verified: https://content.u-blox.com/sites/default/files/products/documents/u-blox8-M8_ReceiverDescrProtSpec_UBX-13003221.pdf ; supports: ubloxM8 (B4: UBX-RXM-RAWX cpStdev) ; read: full text
+@manual{ubloxM8,
+  title        = {u-blox 8 / u-blox {M8} Receiver Description Including Protocol Specification},
+  organization = {u-blox AG},
+  month        = jan,
+  year         = {2023},
+  url          = {https://content.u-blox.com/sites/default/files/products/documents/u-blox8-M8_ReceiverDescrProtSpec_UBX-13003221.pdf},
+  note         = {Document UBX-13003221, revision R28 (30 Jan. 2023), protocol versions 15--23.01. UBX-RXM-RAWX cpStdev: 0.004 cycles per step, raw 0x0F invalid. Accessed 2026-11-16}
+}
+
+% verified: https://content.u-blox.com/sites/default/files/documents/u-blox-F9-HPG-1.32_InterfaceDescription_UBX-22008968.pdf ; supports: ubloxM8 (B4: UBX-RXM-RAWX cpStdev, as decoded by src/gnssaudit/io/ubx.py, which names the u-blox F9 interface description; the UGE data are ZED-F9P) ; read: full text
+@manual{ubloxM8b,
+  title        = {u-blox {F9} {HPG} 1.32 Interface Description},
+  organization = {u-blox AG},
+  month        = may,
+  year         = {2022},
+  url          = {https://content.u-blox.com/sites/default/files/documents/u-blox-F9-HPG-1.32_InterfaceDescription_UBX-22008968.pdf},
+  note         = {Document UBX-22008968, revision R01 (2 May 2022), protocol version 27.31, ZED-F9P. UBX-RXM-RAWX cpStdev: 0.004 cycles per step, raw 0x0F invalid. Accessed 2026-11-16}
+}
+
+% verified: https://api.crossref.org/works/10.1007/978-3-319-42928-1_33 + https://api.crossref.org/works/10.1007/978-3-319-42928-1 (editors) ; supports: igs (broadcast ephemerides) ; read: catalogue record
+@incollection{igs,
+  author    = {Johnston, Gary and Riddell, Anna and Hausler, Grant},
+  title     = {The {International GNSS Service}},
+  booktitle = {Springer Handbook of Global Navigation Satellite Systems},
+  editor    = {Teunissen, Peter J. G. and Montenbruck, Oliver},
+  publisher = {Springer International Publishing},
+  address   = {Cham},
+  pages     = {967--982},
+  year      = {2017},
+  doi       = {10.1007/978-3-319-42928-1_33}
+}
+
+% ---------------------------------------------------------------- related work on interference testing
+
+% verified: https://api.crossref.org/works/10.3390/s19061276 ; supports: bhuiyanTest (injecting recorded real-world interference into standardized receiver tests) ; read: abstract
+@article{bhuiyanTest,
+  author  = {Bhuiyan, Mohammad Zahidul H. and Ferrara, Nunzia Giorgia and Hashemi, Amin and Thombre, Sarang and Pattinson, Michael and Dumville, Mark},
+  title   = {Impact analysis of standardized {GNSS} receiver testing against real-world interferences detected at live monitoring sites},
+  journal = {Sensors},
+  volume  = {19},
+  number  = {6},
+  note    = {Art. no. 1276},
+  year    = {2019},
+  doi     = {10.3390/s19061276}
+}
+
+% verified: https://api.crossref.org/works/10.3390/s20030814 ; supports: bazec (carrier-phase solutions of geodetic receivers under chirp jamming) ; read: abstract
+@article{bazec,
+  author  = {Ba{\v{z}}ec, Matej and Dimc, Franc and Pavlov{\v{c}}i{\v{c}}-Pre{\v{s}}eren, Polona},
+  title   = {Evaluating the vulnerability of several geodetic {GNSS} receivers under chirp signal {L1/E1} jamming},
+  journal = {Sensors},
+  volume  = {20},
+  number  = {3},
+  note    = {Art. no. 814},
+  year    = {2020},
+  doi     = {10.3390/s20030814}
+}
+
+% verified: https://export.arxiv.org/api/query?id_list=2606.18196 ; supports: heublein (receiver-aware prediction of the C/N0 loss under interference, checked against measurements) ; read: abstract
+@misc{heublein,
+  author       = {Heublein, Lucas and Benschuh, Fabian and R{\"u}gamer, Alexander and Ott, Felix},
+  title        = {Receiver-aware analysis and verification of the spectral separation coefficient under interference-induced degradation},
+  howpublished = {\url{https://arxiv.org/abs/2606.18196}},
+  year         = {2026},
+  note         = {arXiv:2606.18196v2 [eess.SP], preprint}
+}

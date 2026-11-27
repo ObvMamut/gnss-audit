@@ -1,0 +1,38 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+\CNo{} can stay flat while the carrier phase degrades, and the two-filter law says when: when the despread disturbance
+falls inside the loop's bandwidth but varies too slowly for the \CNo{} estimator's buffer to count it as noise. The law
+matched closed-loop simulation over 56 cells. Its data-bit form ranks C/A, Galileo E1 and GPS L5 correctly on the
+receiver binary, but it is only a guide where the mismatch is near one. In a mechanism experiment, a ridge of
+overconfidence appeared under swept CW and band-limited noise stayed calibrated. Changing the integration time or the
+\CNo{} estimator changed the ridge's height. Its largest values, $\log_{10} r$ of 8 to 10 under one \SI{1}{MHz} sweep,
+were not predicted by P6$'$. They grow with the scoring window and come with the carrier leaving the satellite. A
+capture reading of them was refuted, so they remain unexplained.
+
+The held-out test did not show that the remedy proposed here works. The in-phase witness was falsified against simple
+\CNo{} baselines, by a small margin in one class and under a post-freeze amendment. Its gain on the calibration split
+belongs to loop-aware estimation. The in-phase arm's own part is not shown: it won only in the slow class, where the
+comparison sits at the discriminator-only estimator's band edge. Nor did the held-out
+test settle the question we began with. In the classes H1b tested, two \CNo{} baselines were close to nominal coverage.
+Beside the test, CW and slow interference cut their coverage to 0.68--0.78 on the held-out recording and to 0.76--0.85
+on the calibration recording, which is the kind of overconfidence the question is about.
+% src: review/results/s45_setb_score.json : hypotheses.H1b.beside.classes.{cw,slow,slow_cw_0p1}.models.{B1,B3c}.c95 (0.679-0.781) ; review/results/s43_e4_beside.json : h1b.classes.{cw,slow}.baselines.{B1,B3c}.c95 (0.7616-0.8507)
+Every truth-based result here is \emph{\labelA}; those of the mechanism
+experiments are also \emph{\labelB}. Better truth would come from recordings with a documented front end, or from
+hardware-in-the-loop injection before quantisation, and that is the most useful next step.
+
+\section*{Declarations}
+
+\emph{Data and code availability.} The code, experiment specifications, run summaries, study results and figures are at
+\repo, under the MIT licence. The recordings are public~\cite{fgiJammer,fgiSpoof} under CC-BY-4.0.
+% src: CITATION.cff : license = MIT ; registry/datasets.yaml : datasets[0].licence = "CC-BY-4.0" ; datasets[1].licence = "CC-BY-4.0"
+
+\emph{Use of AI tools.} This work was made with the help of Claude (Anthropic), used through Claude Code. It helped
+write the code, the tests and the analysis scripts, and draft this manuscript. Every number in the text is traced to a
+committed record in the repository, and the code is covered by the repository's unit, property and known-answer tests.
+The author directed the work and is responsible for its content.
+
+\emph{Funding.} [Owner.]
+
+\emph{Competing interests.} [Owner.]

@@ -1,0 +1,116 @@
+\section{Uncertainty Models and Scores}
+\label{sec:models}
+
+\subsection{Baselines}
+
+Each model predicts, for every epoch of a channel, a distribution of the carrier-phase error: Gaussian, or Student-$t$
+when it carries degrees of freedom $\nu$. \Cref{tab:baselines} lists the baselines.
+\begin{itemize}
+\item B1 is the SIGMA-$\varepsilon$ form~\cite{sigmaEps,sigmaEpsb}. Its constant $C_i$ is fitted by maximum likelihood
+on clean-twin errors.
+\item B2 is the receiver's own variance, an elevation term plus a \CNo{} penalty below \SI{52}{\dBHz}. We evaluate it
+at a nominal \ang{90} elevation, its sharpest form, so that it needs no geometry.
+% src: review/_e4_models.py : B2_ELEVATION_DEG = 90.0  # B2's nominal elevation, its sharpest form
+\item B3 is the thermal law \eqref{eq:thermal} evaluated at the effective bandwidth, and B3c is the same law on a
+\CNo{} corrected for the M2M4 bias of \cref{sec:facts}.
+\item B5 is the variance of the discriminator over the same window as the witness.
+\end{itemize}
+B1, B2, B3, B3c and B5 can be computed from what a receiver exposes, and we call them \emph{deployable}. B6, after
+Mehra~\cite{mehra,mohamedSchwarz}, adapts to residuals. Here it is fed innovations derived from the ghost truth, so it is
+idealised and is only reported beside the deployable comparisons. B0 and B4 (u-blox's \texttt{cpStdev}~\cite{ubloxM8b})
+need elevation or a commercial receiver and play no part in the tests below.
+
+\begin{table}[!t]
+  \centering
+  \caption{Baseline uncertainty models}
+  \label{tab:baselines}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lp{0.7\columnwidth}@{}}
+    \toprule
+    Model & Variance \\
+    \midrule
+    B0 & $a^2 + b^2/\sin^2 E$ (elevation $E$) \\
+    B1 & $C_i\,10^{-\CNo/10}$, $C_i$ fitted on clean-twin errors \\
+    B2 & B0 $+\,e^2\,10^{0.1\max(52 - \CNo,\,0)}$ (GNSS-SDR penalty) \\
+    B3 & \eqref{eq:thermal} at $\Bneff$ and the reported \CNo \\
+    B3c & B3 at the M2M4-bias-corrected \CNo \\
+    B4 & receiver-reported \texttt{cpStdev} (u-blox) \\
+    B5 & windowed discriminator variance $\mathrm{Var}_W(d)$ \\
+    B6 & residual-adaptive (Mehra); reads truth-derived innovations \\
+    \bottomrule
+  \end{tabular}
+  % src: src/gnssaudit/uq/baselines.py : b0_sigma_m, fit_b1, b2_sigma_m (e_sigma_m = 0.005, snr_max_dbhz = 52.0), b3_sigma_rad, b3c_sigma_rad, b4_sigma_cyc, B5, B6
+\end{table}
+
+\subsection{The in-phase witness}
+\label{sec:iw}
+
+The PLL closes on the quadrature arm, and the in-phase arm is left over. Under a \emph{circular} disturbance
+($S_m = S_n$), the in-phase deviation $m$ has the same spectrum as the quadrature disturbance $n$ that drives the
+phase error. So $H_\varphi m$ is a statistical twin of the error $H_\varphi n$, available inside the receiver. The
+in-phase witness (IW) estimates the phase-error variance in each window $W$ as follows:
+\begin{enumerate}
+\item wipe off the data bits;
+\item normalise the in-phase prompt by its window mean, $\tilde m = I/\hat A - 1$;
+\item pass $\tilde m$ through shadow copies of the loop's two responses, $h = H_\varphi\tilde m$ and $s = H_d\tilde m$;
+\item take the noise term $V_W = \mathrm{Var}_W(h)/f_W$, where $f_W$ is the exact mean-removal factor;
+\item add a dynamics term $D$, formed from the low-passed discriminator. $D$ enters only when it exceeds $z_g$ standard
+errors.
+\end{enumerate}
+The result is $\sigma^2 = V_W + D$, with Student-$t$ degrees of freedom from the window. Optional steps remove a
+cross-channel common mode and an amplitude covariate. The frozen configuration
+(\cref{sec:calibration}) uses $W = \SI{2}{s}$, $z_g = 5$, the low-pass filter at $4\Bneff$, and both optional steps
+off.
+% src: review/results/s40_e4_cal.json : selection.chosen.key = "W2-gate5-fG4-off-off" ; registry/preregistration.yaml : at_freeze.iw_defaults.key = W2-gate5-fG4-off-off
+Over an epoch pair, a differenced form of the witness gives the variance of the error's increment from the same shadow
+filter, which time-differenced carrier phase~\cite{vanGraas,freda} needs.
+
+The witness has three known limits, all from the project's own simulations.
+\begin{itemize}
+\item \emph{Circularity.} The witness is built on circularity, and structured interference need not be circular. For
+a CW at zero despread beat, $\mathrm{Var}\,m/\mathrm{Var}\,n = 0.22$, and the witness recovers only 3 to 4\,\% of the
+error variance.
+% src: review/results/s04_structured_interference.json : rows[4].var_m_over_var_n = 0.21662713270951767 ; rows[4].loops.bn5.iw_bias_var_hm_over_var_e = 0.029897694739984403 ; rows[4].loops.bn35.iw_bias_var_hm_over_var_e = 0.042068784536953674
+\item \emph{Window.} Removing the window mean discards slow error. For the \SI{5}{Hz} loop, $W = \SI{2}{s}$ and a
+disturbance with a \SI{0.3}{Hz} corner, the identifiable fraction of the error variance is 0.67 in Monte Carlo.
+% src: review/results/s02_window_and_p5.json : rows[28].phi_mc = 0.6747469873909241 ; rows[28].pred.projection_once = 0.651601127880429
+\item \emph{Identifiability.} One channel cannot tell an additive circular disturbance from an amplitude-only
+process, such as fading or AGC action, at low frequency, because both give the witness the same law. Le Cam's two-point
+bound~\cite{leCam,leCamb} puts the minimax relative error of any estimator from one channel at no less than 0.39 for
+the \SI{5}{Hz} loop and 0.27 for the default loop, at a \SI{0.03}{Hz} corner and $W = \SI{2}{s}$.
+% src: review/results/s13_lecam_bound.json : rows[8].minimax_rel_error_lower_bound = 0.3908254175873702 (bn_cfg_hz 5.0, corner_hz 0.03) ; rows[18].minimax_rel_error_lower_bound = 0.2651443391498717 (bn_cfg_hz 35.0, corner_hz 0.03)
+Adding a phase-only process to one world makes the two indistinguishable at every frequency: the witness's outputs then
+agree (ratio 0.977) while the true variance differs by a factor of 2.57.
+% src: review/results/s13_lecam_bound.json : part_b_equivalence[0].iw_noise_P1_over_P0 = 0.9773724255218723 ; part_b_equivalence[0].true_var_e_P1_over_P0 = 2.5740504258167523
+\end{itemize}
+
+\emph{The circularity diagnostic $\Lambda$.} The ratio $S_d/(|H_d|^2 S_m)$ is 1 for an additive circular disturbance,
+above 1 for a phase-only process and below 1 for an amplitude-only one. $\Lambda$ is the mean of its logarithm over the
+multitaper bins up to \SI{50}{Hz} where $|H_d|^2 \ge 1/2$. Neighbouring bins are correlated, so under the null its
+variance is 6.7 to 7.1 times the nominal value. A test at nominal size 0.05 that used the nominal variance would
+therefore have a size of 0.44 to 0.46.
+% src: review/results/s10_statistics.json : f16[0].variance_inflation = 6.674905430284945 ; f16[1].variance_inflation = 7.091316838398058 ; f16[0].size_at_nominal_0.05_docs_variance = 0.4425 ; f16[1].size_at_nominal_0.05_docs_variance = 0.4595
+Dependence matters for such tests too: in a simulation of eight satellites sharing one jammer envelope, pooling them as
+if independent understated a coverage standard error 11.6-fold.
+% src: review/results/s10_statistics.json : f15.se_understatement_factor = 11.599412787925752
+$\Lambda$ was therefore calibrated empirically, by its detection AUC, before it was kept (\cref{sec:calibration}).
+
+\emph{The discriminator-only estimator $V_d$} keeps the witness's loop-aware machinery but drops the in-phase arm. It
+estimates the error from the discriminator alone, through the loop's own responses. We use it to ask whether any gain
+comes from the in-phase arm.
+
+\subsection{Scores}
+
+Truth and prediction tables come from the same dump, so they are joined on exact time stamps, never interpolated. Per
+window, we score:
+\begin{itemize}
+\item coverage \cov, the share of ghost epochs inside the model's central \SI{95}{\%} interval;
+\item the log score $\LS = -\log f(e)$, which is lower for better predictions~\cite{gneitingRaftery,gneitingCalib};
+\item for H5a, the false-alarm and missed-detection behaviour of time-differenced carrier-phase RAIM. This is a weighted
+least-squares residual test over epoch pairs with one exclusion step~\cite{brownRAIM}, weighted by each model's
+increment variance.
+\end{itemize}
+Model comparisons are paired on identical records. Intervals come from a crossed bootstrap over units and
+windows~\cite{owenCrossed}, $t$-calibrated with Hall's correction~\cite{hallBoot}. A claim that a quantity lies
+within a margin is tested by two one-sided tests (TOST)~\cite{schuirmann}.

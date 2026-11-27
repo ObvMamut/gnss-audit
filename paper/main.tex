@@ -1,0 +1,66 @@
+% Preprint: build with
+%   latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+% Every number in sections/*.tex carries a "% src: <file> : <key path>" comment naming the committed record
+% (paths relative to the repository root) it comes from. "computed:" marks a value derived from stored rows.
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[detect-all]{siunitx}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\graphicspath{{../figures/}}
+\sisetup{group-separator={\,}, group-minimum-digits=5, range-phrase={--}, range-units=single}
+
+% notation
+\newcommand{\CNo}{\ensuremath{C/N_0}}
+\newcommand{\dBHz}{\,dB-Hz}
+\newcommand{\Bneff}{\ensuremath{B_{n,\mathrm{eff}}}}
+\newcommand{\LS}{\ensuremath{\mathrm{LS}}}
+\newcommand{\IW}{IW}
+\newcommand{\cov}{\ensuremath{c(0.95)}}
+\newcommand{\Pz}{P6$'$}
+\newcommand{\labelA}{conditional, exploratory; front-end premise unresolved}
+\newcommand{\labelB}{design committed locally; no third-party timestamp}
+\newcommand{\repo}{\url{https://github.com/ObvMamut/gnss-audit}}
+
+\begin{document}
+
+\title{Is \CNo-Based Carrier-Phase Uncertainty Calibrated Under Interference? Twin-Run Truth, a Two-Filter
+Mismatch Law and a Pre-Registered Test of GNSS-SDR}
+
+\author{Julian~Woroszylski% [owner: affiliation and contact]
+\thanks{[Owner: affiliation, contact address and funding statement.]}%
+\thanks{Code, experiment specifications, run summaries, study results and figures: \repo.}}
+
+\markboth{Preprint}{Woroszylski: Carrier-phase uncertainty under interference}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/background}
+\input{sections/theory}
+\input{sections/truth}
+\input{sections/models}
+\input{sections/calibration}
+\input{sections/setb}
+\input{sections/mechanism}
+\input{sections/limitations}
+\input{sections/conclusion}
+
+\appendices
+\input{sections/appendix-record}
+\input{sections/appendix-p6}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

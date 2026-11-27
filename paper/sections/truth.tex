@@ -1,0 +1,202 @@
+\section{Truth from Twin Runs and Ghost Satellites}
+\label{sec:truth}
+
+\subsection{Recordings and admission}
+\label{sec:recordings}
+
+All jammed experiments start from clean prefixes of public recordings from the FGI Jammer Test 2023
+collection~\cite{fgiJammer}, made with a LabSat~3 Wideband front end at \SI{30.69}{MS/s} around \SI{1575.42}{MHz}.
+The interleaved 8-bit I and Q samples take only the values $-4$ to $-1$ and 1 to 4 (\cref{tab:recordings}).
+% src: registry/datasets.yaml : datasets[0].doi_or_url ; datasets[0].notes ("LabSat 3 Wideband at 30.69 MHz, centre 1575.42 MHz ... only the values -4..-1 and 1..4 occur")
+% src: experiments/E2-v3.yaml : segments.A.fs_hz = 30690000.0
+A prefix is admitted only after an automatic screen of its spectrum, its \CNo{} steps and its acquisitions has found no
+sign of interference onset. For segment~B there was in addition a sky check: the tracked Dopplers had to agree with
+those predicted from broadcast ephemerides~\cite{igs}. That check had a positive control, the window from 30 to \SI{120}{s} of
+segment A's recording, which passed. It also had a negative control: segment B's recording comes from a spoofing test,
+and its window from 135 to \SI{150}{s}, after the spoofer appears, failed at \SI{82.3}{Hz}.
+% src: experiments/admit-fgi-jt2023-JT23_4.1.5-sky.yaml : sky.windows[positive_control] = 30.0-120.0 s ; experiments/admit-fgi-jt2023-JT23_16.1.1-B.yaml : comment line 3 ("an incoherent-spoofing recording") ; sky.windows[negative_control] = 135.0-150.0 s
+% src: registry/intervals.yaml : intervals[5].notes ("with the sky check over [30, 119] s (S1, S2, S3 pass: Doppler RMS 0.27 Hz after a 182.5 Hz common drift, Spearman rho 0.98, n 11" ; "JT23_16.1.1 over [135, 150] s fails S2 at 82.3 Hz")
+Segment B was admitted on a \CNo-spread bar lowered from its default to \SI{3}{dB}; we report the change here.
+% src: experiments/admit-fgi-jt2023-JT23_16.1.1-B.yaml : rules.min_cn0_spread_db = 3.0 ; registry/intervals.yaml : intervals[5].notes ("admitted on the lowered 3 dB bar")
+An L5 prefix from the FGI SpoofRepo collection~\cite{fgiSpoof,fgiSpoofb} served only for loop identification.
+
+\begin{table}[!t]
+  \centering
+  \caption{Admitted clean segments (A and B: GPS L1)}
+  \label{tab:recordings}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Segment & Recording & Length & Satellites (\CNo) \\
+    \midrule
+    A (calibration) & JT23\_4.1.5 & \SI{120}{s} & 8 GPS, 37.6--\SI{46.3}{\dBHz} \\
+    B (held out)    & JT23\_16.1.1 & \SI{119}{s} & 11 GPS, spread \SI{5.2}{dB} \\
+    L5 (loop id.)   & TGS\_L5\_E5a & \SI{120}{s} & 3 GPS L5, 36.5--\SI{50.0}{\dBHz} \\
+    \bottomrule
+  \end{tabular}
+  % src: registry/intervals.yaml : intervals[4].file, sample_end = 3682800000 (comment line 99: "120 s") ; intervals[4].notes ("8 GPS satellites at 37.6 to 46.3 dB-Hz, C/N0 spread 8.7 dB, PVT horizontal SD 3.3 m (837 fixes)")
+  % src: registry/intervals.yaml : intervals[5].file, sample_end = 3652110000 (comment line 120: "119 s: the window ends 1 s before the first onset sign (C/N0 step at 120.04 s)") ; intervals[5].notes ("11 GPS satellites, C/N0 spread 5.2 dB")
+  % src: registry/intervals.yaml : intervals[6].file, sample_end = 3120000000 (comment line 147: "120 s") ; intervals[6].notes ("3 GPS L5 satellites at 36.5 to 50.0 dB-Hz")
+\end{table}
+
+\subsection{The interference injector}
+\label{sec:injector}
+
+The injector adds one of the following disturbance families to the recording: band-limited noise, CW, swept CW, a
+chirp, pulsed noise, pulsed CW, or a slow class. The slow class holds CWs at 0.1 and \SI{2}{Hz} from a ghost's carrier
+and noise under a slow envelope. For the circularity test only, it can instead perturb the phase: two phase screens and
+two clock phase-noise processes.
+% src: experiments/E4-cal.yaml : slow_cw_0p1, slow_cw_2, slow_envelope (class "slow") ; p1_screen, p2_screen (kind screen), p3_clock, p4_clock (kind phase_noise) in block e5 only
+Every waveform is a deterministic function of the
+absolute sample index and the unit's seed. As a result, the output's SHA-256 does not depend on how the stream is
+chunked or how many workers write it. Re-injecting one unit of the third truth run on one core instead of six gave byte-identical output.
+% src: review/results/s36_r3a_onecore_check.json : unit = "A-grid-swept_cw-55-B10" ; all_equal = true
+The injector decimates by four with a 129-tap FIR filter
+% src: experiments/E2-v3.yaml : decim = 4 ; fir_taps = 129
+and treats any clip as an error.
+
+The recording's 3-bit alphabet forces a choice of front-end model, and the choice matters. \emph{Mode~A} adds the
+jammer in floating point to the recorded integers and rescales to int16. \emph{Mode~B} reconstructs each sample's analog
+value, adds the jammer, applies an AGC and requantises to the recording's own alphabet. Neither is the real front end,
+which saw jammer and signal together before its own quantiser. In simulation, with the satellite inside the recording,
+mode B overstates the jamming-induced error of a true analog front end by 15.6 to 30.3\,\%. An exploratory follow-up,
+added after that result and with the satellite injected as a ghost after the jammer, as the experiments do it, found the
+opposite sign: mode B understated the error by 0.2 to 7.9\,\% in four cells.
+% src: review/results/s28_twin_pair_quantisation.json : verdicts.P3 = false ; cells.swept_cw.70.0.b_over_real = 1.1560572468377752 ; cells.swept_cw.65.0.b_over_real = 1.3027302464182977 ; p3_meaning ("With the satellite inside the recording, ...")
+% src: review/results/s28_twin_pair_quantisation.json : exploratory_e2_structure.label ("exploratory: added after the pre-registered results were seen") ; exploratory_e2_structure.cells[0..3].b_over_truth = 0.9212, 0.9658, 0.9903, 0.9979
+This open question is the ``front-end premise'' in the label that every truth-based result of this paper carries
+(\cref{sec:g3}).
+
+\emph{Ghosts.} Each segment also carries two synthetic C/A satellites injected at \SI{45}{\dBHz} on unused PRNs: PRN 32
+at \SI{1510}{Hz} and PRN 31 at \SI{-2440}{Hz} in segment A, and PRN 30 at \SI{1430}{Hz} and PRN 29 at \SI{-2620}{Hz} in
+segment B. Their phase is known exactly.
+% src: experiments/E2-v3.yaml : ghosts.cn0_db_hz = 45.0
+% src: experiments/E4-cal.yaml : survey_check.reference.A.ghosts = [[32, 1510.0], [31, -2440.0]]
+% src: experiments/E4-heldout.yaml : survey_check.reference.B.ghosts = [[30, 1430.0], [29, -2620.0]]
+A run starts its interference at \SI{55}{s}, after a \SI{30}{s} warm-up.
+% src: experiments/E2-v3.yaml : warmup_s = 30.0 ; onset_s = 55.0
+
+\subsection{The receiver}
+\label{sec:receiver}
+
+We used GNSS-SDR v0.0.22~\cite{gnssSdr,gnssSdrSw} with three patches:
+\begin{itemize}
+\item a float64 dump of the accumulated carrier phase. The stock dump stores float32, too coarse for ghost truth:
+float32 would fail the phase-precision gate;
+% src: run-summaries/E0b/fee767ba3538/manifest.json : summary.gates.G-phase-precision.float32_would_pass = false
+\item a dump record on every loop update;
+\item the period of the L5 XB code~\cite{isGps705}.
+\end{itemize}
+Twin runs also raise the carrier-lock-failure limit and enable FLL pull-in, so that the receiver does not drop channels
+that are still tracking (\cref{sec:facts}). Every run records the image identity, the patch set and every
+receiver key it sets.
+
+On real twins of both the C/A segment and the L5 prefix, the loop response identified from injected tones matched the
+model of \cref{sec:p6}. The RMS phase residuals were 0.005 to \SI{0.055}{\degree} on C/A and 0.007 to
+\SI{0.034}{\degree} on L5, against a tolerance of $\pm\SI{5}{\degree}$.
+% src: run-summaries/E0b/fee767ba3538/manifest.json : summary.ghz.default.rms_phase_resid_deg = 0.005004632800937202 ; summary.ghz.bn15-t20.rms_phase_resid_deg = 0.05526922215765362
+% src: run-summaries/E0b/46b76d4b47d9/manifest.json : summary.ghz.default.rms_phase_resid_deg = 0.006577873890783064 ; summary.ghz.bn5-t1.rms_phase_resid_deg = 0.0338299920301628
+The C/A run passed all 52 of its gates and the L5 run all 42.
+% src: computed: run-summaries/E0b/fee767ba3538/manifest.json : summary.gates has 52 entries, all passed ; counts.gates_failed = 0
+% src: computed: run-summaries/E0b/46b76d4b47d9/manifest.json : summary.gates has 42 entries, all passed ; counts.gates_failed = 0
+In the same C/A run the ghost's reported \CNo{} was within \SI{0.28}{dB} of its injected value, and the standard
+deviation of its phase error was 0.98 times the thermal prediction.
+% src: run-summaries/E0b/fee767ba3538/manifest.json : summary.ghost.v7_cn0_error_db = 0.2751513022057992 ; summary.ghost.error_sd_over_b3 = 0.9801165082651772
+
+\subsection{Twin truth, ghost truth and the gates}
+\label{sec:twin}
+
+A \emph{twin} is one recorded interval received twice through the same pipeline: once as the \emph{clean twin}, with the
+injector at zero gain, and once as the \emph{jammed twin}. Because the receiver is not deterministic
+(\cref{sec:facts}), both runs are first placed on recording time. Their phase difference on a real satellite is then the
+interference-induced error, with the clean run's own thermal error cancelled. A \emph{ghost} gives the total error
+directly: its tracked phase minus its known phase. An \emph{oracle} takes moments over $K$ jammed twins that differ only
+in the interference draw. The \emph{K rule} sets $K = 51$ if the median of
+$|\sigma^2_{101}/\sigma^2_{51} - 1|$ is at most 0.2, and $K = 101$ otherwise.
+
+Six gates guard every run:
+\begin{itemize}
+\item identity: between warm-up and onset, both twins integrate the same samples, and their discriminators differ by at
+most a set number of thermal standard deviations;
+\item null: a zero-gain jammed twin's difference stays below the same tolerance, without slips;
+\item repeat: a repeated injection is byte-identical, and the receiver reproduces its first run;
+\item loop identification: the identified response is within $\pm\SI{0.3}{dB}$ and $\pm\SI{5}{\degree}$ of the model;
+\item phase precision;
+\item warm-up lock: each scored ghost is locked before onset.
+\end{itemize}
+A failed gate aborts the run or marks it failed. Run directories are write-once, and a run's identity is the hash of its
+parsed specification.
+
+\subsection{The truth gate failed twice}
+\label{sec:g3}
+
+The truth gate G3 asked for four things. Every gate had to pass, and loop identification had to pass on real twins.
+There had to be a \emph{ceiling} jamming level, for band-limited noise and for swept CW, up to which mode B's truth could
+be accepted. Finally, $K$ had to be chosen.
+
+The second E2 run (78 units)
+% src: run-summaries/E2/6214cf52489f/manifest.json : counts.units = 78
+passed all 18 gates, but its front-end rule accepted mode B at no jamming level for any family.
+% src: run-summaries/E2/6214cf52489f/summary.json : gates (18 entries, all passed) ; run-summaries/E2K/0443516ca48c/summary.json : g3_clauses.gates.e2_run2.gates = 18
+% src: run-summaries/E2/6214cf52489f/summary.json : decisions.j_max_db_hz.noise = null ; .swept_cw = null ; .chirp = null
+At \SI{55}{\dBHz} of band-limited noise in segment A, for example, the ratio of mode B's jamming-induced excess error to
+mode A's was 0.868 (SE 0.039), outside the $\pm0.10$ tolerance.
+% src: run-summaries/E2/6214cf52489f/summary.json : segments.A.front_end.noise.55.0.ratio = 0.8681125966797479 ; ratio_se = 0.0388525844148225 ; verdict = "fail"
+An addendum written after that result, E2K, reported beside it, replaced the rule's level with one measured against
+a simulated true-analog front end.
+% src: experiments/E2K.yaml : comment, lines 1-3 ("addendum of 19 Oct 2026 ... reported beside the pre-registered result (J_max None, no K-study, G3 failing on J_max and K)")
+That
+level was \SI{70}{\dBHz} for noise and for swept CW on both segments.
+% src: review/results/s29_true_analog_jmax.json : decisions.families.noise.j_max_ta_db_hz.A = 70.0 ; .B = 70.0 ; decisions.families.swept_cw.j_max_ta_db_hz.A = 70.0 ; .B = 70.0
+With it, E2K found a ceiling of \SI{60}{\dBHz} for noise and none for swept CW or the chirp, and it chose $K = 51$.
+% src: run-summaries/E2K/0443516ca48c/summary.json : decisions.ceiling_db_hz.noise = 60.0 ; .swept_cw = null ; .chirp = null ; decisions.k = 51
+But its own warm-up-lock gate failed on segment A, so G3 failed.
+% src: run-summaries/E2K/0443516ca48c/summary.json : g3_clauses.gates.e2k.failed[0] = "G-warmup-lock[A]"
+Later analysis showed that the K rule's statistic, 0.098, lies at the upper tail of its own Gaussian null
+(median 0.0965, 95th percentile 0.0975, with 8 of 400 replications at or above it). The rule therefore says little
+about convergence.
+% src: review/results/s30_k_rule_null.json : e2k.designs.nested.median_rel_change = 0.09792631944811014 ; e2k.realized_pattern.null.median = 0.09653077094502113 ; null.p95 = 0.09747750474899569 ; reps_at_or_above_observed = 8 ; null.reps = 400
+
+Before the third run, we committed a prediction of the mode-B-to-mode-A ratio in 48 cells, made with a simulated front
+end, together with an acceptance rule judged on the $n = 10$ cells of noise and swept CW at 50 to \SI{70}{\dBHz} of each
+segment: $\sum z^2 \le \chi^2_n(0.95)$ and $\max|z| < 3$. The commit was made at
+14:47:34~UTC and the run started at 15:46:14~UTC on 27~October~2026.
+% src: review/results/s34_front_end_acceptance.json : order.s33_commit = "2026-10-27T15:47:34+01:00" ; order.run3_started_utc = "2026-10-27T15:46:14+00:00" ; rule.accept ; rule.cells = "noise, swept_cw at 50-70 dB-Hz" ; segments.A.n = 10 ; segments.B.n = 10
+% src: computed: review/results/s33_front_end_prediction.json : cells = 2 segments x 3 families x 8 levels = 48
+Run 3 (78 units) passed all 20 of its gates.
+% src: run-summaries/E2/9650dc00e766/manifest.json : counts.units = 78 ; run-summaries/E2/9650dc00e766/summary.json : g3_clauses.gates.count = 20 ; g3_clauses.gates.passed = true
+A reading written after its data, and exploratory, found that it replicated run 2, with $\chi^2$ of 7.2 and 4.1 within
+the bounds.
+% src: review/results/s35_run3_post_data.json : label = "exploratory, post-data: written on 28 Oct 2026 after run 3's data, s34's verdict and the referee's report; ..."
+% src: review/results/s35_run3_post_data.json : replication.segments.A.chi2 = 7.218345160407867 ; replication.segments.B.chi2 = 4.09390178090686
+The prediction, however, was rejected on both segments (\cref{fig:g3}): $\chi^2$ was 64.9 and 42.8 against a bound of
+18.3, and $\max|z|$ was 3.74 and 3.21.
+% src: review/results/s34_front_end_acceptance.json : segments.A.chi2 = 64.91731401495159 ; segments.B.chi2 = 42.78651882572163 ; segments.A.chi2_bound = 18.307038053275146 ; segments.A.max_abs_z = 3.742293460987067 ; segments.B.max_abs_z = 3.2085239142156
+The cells share noise, ghosts and the recording, so their $z$ are positively correlated and the rule is liberal: if
+the model were right and the 10 cells shared an equal correlation $\rho$, it would falsely reject 6.1\,\% of the time
+at $\rho = 0$ and 16\,\% at $\rho = 0.8$. The same exploratory reading puts the rejection beyond that: even under full
+correlation, a $\chi^2$ as large as observed (3.5 and 2.3 times the bound) has probability 0.011 and 0.039.
+% src: review/results/s35_run3_post_data.json : rule_error_rate.simulated.0.p_reject = 0.0610925 ; rule_error_rate.simulated.0.8.p_reject = 0.1562575 ; review/s35_run3_post_data.py : docstring item 3 (z ~ N(0, C(rho)) equicorrelated over n = 10 cells)
+% src: review/results/s34_front_end_acceptance.json : assumptions[0] ("... the z_c are positively correlated") ; review/results/s35_run3_post_data.json : rule_error_rate.exact.p_sum_z2_at_least_rho1.A = 0.010837737277827655 ; .B = 0.03859394722083651
+% src: computed: review/results/s34_front_end_acceptance.json : segments.A.chi2 / chi2_bound = 64.917/18.307 = 3.55 ; segments.B.chi2 / chi2_bound = 42.787/18.307 = 2.34
+G3 failed a second time, because no ghost ceiling was found for noise or for swept CW and no $K$ was chosen. The
+prediction's rejection does not decide G3; it says why the front-end premise stays open.
+% src: review/results/s34_front_end_acceptance.json : decides = "the R9 re-scope's conditional range only; never G3"
+% src: run-summaries/E2/9650dc00e766/summary.json : g3_clauses.clause3.passed = false ; g3_clauses.k.chosen = false ; g3_clauses.passed = false
+
+The project's pre-registration attaches a label to every result that rests on injected-interference truth: \emph{\labelA}.
+% src: registry/preregistration.yaml : label
+We carry that label wherever such a result appears below. Concretely, ghost truth is exact for the digital disturbance that
+was injected and twin truth holds within its identity gate, but which of the two front-end models a real receiver
+would see remains unresolved.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{f10-6_run3_yardstick.png}
+  \caption{The front-end prediction committed before run 3 (green) against run 3 (blue, out of sample) and run 2
+  (orange, in sample). Each point is the ratio of mode B's jamming-induced excess phase-error variance to mode A's,
+  $\pm1$ SE. The shaded band is the $\pm0.10$ tolerance. The acceptance test rejects the prediction on both segments.
+  G3 fails a second time for another reason: no ghost ceiling and no $K$. Run 3: \labelA.}
+  \label{fig:g3}
+\end{figure*}

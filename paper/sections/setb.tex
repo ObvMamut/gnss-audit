@@ -1,0 +1,171 @@
+\section{Held-Out Evaluation on Set B}
+\label{sec:setb}
+
+\subsection{Design and provenance}
+
+Set B is the held-out test: segment B played no part in the witness's design, selection or freeze, although its
+recording had been received in the truth runs of \cref{sec:g3}. Set B ran on segment B, a different recording from the calibration split, with configuration
+set B, which adds pulsed noise and pulsed CW to the classes of set A. It comprised 504 units drawn from root seed
+20261104.
+% src: registry/heldout-manifest.yaml : draws.units = 504 ; root_seed = 20261104
+The scorer was committed before the run, and the analysis record pins its 120 files by SHA-256.
+% src: review/results/s45_setb_score.json : provenance.setb_analysis.analysis_commit = "511bcb933f42df9f01fb98cb79ced7ab70b5106c" ; provenance.setb_analysis.unchanged_since.files = 120
+All intervals are crossed-bootstrap intervals with $B = 2000$.
+% src: registry/heldout-manifest.yaml : analysis.bootstrap.replicates = 2000 ; analysis.bootstrap.seed = 20261104
+
+Set B's run did not run under the frozen text alone. It pinned versions of the rules and of the frozen note that were
+committed after the freeze, on 11 and 12~November~2026, and the note's hash at the run differs from the frozen one.
+% src: review/results/s45_setb_score.json : provenance.run.preregistered.rules.committed_utc = "2026-11-11T16:09:37+00:00" ; .note.committed_utc = "2026-11-12T13:56:38+00:00" ; .note.sha256 = d97cfa8b... ; .preregistration.committed_utc = "2026-11-10T22:47:52+00:00"
+% src: registry/preregistration.yaml : at_freeze.note_sha256 = b5410b6e...
+The 12~November change is \emph{Amendment~1}. The first start of set B was refused at its survey check. That check
+compares the ghosts' PRNs and Dopplers with run 3's survey and holds the CW to two bounds: no real satellite within
+\SI{50}{Hz} of zero beat, and each ghost's code line within \SI{3}{dB} of a C/A line's mean power. Before set B's new
+start and before any set B unit, Amendment~1 let the run's specification carry those two bounds.
+% src: registry/setb-analysis.yaml : reviewed.amendment_1.date = "2026-11-12" ; reviewed.amendment_1.changed ; comment, lines 2-4 ("before set B's new start and before any set B unit: ... the start made under it was refused at the survey check")
+% src: registry/setb-analysis.yaml : comment, line 4 ("Of the scorer's 120 files only src/gnssaudit/experiments/e4.py differs.") ; reviewed.amendment_1.checks ("the controller's own, not an independent review ...")
+% src: src/gnssaudit/experiments/e4.py : survey_refusals (docstring: PRN and Doppler against the reference survey; a real satellite within 50 Hz of zero beat; a ghost's code line more than 3 dB from 1/1023)
+Only one of the scorer's 120 files changed. The change was checked by the project's own planted-fault tests (26 of 28
+planted faults failed a test at once, the other two after further tests); an independent review was started but was cut
+off before it reported. What changed in the rules on 11~November is not recorded in this release, whose records pin the
+notes by hash but do not hold them.
+% src: registry/setb-analysis.yaml : reviewed.amendment_1.checks ("the controller's own, not an independent review (a fresh reviewer was started and was cut off by a usage limit before it reported): 28 planted faults in the changed lines, 26 failed a test at 511bcb9 and the last two ... after the tests of 8666044")
+Every decision that a CW-family cell enters is therefore labelled \emph{exploratory, under Amendment~1}, in addition to
+\emph{\labelA}.
+% src: review/figures.py : SETB_AMENDMENT = "exploratory, under Amendment 1" ("every decision a CW-family cell enters")
+Set B's own K check passed ($T_W = 0.0217$ against a bar of 0.0231), so its oracle endpoints count as confirmatory within the pre-registered design, still under the label.
+% src: review/results/s45_setb_score.json : k_check.set_b.passes = true ; k_check.set_b.t_w = 0.021741858791615498 ; k_check.set_b.bar = 0.023124210138716236
+On set B, B1's constant was $C_i = \SI{0.0317}{m^2\,Hz}$, fitted on set B's own clean twins.
+% src: review/results/s45_setb_score.json : b1.c_i_m2hz = 0.03172122796233749
+
+\begin{table*}[!t]
+  \centering
+  \caption{Pre-registered hypotheses on set B: rules, results and outcomes (\labelA)}
+  \label{tab:setb}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}l@{}}
+    \toprule
+    & Supported if (falsified if) & Result & Outcome \\
+    \midrule
+    H1b & Noise: \cov{} of B1, B2 and B3c each in $(0.92, 0.98)$ (90\,\% interval); structured classes: each model's
+    95\,\% upper end below 0.90. (Every model within $\pm0.03$ of 0.95 by TOST in every structured class.)
+    & Noise: B1 0.942, B3c 0.948, B2 1.000. Structured: B1 0.946--0.949, B3c 0.950--0.953 (TOST passed); B2 1.000
+    (TOST failed) & \textbf{inconclusive} \\
+    H3.1 & IW calibrated in every assessed family. (95\,\% interval wholly outside the family's band in a strict
+    majority.)
+    & Swept CW slope 0.611 $[0.545, 0.682]$, outside; no majority & inconclusive \\
+    H3.2 & Log-score gain against every deployable baseline in every class. (95\,\% lower end above 0.02 nats in the
+    noise-like classes, above 0 in the structured ones.)
+    & Pulsed CW: $\LS(\IW) - \LS(\mathrm{B1}) = +0.0030$ $[0.0011, 0.0054]$; also against B3c and B5 & falsified \\
+    H3.3 & $\varphi/\varphi_{\mathrm{pred}}$ in $[0.9, 1.1]$ (90\,\%). (95\,\% interval wholly outside.)
+    & Noise: 0.877 $[0.844, 0.903]$ & inconclusive \\
+    H3.4 & Mean $\hat\sigma_{\IW}$ over mean $\sigma_{\mathrm{B3}}$ on clean twins: 95\,\% upper end below 1.5.
+    (Lower end above 1.5.) & 0.993 $[0.976, 1.014]$ & holds \\
+    H3 & H3.1 to H3.4 all supported. (Any one falsified.) & H3.2 falsified & \textbf{falsified} \\
+    \addlinespace
+    H4 & $\Lambda$'s mean window AUC: 95\,\% lower end at least 0.9. (Point below 0.75.)
+    & 0.765 $[0.758, 0.774]$ & \textbf{inconclusive} \\
+    H5a & TDCP-RAIM with IW weights: nominal false-alarm rate, and fewer false alarms than each \CNo{} comparator.
+    & IW 47, B1 953, B3c 944, B2 0, over \num{20496} fault-free pairs & \textbf{falsified} \\
+    \bottomrule
+  \end{tabular}
+  % src: review/results/s45_setb_score.json : hypotheses.H1b.rule ; hypotheses.H1b.components.noise.models.{B1,B3c,B2}.c95 = 0.9421663160430178, 0.9478625623627507, 1.0 ; hypotheses.H1b.components.structured.{swept_cw,pulsed_noise,pulsed_cw}.models.B1.c95 = 0.945734020594781, 0.9489174915631222, 0.9484457741497639 ; .B3c.c95 = 0.9501274201173879, 0.9529226062200994, 0.9511126192433424 ; .B2.tost = false ; .B1.tost = true ; .B3c.tost = true
+  % src: review/results/s45_setb_score.json : hypotheses.H3.H3.1.rule ; hypotheses.H3.H3.1.families.swept_cw.eiv_slope.theta = 0.6107669797741156 ; .interval_95 = [0.5448191151302778, 0.6816684758934655] ; .band = [0.8, 1.25] ; hypotheses.H3.H3.1.falsified = false
+  % src: review/results/s45_setb_score.json : hypotheses.H3.H3.2.falsification ; hypotheses.H3.H3.2.classes.pulsed_cw.comparisons.B1.theta = 0.0030214871394228676 ; .interval.lo = 0.0011057489196457412 ; .interval.hi = 0.005385588787442346 ; .B3c.falsifies = true ; .B5.falsifies = true
+  % src: review/results/s45_setb_score.json : hypotheses.H3.H3.3.rule ; hypotheses.H3.H3.3.classes.noise.phi_over_phi_pred = 0.8773685516681523 ; .interval_90 = [0.843967461808316, 0.9034483956581035] ; hypotheses.H3.H3.3.falsified = false
+  % src: review/results/s45_setb_score.json : hypotheses.H3.H3.4.rule ; hypotheses.H3.H3.4.theta = 0.9930825211857004 ; .interval = [0.9762518624847715, 1.0144919683451876] ; hypotheses.H3.H3.4.rule_holds = true
+  % src: review/results/s45_setb_score.json : hypotheses.H4.component.name = "H4: the mean window AUC's 95 % lower end against 0.9" ; hypotheses.H4.reason ; hypotheses.H4.auc = 0.764817794909123 ; .interval = [0.758035773185712, 0.7741062427980746]
+  % src: review/results/s45_setb_score.json : hypotheses.H5a.comparators.B1.r_fa.n_iw = 47 ; .B1.r_fa.n_cn0 = 953 ; .B3c.r_fa.n_cn0 = 944 ; .B2.r_fa.n_cn0 = 0 ; hypotheses.H5a.pairs.scored = 20496 ; hypotheses.H5a.pairs.faults = 0
+  % src: review/results/s45_setb_score.json : decisions.H1b.outcome = "inconclusive" ; decisions.H3.outcome = "falsified" ; decisions.H4.outcome = "inconclusive" ; decisions.H5a.outcome = "falsified"
+\end{table*}
+
+\subsection{Results}
+
+\Cref{tab:setb} gives each hypothesis's rule, its result and its outcome. The rule texts are paraphrased from the
+record, and H4's and H5a's from the record's statements of what decides them.
+
+\emph{H1b: \CNo{} models are calibrated in noise but not under structured interference.} The outcome is
+inconclusive (\cref{fig:h1b}). The noise arm failed only because B2, the receiver's own variance, is so conservative
+that it covered every epoch (\cov{} $= 1.000$). B1 and B3c covered 0.942 and 0.948.
+% src: review/results/s45_setb_score.json : hypotheses.H1b.components.noise.models.B1.c95 = 0.9421663160430178 ; .interval_90 = [0.940216687625551, 0.94403264668165] ; .B3c.c95 = 0.9478625623627507 ; .B2.c95 = 1.0 ; hypotheses.H1b.components.arms[0].holds = false
+The structured arm predicted under-coverage, and it did not appear. In swept CW, pulsed noise and pulsed CW, B1 and B3c
+covered between 0.946 and 0.953 and passed the equivalence test. H1b was not falsified only because B2 failed that test
+by over-covering.
+% src: review/results/s45_setb_score.json : hypotheses.H1b.components.arms[1].holds = false ; hypotheses.H1b.components.structured.*.models.{B1,B3c}.tost = true ; .B2.tost = false
+On these classes, at these levels, B1 and B3c were calibrated and B2 was conservative. On the calibration split, by
+contrast, CW had driven B1's and B3c's coverage down to 0.76 and 0.77 (\cref{sec:calibration}). Plain CW and the slow class are not among H1b's structured classes. Read beside the test, on set B itself, they cut B1's
+and B3c's coverage to 0.72--0.73 in CW, 0.78 in the slow class and 0.68 in its \SI{0.1}{Hz} CW, while B2 still covered every
+epoch. That is the overconfidence the question is about, outside the classes the hypothesis named.
+% src: review/results/s45_setb_score.json : hypotheses.H1b.beside.label = "conditional, exploratory; front-end premise unresolved" ; hypotheses.H1b.beside.classes.cw.models.{B1,B3c,B2}.c95 = 0.723, 0.725, 1.0 ; .slow.models.{B1,B3c}.c95 = 0.779, 0.781 ; .slow_cw_0p1.models.{B1,B3c}.c95 = 0.679, 0.681
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{f10-13_setb_h1b_coverage.png}
+  \caption{H1b on set B: \cov{} of the \CNo{} baselines B1, B2 and B3c per class, with the arm's interval (90\,\% for
+  noise, 95\,\% for the structured classes; $K = 21$). B1 and B3c sit near the nominal 0.95 in every class shown. B2
+  covers every epoch. Inconclusive, $p = 1$. \labelA; the structured arm is exploratory, under Amendment~1.}
+  \label{fig:h1b}
+\end{figure*}
+
+\emph{H3: the in-phase witness is calibrated and better than the baselines.} The outcome is falsified. The deciding part
+is H3.2, the log-score comparison (\cref{fig:h32}). In five of the six classes the witness held its bound against every
+deployable baseline. It scored better in CW, swept CW and the slow class. In noise and pulsed noise it scored slightly
+worse than B1, B3c and B5, by 0.002 to 0.005 nats, which is inside the 0.02-nat margin.
+% src: review/results/s45_setb_score.json : hypotheses.H3.H3.2.classes.{noise,cw,swept_cw,slow,pulsed_noise}.holds = true ; classes.noise.comparisons.{B1,B3c,B5}.theta = 0.0025, 0.0038, 0.0047 (rounded) ; classes.pulsed_noise.comparisons.{B1,B3c,B5}.theta = 0.0034, 0.0035, 0.0043 (rounded) ; bound = 0.02
+In pulsed CW it scored \emph{worse} than B1, B3c and B5, by about 0.003 nats with the whole \SI{95}{\%} interval above
+zero.
+% src: review/results/s45_setb_score.json : hypotheses.H3.H3.2.classes.pulsed_cw.comparisons.B1.theta = 0.0030214871394228676 ; .B3c.theta = 0.0029411174806663995 ; .B5.theta = 0.0032172815514155103 ; intervals.lo = 0.0011057489196457412, 0.0009306833565942848, 0.0010609458058488575
+The effect is small, but the rule makes no allowance for size. Its zero bound for the structured classes belongs to a
+rule amended on 9~November, before the freeze; under the noise-like classes' 0.02-nat bound the pulsed-CW lower ends, at
+most 0.0011, would have held. That class is also a CW-family cell, so this falsification is exploratory under
+Amendment~1.
+% src: review/results/s45_setb_score.json : hypotheses.H3.H3.2.falsification ("C-1 (amended 9 Nov 2026): the 95 % lower end above 0.02 nats in the noise and the pulsed noise, above 0 in the structured classes") ; hypotheses.H3.H3.2.classes.pulsed_cw.comparisons.{B1,B3c,B5}.interval.lo = 0.00111, 0.00093, 0.00106
+The other parts did not rescue H3:
+\begin{itemize}
+\item H3.1: in swept CW, the slope of the witness against the oracle variance was 0.61, outside its band;
+\item H3.3: the identifiable fraction in noise was 0.88 of its prediction, below the band but not wholly outside it;
+\item H3.4: the witness was as sharp as the thermal model on clean twins (0.993).
+\end{itemize}
+% src: review/results/s45_setb_score.json : hypotheses.H3.H3.1.families.swept_cw.eiv_slope.theta = 0.6107669797741156 ; hypotheses.H3.H3.3.classes.noise.phi_over_phi_pred = 0.8773685516681523 ; hypotheses.H3.H3.4.theta = 0.9930825211857004
+The attribution reading, reported outside the Holm family, attributes no gain, because it attributes one only where H3.2
+shows one. It reports the witness against the discriminator-only estimator per class, unadjusted: a tie in CW, the
+discriminator-only estimator better in swept CW and pulsed CW (by 0.003 and 0.005 nats), and the witness better in the
+slow class (by 0.082 nats, $p = 2\times10^{-28}$).
+% src: review/results/s45_setb_score.json : c4.attribution.says = "no gain attributed" ; c4.attribution.text ("cw, ... = -0.000779 with 95 % interval [-0.00299, +0.000859], p = 0.176; swept_cw, ... = +0.00281 ...; slow, ... = -0.0816 ..., p = 2.07e-28, IW superior; pulsed_cw, ... = +0.00456 ...")
+% src: review/results/s45_setb_score.json : c4.attribution.says = "no gain attributed" ; c4.family = "outside Holm" ; c4.attribution_rule ; c4.p = 0.9999959517841518
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.83\textwidth]{f10-14_setb_h3_2_log_score.png}
+  \caption{H3.2 on set B: per class and baseline, the mean log-score difference $\LS(\IW) - \LS(\mathrm{B}k)$ and its
+  \SI{95}{\%} interval (below 0 favours the witness). In pulsed CW the lower ends against B1, B3c and B5 lie above 0
+  (orange), which falsifies H3.2 and with it H3 ($p = 1$ after Holm). Each $y$ axis is symmetric-log, linear within
+  $\pm0.02$ nats. \labelA; exploratory, under Amendment~1.}
+  \label{fig:h32}
+\end{figure*}
+
+\emph{H4: $\Lambda$ detects non-circular disturbances.} The outcome is inconclusive. The mean window AUC, 0.765
+$[0.758, 0.774]$, repeats the calibration split's 0.768. It clears the 0.75 floor but is far below the 0.9 that support
+required.
+% src: review/results/s45_setb_score.json : hypotheses.H4.auc = 0.764817794909123 ; hypotheses.H4.interval = [0.758035773185712, 0.7741062427980746] ; hypotheses.H4.reason = "the 95 % lower end 0.7580 is not at least 0.9; the point 0.7648 is at or above 0.75"
+The pattern is the same as before. Large phase disturbances were found (AUC 0.999 and 0.971), and small ones were not
+(0.559 and 0.530).
+% src: review/results/s45_setb_score.json : hypotheses.H4.beside.pairs.P1-N60.auc = 0.9989924122110464 ; P3-N60.auc = 0.9709537674254456 ; P2-N50.auc = 0.5590222222222222 ; P4-N50.auc = 0.5303027777777778
+
+\emph{H5a: witness-weighted TDCP-RAIM beats the \CNo{} comparators.} The outcome is falsified. Over \num{20496}
+fault-free epoch pairs, the witness raised 47 false alarms, consistent with the nominal rate (expected 54.5,
+quasi-Poisson $p = 0.74$). B1 and B3c raised 953 and 944.
+% src: review/results/s45_setb_score.json : hypotheses.H5a.pairs.scored = 20496 ; hypotheses.H5a.clause.decides.n_fa = 47 ; .lambda0 = 54.462475001355614 ; .p = 0.7430407501546596 ; .holds = true ; hypotheses.H5a.comparators.B1.r_fa.n_cn0 = 953 ; .B3c.r_fa.n_cn0 = 944
+B2 raised none, because its variance is too large to alarm. The rule required the witness to beat every comparator, so
+B2's zero falsified it.
+% src: review/results/s45_setb_score.json : hypotheses.H5a.comparators.B2.r_fa.n_cn0 = 0 ; .B2.r_fa.falsifies = true ; .B2.r_fa.p = 0.9998771375932939
+No pair held a fault, so the test says nothing about detection. CW-family cells enter this decision, so it too is
+exploratory under Amendment~1.
+% src: review/results/s45_setb_score.json : hypotheses.H5a.pairs.faults = 0 ; review/figures.py : line 1685, the H5a figure's label _setb_labels(s, True) (SETB_AMENDMENT)
+
+\emph{Multiplicity.} Holm's procedure~\cite{holm} runs over the seven hypotheses of the pre-registration: H1a, H1a$'$,
+H1b, H2, H3, H4 and H5a. In set B's record it gives $p_{\mathrm{Holm}} = 1$ for every one. H1a, H1a$'$ and H2 are
+recorded as not tested.
+% src: review/results/s45_setb_score.json : holm.m = 7 ; holm.alpha = 0.05 ; holm.p_holm.* = 1.0 ; decisions.H1a.outcome = decisions.H1a′.outcome = decisions.H2.outcome = "not tested"
+H2 was tested later, by its own experiment, and its dated Holm re-run sits beside this record, not in place of it
+(\cref{sec:mechanism}).

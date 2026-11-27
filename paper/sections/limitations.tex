@@ -1,0 +1,49 @@
+\section{Limitations}
+\label{sec:limits}
+
+\emph{The front end.} Every truth-based result is conditional on a front-end model that the project's own gate failed
+to establish (\cref{sec:g3}). The recordings are 3-bit, and the injected interference never passed through the
+recording front end's analog chain, AGC or quantiser. Mode~A and mode~B bracket the possibilities only in simulation.
+
+\emph{Scope.} The work covers one jamming campaign, two short segments (\SI{120}{s} and \SI{119}{s}), GPS L1 C/A, one
+receiver (GNSS-SDR v0.0.22, patched), and digitally injected disturbances, added after quantisation in front-end mode~A
+for every scored result; the calibration split also ran a small mode~B arm beside.
+% src: src/gnssaudit/experiments/e4.py : line 455, mode = b.get("mode", "A") (E3 and E7 reuse E4's units) ; experiments/E4-cal.yaml : blocks.mode_b (K = 5, mode: B)
+Apart from the phase
+screens and clock noise of the circularity test, these are additive interference without phase dynamics. The
+attribution reading of set B states its scope the same way: additive, digitally injected interference without phase
+dynamics, one receiver, one front end, one recording.
+% src: review/results/s45_setb_score.json : c4.attribution.scope_detail = "GNSS-SDR v0.0.22, mode A, FGI JT2023"
+% src: review/results/s45_setb_score.json : c4.attribution.scope = "additive, digitally injected interference without phase dynamics; one receiver, one front end, one recording"
+E3 and E7 ran on the calibration segment, not the held-out one. Pocket SDR was read beside E7 and decided nothing.
+
+\emph{Pre-registration.} The hypotheses, rules and analysis code were committed to the project's own repository before
+the data that test them, but nothing outside that repository timestamps them. This release ships the records that pin
+them by SHA-256, not the development history and notes that held their text. The rules in \cref{tab:setb} are therefore
+paraphrased from the strings the scorers wrote into their results. The records date these deviations and changes:
+\begin{itemize}
+\item 9~November: H3.2's bounds and support condition amended before the freeze, among them the zero bound that
+later falsified H3;
+\item 10~November: the exclusion of three calibration units, after the split's first analysis output;
+\item 10~November: the reserve rule, written after that output, and its extension the same day;
+\item 11 and 12~November: set B's run pinned rules and note committed after the freeze; the 12~November change is
+Amendment~1, whose check was not independent, and the 11~November change is not documented in this release;
+\item 14~November: the dated Holm re-run for H2.
+\end{itemize}
+The held-out manifest is pinned by hash in the frozen record, although its own status field still reads ``draft''.
+% src: registry/heldout-manifest.yaml : status = draft ; registry/preregistration.yaml : heldout_manifest.sha256
+
+\emph{Records not in the release.}
+\begin{itemize}
+\item Set B's run directory is not included. Its scored record, the scorer's 120 pinned files and their hashes are.
+\item Not included: the first E2 run; two runs on other data, a calibration on clean intervals of the UGE recordings
+and a scout for an event detector on permanent stations; and the result of H1a's test on UGE data, which is
+GPL-3.0-licensed and kept apart from this MIT release.
+% src: experiments/E0a.yaml : header ("B0 and B1 on the clean intervals of UGE 1.6.4") ; experiments/E1c-scout.yaml : header ("the event detector for the RGP stations")
+\item Several checks in the code refuse in the release for that reason, by design.
+\end{itemize}
+The figures, however, are redrawn from the committed results and are checked against them by hash.
+
+\emph{Statistics.} Interval methods (crossed bootstrap, $t$-calibration) and dependence corrections were chosen before
+the data. Some readings, though, rest on few cells: the reduced-grid sensitivity of H2 lost one ghost's ridge. The
+$\Lambda$ statistic needed empirical calibration because its nominal variance is wrong by a factor near seven.

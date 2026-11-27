@@ -1,0 +1,190 @@
+\section{Theory: How \CNo{} Can Stay Flat While the Phase Degrades}
+\label{sec:theory}
+
+\subsection{The mismatch ratio and the two-filter law}
+\label{sec:p6}
+
+Write the normalised prompt correlator output of block $k$ as $P_k = A\,e^{j\varepsilon_k} + \eta_k$, where
+$\varepsilon_k$ is the tracking error and $\eta_k = m_k + j n_k$ is the despread disturbance resolved into its in-phase
+($m$) and quadrature ($n$) parts in the signal frame. In the linear regime the error of the reported phase is the
+quadrature disturbance passed through the loop's closed-loop phase response $H_\varphi$, and the discriminator output
+is the same input passed through $H_d$. A receiver that weights carrier phase by \CNo{} assigns it the thermal
+variance
+\begin{equation}
+  \sigma^2_{\mathrm{th}}(\widehat{\CNo}) = \frac{\Bneff}{\widehat{\CNo}}\Bigl(1 + \frac{1}{2T\,\widehat{\CNo}}\Bigr)
+  \label{eq:thermal}
+\end{equation}
+(in rad$^2$, with integration time $T$ and effective one-sided loop noise bandwidth $\Bneff$)~\cite{kaplanHegarty}. We
+measure the calibration of this assignment by the \emph{mismatch ratio}
+\begin{equation}
+  r = \sigma^2_{\mathrm{true}} \big/ \sigma^2_{\mathrm{th}}(\widehat{\CNo}),
+  \label{eq:r}
+\end{equation}
+the true phase-error variance over the variance the reported \CNo{} implies: $r = 1$ is calibrated, $r > 1$ is
+overconfident.
+
+The effective bandwidth is itself a property of the implementation. GNSS-SDR v0.0.22 ramps the replica of block $k$
+with the frequency set after block $k-1$; with that timing its default C/A loop, configured at \SI{35}{Hz}, has
+$\Bneff = \SI{30.26}{Hz}$, and \SI{31.79}{Hz} under the textbook timing
+% src: review/results/s01_loop_facts.json : cells[0].faithful.bn_eff_hz = 30.256019976427332
+% src: review/results/s01_loop_facts.json : cells[0].simplified_docs9.bn_eff_hz = 31.787990650769473
+(cf.~\cite{stephensThomas}). All bandwidths below are configured values unless written $\Bneff$.
+
+The receiver's \CNo{} comes from the M2M4 moments of a buffer of $N = 20$
+prompts~\cite{pauluzziBeaulieu}. Averaging over the buffer acts on the disturbance through the boxcar
+$|B_N(f)|^2 = \sin^2(\pi f N T)/[N^2 \sin^2(\pi f T)]$, and only the part of the disturbance that varies within the
+buffer is counted as noise. With per-quadrature disturbance spectra $S_m$ and $S_n$, the interference adds
+\begin{align}
+  \sigma^2_i &= \int |H_\varphi(f)|^2\, S_n(f)\,df \label{eq:sigi}\\
+  N_i &= \int \bigl(1 - |B_N(f)|^2\bigr)\bigl[S_m(f) + |H_d(f)|^2 S_n(f)\bigr]\,df \label{eq:ni}
+\end{align}
+to the phase-error variance and to the noise the estimator counts. The reported value is
+$\widehat{\CNo} = b/[T(N_w + N_i)]$, with $N_w = 1/(T\,\CNo)$ the thermal term and $b$ the estimator's clean-condition
+bias, and the prediction is
+\begin{equation}
+  r = \bigl(\sigma^2_{\mathrm{clean}} + \sigma^2_i\bigr) \big/ \sigma^2_{\mathrm{th}}(\widehat{\CNo}).
+  \label{eq:p6}
+\end{equation}
+We call \eqref{eq:sigi}--\eqref{eq:p6} the two-filter law, P6. Its content is that the same disturbance reaches the
+phase through a low-pass filter of bandwidth near $\Bneff$ and reaches the \CNo{} estimator through a high-pass filter
+with its corner near $1/(NT) = \SI{50}{Hz}$. A disturbance whose despread beat lies below the loop bandwidth moves the
+reported phase and leaves \CNo{} untouched, so $r \gg 1$. A beat above the buffer's corner lowers \CNo{} but is
+rejected by the loop, so $r < 1$. In the slow-beat limit, $r \to b\,(1 + \CNo\,s/\Bneff)$ to first order, where $s$
+is the per-quadrature disturbance power relative to the signal. A narrower loop is therefore \emph{more} overconfident.
+\Cref{app:p6} gives the derivation and both limits.
+
+\subsection{Validation in closed-loop simulation}
+\label{sec:p6val}
+
+We checked P6 against a nonlinear closed-loop simulator that reproduces GNSS-SDR's loop timing, M2M4 estimator and
+smoother. A despread tone at beat $f_b$ was added to thermal noise at \SI{45}{\dBHz}, and the truth came from a twin
+run with identical thermal noise. The grid covered two loops (configured at 5 and \SI{35}{Hz}), 14 beats from 0.2 to
+\SI{300}{Hz}, and two tone powers, for 56 cells.
+% src: computed: review/results/s06_mismatch_law.json : len(rows) = 56
+The simulated $r$ spans 0.39 to 359.
+% src: review/results/s06_mismatch_law.json : rows[27].sim.r_corrected = 0.38738398621453163
+% src: review/results/s06_mismatch_law.json : rows[3].sim.r_corrected = 358.7641027588986
+P6 matches it with a largest $|\log_{10}(r_{\mathrm{sim}}/r_{\mathrm{pred}})|$ of 0.033 and a median of 0.007, and
+predicts the reported \CNo{} within \SI{0.36}{dB}.
+% src: computed: review/results/s06_mismatch_law.json : max_i |log10(rows[i].sim.r_corrected/rows[i].pred.r_corrected)| = 0.03293737477137372, median 0.006986320153271266
+% src: computed: review/results/s06_mismatch_law.json : max_i |rows[i].sim.cn0_rep_dbhz - rows[i].pred.cn0_rep_dbhz| = 0.35527734135370537
+The clean bias was $b = \SI{0.46}{dB}$
+% src: review/results/s06_mismatch_law.json : clean_cn0_bias_db = 0.4636358635111719
+(\cref{fig:theory}a). Implementing \eqref{eq:sigi}--\eqref{eq:p6} as written here
+reproduces all 56 stored predictions to within $6\times10^{-16}$ in relative terms.
+% src: computed: eqs. (3)-(5) with gnssaudit.uq.loop.CarrierLoop's closed-loop responses, against review/results/s06_mismatch_law.json cells[*] predicted r: max relative difference 5.55e-16 (recomputed independently twice while writing this paper)
+
+A periodic jammer shows how this plays out against a real despread spectrum. A chirp of period $T_p = \SI{20}{\micro
+s}$ has spectral lines every \SI{50}{kHz}. Despread against a \SI{1}{ms} code and sampled once per millisecond, all of
+them fold onto the single beat $-f_D \bmod \SI{1}{kHz}$, so the phase error depends on the satellite's Doppler $f_D$
+modulo \SI{1}{kHz}. At a jammer-to-carrier ratio of \SI{25}{dB}
+% src: review/results/s14_doppler_resonance.json : j_over_c = 300.0 (24.8 dB)
+the simulated $r$ peaks at 456 for the \SI{5}{Hz} loop and 71 for the \SI{35}{Hz} loop near resonance
+(\cref{fig:theory}b). There the reported \CNo{} stays between 45.1 and \SI{45.5}{\dBHz}, which is the clean value plus
+the estimator's bias.
+% src: review/results/s14_doppler_resonance.json : rows[8].sim.r_corrected = 456.32523910915916
+% src: review/results/s14_doppler_resonance.json : rows[29].sim.r_corrected = 70.6741539573935
+% src: review/results/s14_doppler_resonance.json : rows[21].sim.cn0_rep_dbhz = 45.102353166540055 ; rows[24].sim.cn0_rep_dbhz = 45.484446803673585
+At 100 and \SI{250}{Hz} from resonance the reported \CNo{} falls to between 36.8 and \SI{38.6}{\dBHz} while $r$ falls
+to between 0.20 and 0.65.
+% src: review/results/s14_doppler_resonance.json : rows[35].sim.cn0_rep_dbhz = 36.79130943273394 ; rows[34].sim.cn0_rep_dbhz = 38.59892625736816
+% src: review/results/s14_doppler_resonance.json : rows[17].sim.r_corrected = 0.1962243689203652 ; rows[34].sim.r_corrected = 0.6527335917296413
+\CNo{} thus moves in the wrong direction: it stays flat where the phase is worst and drops where the phase is
+nearly clean. Within $\pm\SI{20}{Hz}$ of resonance, P6 applied to the despread spectrum of the chirp agrees with the
+simulation to within 2.9\,\% for the \SI{5}{Hz} loop and 7.9\,\% for the \SI{35}{Hz} loop. The worst disagreement
+over all offsets is 36\,\%, in a cell where $r < 1$.
+% src: computed: review/results/s14_doppler_resonance.json : max |rows[i].sim.r_corrected/rows[i].pred.r_corrected - 1| over |doppler_offset_hz| <= 20: bn 5 -> 0.029339708860585567, bn 35 -> 0.07870784815080878; over all offsets 0.36403554003661176 (bn 5, +250 Hz)
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{f14-3_mismatch_vs_beat.png}\\[2pt]
+  \small (a)\\[4pt]
+  \includegraphics[width=\textwidth]{f14-1_doppler_resonance.png}\\[2pt]
+  \small (b)
+  \caption{The two-filter law P6 (lines) against nonlinear closed-loop simulation (markers). (a)~Mismatch ratio $r$
+  against the despread beat of a tone, for two tone powers and loops configured at 5 and \SI{35}{Hz}
+  ($T = \SI{1}{ms}$). (b)~Doppler resonance of a \SI{20}{\micro s} chirp at $J/C = \SI{25}{dB}$: $r$ against the
+  satellite's Doppler offset. Near resonance the reported \CNo{} stays at its clean value
+  (\SIrange{45.1}{45.5}{\dBHz}). $r = 1$ is calibrated.}
+  \label{fig:theory}
+\end{figure*}
+
+\subsection{Data bits and secondary codes: P6$'$}
+\label{sec:p6prime}
+
+On a data channel the Costas discriminator gives $\arctan(Q/I) \approx \varepsilon + D\,n/A$ and
+$|P|^2 \approx A^2 + 2DAm$. The loop and the \CNo{} estimator therefore see the disturbance multiplied by the data bit
+$D$, and the receiver's secondary-code wipe-off multiplies a pilot's disturbance by its code chips in the same way.
+Because P6 is linear in the spectrum, P6$'$ replaces each per-quadrature spectrum by its circular convolution with
+the spectrum of the $\pm1$ sequence. For random bits held for $N_b$ blocks, that spectrum is $N_b|B_{N_b}(f)|^2$
+(\cref{app:p6}). The multiplication spreads a slow beat across the band, so P6$'$ predicts much smaller peak mismatches
+than P6 for a pilot without overlay. The predicted peaks are as follows (for loops configured at 5 and \SI{35}{Hz}):
+318 and 43 for an unmodulated pilot, 21.9 and 14.8 for C/A with data, 1.9 and 0.87 for Galileo E1C with its 25-chip
+secondary code (CS25), and 4.6 and 1.06 for GPS L5Q with its 20-bit Neuman--Hofman code (NH20).
+% src: review/results/s21_overlay_codes.json : peak_r.pilot_unmodulated|5 = 317.8992787761424 ; peak_r.pilot_unmodulated|35 = 43.05568371405259
+% src: review/results/s21_overlay_codes.json : peak_r.ca_data_random_bits|5 = 21.891178281481604 ; peak_r.ca_data_random_bits|35 = 14.831013149982487
+% src: review/results/s21_overlay_codes.json : peak_r.e1c_cs25|5 = 1.8833058308655242 ; peak_r.e1c_cs25|35 = 0.8748205007491978
+% src: review/results/s21_overlay_codes.json : peak_r.l5q_nh20|5 = 4.550334233982434 ; peak_r.l5q_nh20|35 = 1.0589318106353374
+
+We tested this on the GNSS-SDR binary with synthetic recordings of known phase. On C/A with random data and a CW
+at a \SI{2}{Hz} despread beat, the measured $r$ was 22.3 and 27.1 for loops configured at 35 and \SI{15}{Hz}.
+P6$'$ predicts 16.6 and 21.3, and P6 predicts 48 and 103.
+% src: review/results/s19_data_bits_p6.json : binary[0].binary_r = 22.276467605149712 ; binary[1].binary_r = 27.10834474517105
+% src: review/results/s19_data_bits_p6.json : binary[0].p6prime_r = 16.605253763640643 ; binary[1].p6prime_r = 21.26669634475922
+% src: review/results/s19_data_bits_p6.json : binary[0].p6_r = 48.03489684652387 ; binary[1].p6_r = 103.06475113665358
+Over ten beat and loop cells from 2 to \SI{80}{Hz}, the measured $r$ lies between 12\,\% below and 34\,\% above P6$'$,
+and P6$'$ predicts the reported \CNo{} within \SI{0.57}{dB}; P6 misses it by up to \SI{1.57}{dB}.
+% src: computed: review/results/s19_data_bits_p6.json : binary[i].binary_r/binary[i].p6prime_r - 1 in [-0.12402958066952108, 0.3428282668706202], n = 10
+% src: computed: review/results/s19_data_bits_p6.json : max |binary[i].binary_cn0 - binary[i].p6prime_cn0| = 0.5676351330617422 ; max |binary_cn0 - p6_cn0| = 1.5660971277643938
+The receiver's reported \CNo{} on clean signals exceeded the true value by \SI{0.41}{dB} at 40 and \SI{45}{\dBHz},
+against an M2M4 bias of 0.49 and \SI{0.47}{dB} predicted for the short buffer.
+% src: review/results/s18_gnsssdr_cn0_lock_p6.json : part_a[3].reported_minus_true_db = 0.41353607177734375 ; part_a[4].reported_minus_true_db = 0.41094207763671875
+% src: review/results/s18_gnsssdr_cn0_lock_p6.json : part_a[3].predicted_m2m4_bias_db = 0.48768561928580567 ; part_a[4].predicted_m2m4_bias_db = 0.46550707592189156
+
+The binary only partly confirms the secondary-code predictions. On the Galileo E1 pilot, a CW gave measured $r$ of 1.12
+and 1.11 at 2 and \SI{5}{Hz} beats. P6$'$ predicts 0.89, against 9.4 and 6.3 had the pilot been unmodulated.
+% src: review/results/s22_gnsssdr_e1_pilot.json : rows[0].meas_r = 1.1204607185489244 ; rows[1].meas_r = 1.1050360058111866
+% src: review/results/s22_gnsssdr_e1_pilot.json : rows[0].pred_r_p6prime_cs25 = 0.88695735385074 ; rows[1].pred_r_p6prime_cs25 = 0.8915626169773291
+% src: review/results/s22_gnsssdr_e1_pilot.json : rows[0].pred_r_if_unmodulated = 9.433898249457096 ; rows[1].pred_r_if_unmodulated = 6.295897002530646
+The whitening is therefore real. The measured \CNo{} drops, however, were 1.9 and \SI{1.7}{dB}, against \SI{5.3}{dB} predicted.
+% src: review/results/s22_gnsssdr_e1_pilot.json : rows[0].meas_cn0_drop_db = 1.9135017395019531 ; rows[1].meas_cn0_drop_db = 1.675384521484375 ; rows[0].pred_cn0_drop_db = 5.29942392138908 ; rows[1].pred_cn0_drop_db = 5.302926736468486
+On the GPS L5 pilot the measured $r$ was 1.51 and 1.45. A closed-loop simulation with NH20 gives 1.54 and 1.43, while
+the closed form gives 1.08 and 1.03.
+% src: review/results/s23_gnsssdr_l5_pilot.json : rows[0].meas_r = 1.5118366934356502 ; rows[1].meas_r = 1.4544045014703506
+% src: review/results/s23_gnsssdr_l5_pilot.json : rows[0].pred_r_sim_nh20 = 1.5357411517981747 ; rows[1].pred_r_sim_nh20 = 1.4251789987398513
+% src: review/results/s23_gnsssdr_l5_pilot.json : rows[0].pred_r_p6pp_nh20 = 1.0770568615582465 ; rows[1].pred_r_p6pp_nh20 = 1.0252277794733455
+The law therefore ranks the signals correctly, but where the mismatch is near 1 its closed form is a guide, not a
+calibrated predictor.
+
+\subsection{Receiver facts that shape the design}
+\label{sec:facts}
+
+Four further properties of the receiver bear on any test of its reported uncertainty.
+\begin{itemize}
+\item \emph{\CNo{} bias.} The short-buffer M2M4 estimate is biased upward at low \CNo{}: by \SI{4.7}{dB} at
+\SI{25}{\dBHz}, \SI{1.4}{dB} at \SI{30}{\dBHz} and \SI{0.46}{dB} at \SI{45}{\dBHz}. At \SI{25}{\dBHz} the bias alone
+makes \eqref{eq:thermal} understate the variance 2.95-fold and cuts the coverage of a nominal \SI{95}{\%} interval to
+0.75. This motivates the bias-corrected baseline of \cref{sec:models}.
+% src: review/results/s11_cn0_bias.json : rows[0].iid_mean_db_bias = 4.6953420240327794 ; rows[2].iid_mean_db_bias = 1.4271949646225295 ; rows[6].iid_mean_db_bias = 0.4617161356436341
+% src: review/results/s11_cn0_bias.json : rows[0].b3_variance_ratio_true_over_pred = 2.94804563768546 ; rows[0].b3_coverage95_if_only_bias = 0.7463436346841474
+\item \emph{Lock test.} The carrier lock statistic is a smoothed $\cos 2\angle P$ compared with 0.7. Its mean is set by
+$\CNo\,T$, not by the loop's actual jitter, and it crosses 0.7 at 35.1, 29.0 and \SI{22.0}{\dBHz} for $T = 1$, 4 and
+\SI{20}{ms}.
+% src: review/results/s16_lock_detector.json : threshold_cn0_dbhz_for_lock_0.7.0.001 = 35.0510260414074 ; .0.004 = 29.024530376840243 ; .0.02 = 22.045652681596625
+The binary declared loss of lock after steps to 30 and \SI{33}{\dBHz}, while the same channels with the declaration
+suppressed tracked with phase standard deviations of 0.25 and \SI{0.16}{rad}.
+% src: review/results/s20_gnsssdr_lock_detector.json : rows[0].default.loss_of_lock_declared = 1 ; rows[1].default.loss_of_lock_declared = 1
+% src: review/results/s20_gnsssdr_lock_detector.json : rows[0].nodrop.phase_sd_rad_after_step = 0.25005886273605255 ; rows[1].nodrop.phase_sd_rad_after_step = 0.15884540525397492
+Our twin runs therefore raise the lock-failure limit (\cref{sec:receiver}).
+\item \emph{Slips.} First-order Tikhonov theory~\cite{viterbi,lindsey} overstates the mean time between half-cycle slips
+of the simulated third-order Costas loop by factors of 11 to 6500. In one cell, the \SI{35}{Hz} loop at
+\SI{30}{\dBHz}, the simulated mean time is \SI{43}{s}, against \SI{1663}{s} from the theory.
+% src: review/results/s27_slip_offset.json : per_cell[1].ratio_theory_over_sim = 11.404697982420945 ; per_cell[3].ratio_theory_over_sim = 6518.571732831593
+% src: review/results/s15_slips.json : rows[6].mtbs_sim_s = 43.342999999999996 ; rows[6].mtbs_tikhonov_s = 1663.225087524571
+\item \emph{Non-determinism.} Three runs of the binary on identical input started tracking at different samples
+(between \num{47517} and \num{171517}), and no record was bitwise identical at common time stamps.
+% src: review/results/s24_gnsssdr_determinism.json : nonblocking[2].start_sample = 47517 ; nonblocking[0].start_sample = 171517
+% src: review/results/s24_gnsssdr_determinism.json : nonblocking[1,2].bitwise_identical_at_common_stamps = 0 ; blocking[1,2].bitwise_identical_at_common_stamps = 0
+Twin truth must therefore align the two runs on recording time and test their repeatability, not assume it
+(\cref{sec:twin}).
+\end{itemize}
