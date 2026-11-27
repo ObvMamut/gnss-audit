@@ -52,10 +52,3 @@ arXiv compiles a flat bundle, so `../figures/` will not exist there. Before uplo
 3. Include `build/main.bbl`.
 
 Posting is the author's step.
-
-## Still to fill in
-
-These are marked `[Owner: ...]` or `[Owner.]` in the source:
-
-- affiliation and contact (`main.tex`);
-- funding and competing interests (`sections/conclusion.tex`).

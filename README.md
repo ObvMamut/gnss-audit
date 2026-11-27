@@ -119,7 +119,7 @@ shows it under "Cite this repository".
 
 This project was made with the help of Claude, Anthropic's AI model, used through Claude Code. Claude helped write the
 code, the tests and the analysis studies, and draft the documentation and the paper. The `CLAUDE.md` files are the
-working notes it read. The author directed the work and is responsible for it.
+working notes it read. Julian Woroszylski directed the work and is responsible for it.
 
 The study was also a proof of concept. It tested how much an AI model can help with software development and research,
 and how fast the work can go with that help. The timestamps of the committed study results run from 9 October 2026,
