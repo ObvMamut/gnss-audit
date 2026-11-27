@@ -157,7 +157,7 @@ def _mapping(raw: bytes, rel: str, keys: tuple[str, ...]) -> dict[str, Any]:
 # ------------------------------------------------------------------------------------------------ the scorer's files
 def scorer_files(repo: Path, commit: str) -> dict[str, str]:
     """Path -> SHA-256 of every file SCORER_PATHS matches at `commit`, sorted by path, hashed from git's own blobs,
-    never the tree's files (docs/15 section 4.5 item 47). Task 20 writes `scorer_files(repo, analysis_commit)` into
+    never the tree's files. Task 20 writes `scorer_files(repo, analysis_commit)` into
     registry/setb-analysis.yaml as `scorer_files`; `check_tree` compares HEAD's with it. The paths are matched by git's
     pathspecs, as `git status` matches them in `check_tree`."""
     empty = _git(repo, "hash-object", "-t", "tree", "--stdin")  # git's empty tree, in the repository's hash
@@ -236,7 +236,7 @@ def read_analysis(repo: Path) -> dict[str, Any]:
 def check_tree(repo: Path, analysis: Mapping[str, Any]) -> dict[str, Any]:
     """The tree is committed under the scorer's paths and its records, and the files the paths match at HEAD are
     exactly the record's scorer_files; where docs/ is present, the analysis commit is an ancestor of HEAD and they are
-    its own files (module docstring, step 3; docs/15 section 4.5 items 2 and 47). Returns HEAD and the paths, as s40's
+    its own files (module docstring, step 3). Returns HEAD and the paths, as s40's
     `git_state` records its code, and what was compared (`unchanged_since`)."""
     paths = [*SCORER_PATHS, SETB_ANALYSIS, EXTERNAL]
     status = _git(repo, "status", "--porcelain", "--untracked-files=all", "--", *paths)
@@ -277,7 +277,7 @@ _CHECKOUT = Path(__file__).resolve().parent.parent  # this file's own checkout, 
 
 def own_package(loaded: str | None, checkout: Path = _CHECKOUT) -> Path:
     """The `gnssaudit` package Python loaded (`loaded`, its __file__) is `checkout`'s own src/gnssaudit, the files
-    `check_tree` pins (module docstring, step 3; docs/15 section 4.5 item 47). review/ is tied to this file, the
+    `check_tree` pins (module docstring, step 3). review/ is tied to this file, the
     package to the environment: with another checkout's environment active, every pin holds while other code runs.
     Refuses otherwise; it opens no file."""
     want = (checkout / "src" / "gnssaudit").resolve()

@@ -1,6 +1,6 @@
 .PHONY: check check-full review figures image-patched
 
-# Fast gate: everything except slow Monte Carlo, Docker, data and Pocket SDR harness tests (docs/11 section 2).
+# Fast gate: everything except slow Monte Carlo, Docker, data and Pocket SDR harness tests.
 check:
 	uv run ruff format --check .
 	uv run ruff check .
@@ -14,7 +14,7 @@ check-full:
 	uv run pytest
 
 # Regenerate the review results that nothing pins: s01 to s16, s27 and s28. The frozen records s29 to s35 run only when
-# named (review/run_all.py; docs/14 section 2).
+# named (review/run_all.py).
 review:
 	uv run python -m review.run_all
 

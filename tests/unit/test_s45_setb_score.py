@@ -3,8 +3,11 @@ scorer reads."""
 
 from __future__ import annotations
 
+import hashlib
+import json
 import subprocess
 import sys
+import tarfile
 from fnmatch import fnmatch
 from pathlib import Path
 
@@ -27,6 +30,28 @@ def test_the_committed_analysis_record_holds_what_the_scorer_reads() -> None:
     files: dict[str, str] = analysis["scorer_files"]
     assert "review/s45_setb_score.py" in files and "uv.lock" in files
     assert sum(p.startswith("src/gnssaudit/") for p in files) > 50
+
+
+def test_the_shipped_snapshot_holds_the_analysis_commits_scorer_files() -> None:
+    """registry/setb-scorer-<commit>/ stands in for the unpublished history: its archive holds exactly the record's
+    scorer_files, byte for byte, and its list is the record in sha256sum's format, whose SHA-256 is the digest the
+    committed s45 result records."""
+    analysis = s45.read_analysis(sb.REPO)
+    files: dict[str, str] = analysis["scorer_files"]
+    snapshot = sb.REPO / "registry" / f"setb-scorer-{analysis['analysis_commit'][:7]}"
+    found: dict[str, str] = {}
+    with tarfile.open(snapshot / "scorer.tar.gz") as tar:
+        for member in tar.getmembers():
+            if member.isfile():
+                data = tar.extractfile(member)
+                assert data is not None
+                found[member.name] = hashlib.sha256(data.read()).hexdigest()
+    assert found == files
+    listing = (snapshot / "scorer_files.sha256").read_bytes()
+    assert listing == "".join(f"{files[p]}  {p}\n" for p in sorted(files)).encode()
+    result = json.loads((sb.REPO / "review" / "results" / f"{s45.STUDY}.json").read_text())
+    pinned = result["provenance"]["setb_analysis"]["unchanged_since"]["scorer_files_sha256"]
+    assert hashlib.sha256(listing).hexdigest() == s45.files_digest(files) == pinned
 
 
 def test_the_scorer_paths_hold_every_review_module_the_scorer_imports():
