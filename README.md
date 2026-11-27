@@ -121,5 +121,10 @@ This project was made with the help of Claude, Anthropic's AI model, used throug
 code, the tests and the analysis studies, and draft the documentation and the paper. The `CLAUDE.md` files are the
 working notes it read. The author directed the work and is responsible for it.
 
+The study was also a proof of concept. It tested how much an AI model can help with software development and research,
+and how fast the work can go with that help. The timestamps of the committed study results run from 9 October 2026,
+the first study, to 15 November 2026, the last scored experiment: about five weeks. Speed is not evidence that the
+results are right. They rest on the records and the tests in this repository.
+
 Thanks also to the Finnish Geospatial Research Institute for the public jamming and spoofing recordings, and to the
 GNSS-SDR developers for the receiver.
